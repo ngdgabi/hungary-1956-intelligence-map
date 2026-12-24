@@ -1,0 +1,733 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>One Officer. Zero Network. — Foreign Intelligence in Hungary (18 Oct – 28 Nov 1956)</title>
+  <meta
+    name="description"
+    content="Interactive tactical map and declassified intelligence dossier examining foreign field operatives in Hungary (18 October – 28 November 1956) by country, language capability, coverage, and confirmed location, grounded in CIA CSH Vol. I (MORI DocID 1203072)."
+  />
+
+  <!-- Typography: Inter Tight (HelveticaNowDisplay fallback) + IBM Plex Mono (Elios fallback) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Inter+Tight:wght@400;500;600;700&display=swap"
+    rel="stylesheet"
+  />
+
+  <!-- Leaflet Geospatial Library -->
+  <link
+    rel="stylesheet"
+    href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"
+    integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY="
+    crossorigin=""
+  />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- ======================================================================
+       FIXED NAVIGATION RAIL
+       ====================================================================== -->
+  <header class="nav-rail" role="banner">
+    <a href="#top" class="nav-brand">
+      <span class="eyebrow-tick" aria-hidden="true"></span>
+      <span>[1956 // MORI 1203072]</span>
+    </a>
+
+    <nav class="nav-links" aria-label="Primary sections">
+      <a href="#proof">American Reality</a>
+      <a href="#map-section">Tactical Map</a>
+      <a href="#countries">By Country</a>
+      <a href="#analysis">Field Analysis</a>
+      <a href="#chronology">Chronology</a>
+      <a href="#archives">Primary Source</a>
+    </nav>
+
+    <div class="nav-actions">
+      <a
+        href="https://nsarchive2.gwu.edu/NSAEBB/NSAEBB206/CSH_Hungarian_Revolution_Vol1.pdf"
+        target="_blank"
+        rel="noopener noreferrer"
+        class="btn-outlined"
+      >
+        <span>NSAEBB 206 PDF</span>
+        <span aria-hidden="true">↗</span>
+      </a>
+      <a
+        href="https://github.com/ngdgabi/hungary-1956-intelligence-map"
+        target="_blank"
+        rel="noopener noreferrer"
+        class="nav-github"
+        aria-label="View source repository on GitHub"
+        title="GitHub Repository"
+      >
+        <!-- Official GitHub Octocat SVG -->
+        <svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+          <path d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.58.11.79-.25.79-.56 0-.28-.01-1.02-.02-2-3.2.7-3.88-1.54-3.88-1.54-.52-1.33-1.28-1.69-1.28-1.69-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.71 1.26 3.37.96.1-.75.4-1.26.73-1.55-2.55-.29-5.24-1.28-5.24-5.69 0-1.26.45-2.29 1.19-3.09-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.18 1.18a11.08 11.08 0 0 1 5.79 0c2.21-1.49 3.18-1.18 3.18-1.18.63 1.59.23 2.76.11 3.05.74.8 1.19 1.83 1.19 3.09 0 4.42-2.69 5.39-5.26 5.68.41.36.78 1.06.78 2.13 0 1.54-.01 2.78-.01 3.16 0 .31.21.68.8.56A11.51 11.51 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5z"/>
+        </svg>
+      </a>
+    </div>
+  </header>
+
+  <main id="top">
+    <!-- ====================================================================
+         HERO — FILM TITLE OPENING (Black Stage)
+         ==================================================================== -->
+    <section class="hero" aria-label="Introduction">
+      <div class="hero-stage">
+        <img
+          src="assets/hero-budapest.jpg"
+          alt="Dusk over Szabadság tér in Budapest, October 1956, with a single lit corner window in the neoclassical U.S. Legation building"
+          class="hero-bg"
+        />
+        <div class="hero-scrim" aria-hidden="true"></div>
+
+        <div class="hero-top-meta">
+          <div class="hero-badge mono-label">
+            <span class="eyebrow-tick" aria-hidden="true"></span>
+            <span>DECLASSIFIED CIA CLANDESTINE SERVICES HISTORY · VOL. I</span>
+          </div>
+          <div class="hero-badge mono-label">
+            <span>WINDOW: 18 OCT – 28 NOV 1956</span>
+          </div>
+        </div>
+
+        <div class="hero-content">
+          <h1 class="hero-title balance">
+            One Officer.<br />Zero Network.
+          </h1>
+
+          <div class="hero-substrip mono-label">
+            <span>HUNGARY · 18 OCT – 28 NOV 1956</span>
+            <span class="hero-divider-mark" aria-hidden="true"></span>
+            <span>FOREIGN FIELD OPERATIVES BY COUNTRY, LANGUAGE &amp; COVERAGE</span>
+            <span class="hero-divider-mark" aria-hidden="true"></span>
+            <span>MORI DOCID: 1203072</span>
+          </div>
+
+          <p class="hero-lead pretty">
+            Cold War propaganda alleged that Western spy networks orchestrated the 1956 Hungarian Revolution.
+            Declassified American intelligence files prove the opposite: on October 23, the CIA had
+            <strong>one</strong> Hungarian-speaking officer inside Budapest (consumed by diplomatic cover chores),
+            <strong>zero</strong> Hungarian-speaking case officers in Vienna, and a strict Washington ukase forbidding intervention.
+          </p>
+
+          <div class="hero-cta-row">
+            <a href="#map-section" class="btn-outlined">
+              <span>Inspect Confirmed Locations Map</span>
+              <span aria-hidden="true">↓</span>
+            </a>
+            <a
+              href="https://nsarchive2.gwu.edu/NSAEBB/NSAEBB206/CSH_Hungarian_Revolution_Vol1.pdf"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="arrow-link"
+            >
+              <span>Open Primary CIA PDF (32 pp.)</span>
+              <span aria-hidden="true">↗</span>
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         SECTION 1 — QUANTIFIED PROOF LEDGER (Warm Paper #f1f0ea)
+         ==================================================================== -->
+    <section id="proof" class="band-paper" aria-labelledby="proof-heading">
+      <div class="container">
+        <div class="editorial-pair">
+          <div class="editorial-pair__left">
+            <div class="eyebrow eyebrow--wine">
+              <span class="eyebrow-tick" aria-hidden="true"></span>
+              <span>[01 // THE AMERICAN REALITY]</span>
+            </div>
+            <span class="mono-label" style="color: rgba(1,1,1,0.62);">
+              APPROVED FOR RELEASE: MARCH 2005 · WRITTEN JANUARY 1958
+            </span>
+          </div>
+          <div class="editorial-pair__right">
+            <h2 id="proof-heading" class="section-thesis balance">
+              How many undercover, Hungarian-speaking foreign operatives actually worked inside Hungary from October 18 to November 28, 1956?
+            </h2>
+          </div>
+        </div>
+
+        <div class="proof-ledger">
+          <article class="proof-row">
+            <div class="proof-row__metric">
+              <div class="proof-number">1</div>
+              <span class="proof-unit">Resident CIA Officer Inside Budapest (Official Cover)</span>
+            </div>
+            <div class="proof-row__detail">
+              <p class="proof-copy pretty">
+                Across 1950–1957, the Central Intelligence Agency maintained essentially <strong>one</strong> Hungarian-speaking officer inside Hungary: <strong>Géza Katona</strong>, operating under Foreign Service diplomatic cover at the U.S. Legation (Szabadság tér 12). Before October 23 he spent ~95% of his time on administrative cover duties (stationery, mail, legation logistics) and ran <strong>zero</strong> clandestine agent networks. On November 2, a single temporary-duty (TDY) CIA communicator arrived to restore broken radio channels.
+              </p>
+              <span class="proof-cite">Source: National Security Archive EBB 206 · MORI DocID 1203073 (Budapest Base)</span>
+            </div>
+          </article>
+
+          <article class="proof-row">
+            <div class="proof-row__metric">
+              <div class="proof-number">0</div>
+              <span class="proof-unit">Hungarian-Speaking Case Officers in Vienna (Oct 23)</span>
+            </div>
+            <div class="proof-row__detail">
+              <p class="proof-copy pretty">
+                When revolution erupted on October 23, CIA's regional Vienna Base had <strong>no Hungarian Operations Section</strong> and <strong>zero Hungarian speakers</strong> among its case officers. Exactly one Hungarian sat on the agent roster — and his pre-October 23 work was not even directed against Hungary. Hungary was relegated to next-to-lowest priority and did not receive a dedicated Vienna Hungarian Section until <strong>December 1957</strong>.
+              </p>
+              <span class="proof-cite">Source: CSH Vol. I (MORI DocID 1203072), Section III-1 [p. 76]</span>
+            </div>
+          </article>
+
+          <article class="proof-row">
+            <div class="proof-row__metric">
+              <div class="proof-number">~7</div>
+              <span class="proof-unit">Ad-Hoc Non-Staff Hungarian Speakers at the Border (by Oct 31)</span>
+            </div>
+            <div class="proof-row__detail">
+              <p class="proof-copy pretty">
+                Because official-cover CIA staff were <strong>prohibited</strong> from approaching the Austro-Hungarian frontier, Vienna scrambled to assemble a makeshift pool of <em>"seven or so"</em> non-staff Hungarian speakers of uneven training by October 31. They ran uncoordinated, on-and-off probes along open Austrian border points — never forming a team, and never achieving a single repeat meeting with any inside contact between Oct 23 and Nov 4.
+              </p>
+              <span class="proof-cite">Source: CSH Vol. I (MORI DocID 1203072), Sections III-2 to III-7 [pp. 77–82]</span>
+            </div>
+          </article>
+
+          <article class="proof-row">
+            <div class="proof-row__metric">
+              <div class="proof-number">2</div>
+              <span class="proof-unit">Cross-Border CIA Contract Agents (Oct 26 – Nov 4)</span>
+            </div>
+            <div class="proof-row__detail">
+              <p class="proof-copy pretty">
+                Between October 26 and November 4, exactly <strong>two</strong> CIA contract agents entered Hungary. One possessed only partial Hungarian, had no operational mission and minimal general briefing, "took a spin around Hungary," and returned with a strong report. The second visited his mother early in the uprising and re-entered to observe university student councils before escaping back to Austria after Soviet tanks returned.
+              </p>
+              <span class="proof-cite">Source: CSH Vol. I (MORI DocID 1203072), Section III-10 [p. 85]</span>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         SECTION 2 — INTERACTIVE GEOSPATIAL TACTICAL MAP (Black Stage)
+         ==================================================================== -->
+    <section id="map-section" class="band-map" aria-labelledby="map-heading">
+      <div class="container">
+        <div class="map-header">
+          <div class="map-header__left">
+            <div class="eyebrow">
+              <span class="eyebrow-tick" aria-hidden="true"></span>
+              <span>[02 // GEOSPATIAL DOSSIER · 18 CONFIRMED LOCATIONS]</span>
+            </div>
+            <h2 id="map-heading" class="band-heading balance">
+              Confirmed Locations, Border Probes &amp; Intelligence Blind Spots
+            </h2>
+          </div>
+          <div class="map-header__right">
+            <button type="button" id="btn-fit-all" class="btn-outlined">
+              <span>Reset Theater View</span>
+            </button>
+            <button type="button" id="btn-focus-budapest" class="btn-outlined">
+              <span>Zoom: Budapest Missions</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Date Window Phase Selector (Oct 18 – Nov 28, 1956) -->
+        <div class="phase-bar" role="tablist" aria-label="Historical time phases">
+          <!-- Populated by app.js -->
+        </div>
+
+        <div class="phase-summary-strip">
+          <p id="phase-summary-text" class="phase-summary-strip__text"></p>
+          <span id="visible-count" class="phase-summary-strip__count">18 / 18 SITES ACTIVE</span>
+        </div>
+
+        <!-- 3-Column Graphite-Framed Map Explorer -->
+        <div class="map-explorer">
+          <!-- Left: Layer, Country & Basemap Filters -->
+          <aside class="map-sidebar" aria-label="Map filters">
+            <div>
+              <h3 class="filter-group__title">Operational Category</h3>
+              <div id="category-filters"></div>
+            </div>
+
+            <div>
+              <h3 class="filter-group__title">Filter by Country / Actor</h3>
+              <select id="country-filter" class="country-filter-select" aria-label="Filter locations by country">
+                <option value="ALL">All Countries &amp; Sources (18)</option>
+                <option value="USA">United States (CIA / Legation)</option>
+                <option value="UK">United Kingdom (MI6 / Legation)</option>
+                <option value="FR">France (SDECE / Legation)</option>
+                <option value="DE">West Germany / Munich (RFE · BND)</option>
+                <option value="YU">Yugoslavia (UDBA / Embassy)</option>
+                <option value="NEUTRAL">Neutral / Border Corridor</option>
+                <option value="USSR">Soviet Union (KGB / GRU / Army)</option>
+                <option value="HU_SOURCE">Hungarian Spontaneous (Rail / Radio)</option>
+              </select>
+            </div>
+
+            <div>
+              <h3 class="filter-group__title">Map Surface</h3>
+              <div class="basemap-toggle">
+                <button type="button" class="basemap-btn is-active" data-basemap="dark">Tactical Dark</button>
+                <button type="button" class="basemap-btn" data-basemap="paper">Archival Map</button>
+              </div>
+            </div>
+
+            <div>
+              <h3 class="filter-group__title">Operational Lines &amp; Relays</h3>
+              <div class="route-legend">
+                <div class="route-item">
+                  <span class="route-swatch" style="color: #ffc83c;"></span>
+                  <span>CIA Vienna ↔ Border Probes</span>
+                </div>
+                <div class="route-item">
+                  <span class="route-swatch" style="color: #d8d8d4;"></span>
+                  <span>2 Contract Agent Trips</span>
+                </div>
+                <div class="route-item">
+                  <span class="route-swatch" style="color: #8ea077;"></span>
+                  <span>MÁV Rail Teletype Alert Chain</span>
+                </div>
+                <div class="route-item">
+                  <span class="route-swatch" style="color: #b8293d;"></span>
+                  <span>Soviet Operation Whirlwind</span>
+                </div>
+                <div class="route-item">
+                  <span class="route-swatch" style="color: #8e9291;"></span>
+                  <span>RFE Munich Shortwave Arc</span>
+                </div>
+              </div>
+            </div>
+          </aside>
+
+          <!-- Center: Leaflet Interactive Map -->
+          <div class="map-canvas-wrap">
+            <div id="tactical-map" role="application" aria-label="Interactive map of 1956 Hungary intelligence locations"></div>
+            <div class="map-overlay-tag">
+              CLICK ANY MARKER TO OPEN DECLASSIFIED SITE DOSSIER · SCROLL TO ZOOM
+            </div>
+          </div>
+
+          <!-- Right: Live Dossier Inspector Drawer -->
+          <aside class="dossier-drawer" id="dossier-drawer" aria-live="polite" aria-label="Selected location dossier">
+            <!-- Dynamically rendered by app.js -->
+          </aside>
+        </div>
+
+        <!-- Quick-Jump Location Index Strip -->
+        <div class="location-strip" id="location-strip" aria-label="Quick jump to confirmed locations"></div>
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         SECTION 3 — COUNTRY-BY-COUNTRY MATRIX (Steel Field #8e9291)
+         ==================================================================== -->
+    <section id="countries" class="band-steel" aria-labelledby="countries-heading">
+      <div class="container">
+        <div class="editorial-pair">
+          <div class="editorial-pair__left">
+            <div class="eyebrow">
+              <span class="eyebrow-tick" aria-hidden="true"></span>
+              <span>[03 // BY COUNTRY, NUMBER &amp; COVERAGE]</span>
+            </div>
+            <span class="mono-label" style="color: rgba(1,1,1,0.7);">
+              VERIFIED HEADCOUNT · 18 OCT – 28 NOV 1956
+            </span>
+          </div>
+          <div class="editorial-pair__right">
+            <h2 id="countries-heading" class="section-thesis balance">
+              Western intelligence agencies fielded virtually no undercover Hungarian-speaking networks; only the Soviet KGB/GRU operated at scale inside Hungary.
+            </h2>
+          </div>
+        </div>
+
+        <div class="country-matrix" id="country-matrix">
+          <div class="country-row country-row--head" aria-hidden="true">
+            <div>Country &amp; Service</div>
+            <div>Undercover In-Country</div>
+            <div>Diplomatic / Border / External</div>
+            <div>Language, Coverage &amp; Declassified Assessment</div>
+            <div>Geographic Reach</div>
+          </div>
+          <!-- Rows populated by app.js with institutional SVG emblems -->
+        </div>
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         SECTION 4 — AMERICAN REALITY DOCUMENTARY CHAPTERS (Field Olive #505544)
+         ==================================================================== -->
+    <section id="analysis" class="band-olive" aria-labelledby="analysis-heading">
+      <div class="container">
+        <div class="editorial-pair">
+          <div class="editorial-pair__left">
+            <div class="eyebrow">
+              <span class="eyebrow-tick" aria-hidden="true"></span>
+              <span>[04 // FIELD ANALYSIS · MORI 1203072]</span>
+            </div>
+            <span class="mono-label" style="color: rgba(255,255,255,0.72);">
+              WHAT ACTUALLY HAPPENED BEHIND THE CABLES
+            </span>
+          </div>
+          <div class="editorial-pair__right">
+            <h2 id="analysis-heading" class="section-thesis balance">
+              Three structural failures defined American intelligence reality in Autumn 1956: language scarcity, border restrictions, and a one-sided geographic lens.
+            </h2>
+          </div>
+        </div>
+
+        <div class="doc-chapters">
+          <!-- Chapter 1 -->
+          <article class="doc-chapter">
+            <div class="doc-chapter__media">
+              <img
+                src="assets/vienna-station.jpg"
+                alt="1956 Vienna shortwave radio monitoring and intelligence desk with vacuum-tube receivers and blank contour map"
+              />
+              <span class="doc-chapter__caption">[FIG. 01 // VIENNA &amp; MUNICH RADIO MONITORING]</span>
+            </div>
+            <div class="doc-chapter__body">
+              <span class="mono-label" style="color: var(--color-marker);">[CHAPTER 01 · VIENNA BOTTLENECK]</span>
+              <h3 class="doc-chapter__title">Running a Crisis Like an Improvised Newspaper Office</h3>
+              <p class="doc-chapter__text pretty">
+                Because official-cover staff officers in Vienna were barred from traveling to the Hungarian frontier, CIA's few usable Hungarian speakers had to commute back to Vienna for every debrief — forcing case officers to arrange secure phone calls and safehouses while exhausted by unnecessary all-night duty shifts without interpreters. Meanwhile, CIA Headquarters frantically searched old personnel files for resettled wartime radio operators — a scramble the 1958 historian compared to <em>"an old comedy where in the frantic search for a missing person, people begin to ransack the bureau drawers."</em>
+              </p>
+              <blockquote class="doc-chapter__quote">
+                "Reacted to the suddenly fluid and frenetic circumstances of the situation the only way it could, which was by throwing everyone available into the job of covering the crisis on a hit-or-miss basis, somewhat the way a newspaper office does, when suddenly confronted with a catastrophic event." — <strong>CSH Vol. I, p. III-2 [77]</strong>
+              </blockquote>
+            </div>
+          </article>
+
+          <!-- Chapter 2 -->
+          <article class="doc-chapter doc-chapter--reverse">
+            <div class="doc-chapter__media">
+              <img
+                src="assets/border-corridor.jpg"
+                alt="Misty November 1956 dawn along an Austro-Hungarian border road lined with bare autumn poplars and a distant watchtower"
+              />
+              <span class="doc-chapter__caption">[FIG. 02 // BURGENLAND – TRANSDANUBIA BORDER CORRIDOR]</span>
+            </div>
+            <div class="doc-chapter__body">
+              <span class="mono-label" style="color: var(--color-marker);">[CHAPTER 02 · ONE-SIDED MIRROR]</span>
+              <h3 class="doc-chapter__title">Why Western Border Contacts Distorted Washington's Picture of Budapest</h3>
+              <p class="doc-chapter__text pretty">
+                Nearly all cabled CIA field intelligence came from 4–5 impromptu border contacts living in <strong>Kőszeg, Szentgotthárd, Sopron, Győr, and Veszprém</strong>. Because almost nobody left revolutionary Budapest to visit the border except hurried supply-truck drivers, Vienna had solid visibility into Western Transdanubian councils but near-zero clarity on the capital. Skewed by provincial skepticism, Vienna cabled think-pieces on Oct 30–31 claiming Imre Nagy was discredited — the exact days Nagy was restoring multi-party coalition politics in Budapest.
+              </p>
+              <blockquote class="doc-chapter__quote">
+                "The fact that we were not getting news from the storm center of the revolution at Budapest or on a country-wide basis meant not only that our intelligence was one-sided but also that much of our planning which was based on this intelligence, was one-sided." — <strong>CSH Vol. I, p. III-8 [83]</strong>
+              </blockquote>
+            </div>
+          </article>
+
+          <!-- Chapter 3 -->
+          <article class="doc-chapter">
+            <div class="doc-chapter__media">
+              <img
+                src="assets/danube-nov4.jpg"
+                alt="Early dawn over the Danube and Chain Bridge in Budapest on November 4, 1956, with thin columns of smoke rising above Castle Hill"
+              />
+              <span class="doc-chapter__caption">[FIG. 03 // BUDAPEST DANUBE DAWN · 4 NOVEMBER 1956]</span>
+            </div>
+            <div class="doc-chapter__body">
+              <span class="mono-label" style="color: var(--color-marker);">[CHAPTER 03 · RAILWAY WARNING &amp; NON-INTERVENTION]</span>
+              <h3 class="doc-chapter__title">The Railway Teletype Paradox &amp; "Wishful Blindness"</h3>
+              <p class="doc-chapter__text pretty">
+                At <strong>01:23 on October 29</strong>, fresh Soviet troops crossed into Hungary at Záhony. Without any spy agency directing them, Hungarian MÁV railway stationmasters at Záhony and Nyíregyháza teletyped exact troop counts and directions west to Győr, where couriers handed them to CIA border contacts on Oct 30–31. Yet while Moscow massed 17 divisions and KGB Chief Serov prepared the Tököl trap, Washington held firm to its strict non-intervention ukase (Oct 28 &amp; Nov 1) and debated coalition cabinets until Soviet tanks entered Budapest at dawn on November 4.
+              </p>
+              <blockquote class="doc-chapter__quote">
+                "This breath-taking and undreamed-of state of affairs not only caught many Hungarians off guard, it also caught us off-guard, for which we can hardly be blamed since we had no inside information, little outside information, and could not read the Russians' minds." — <strong>CSH Vol. I, p. III-20 [95]</strong>
+              </blockquote>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Standalone Declaration Punctuation (Anduril Black Stage) -->
+    <section class="declaration-band" aria-label="Direct CIA Policy Quote">
+      <span class="mono-label" style="color: var(--color-marker);">[CIA HEADQUARTERS DIRECTIVE · 1 NOVEMBER 1956]</span>
+      <p class="declaration-text balance">
+        "BUT NOTHING MUST HAPPEN WHICH WOULD JUSTIFY CHARGE OF INTERVENTION."
+      </p>
+      <p class="declaration-sub">
+        VERBATIM DAILY CABLE UKASE · CIA CLANDESTINE SERVICES HISTORY VOL. I, SECTION III-20 [PAGE 95]
+      </p>
+    </section>
+
+    <!-- ====================================================================
+         SECTION 5 — CHRONOLOGY (Warm Paper #f1f0ea)
+         ==================================================================== -->
+    <section id="chronology" class="band-paper" aria-labelledby="chronology-heading">
+      <div class="container">
+        <div class="editorial-pair">
+          <div class="editorial-pair__left">
+            <div class="eyebrow eyebrow--wine">
+              <span class="eyebrow-tick" aria-hidden="true"></span>
+              <span>[05 // DECLASSIFIED CHRONOLOGY]</span>
+            </div>
+            <span class="mono-label" style="color: rgba(1,1,1,0.62);">
+              42-DAY OPERATIONAL LEDGER · 18 OCT – 28 NOV 1956
+            </span>
+          </div>
+          <div class="editorial-pair__right">
+            <h2 id="chronology-heading" class="section-thesis balance">
+              Cable traffic, border probes, railway warnings, and KGB counter-operations day by day.
+            </h2>
+          </div>
+        </div>
+
+        <div class="timeline-filters" role="tablist" aria-label="Filter timeline entries">
+          <button type="button" class="timeline-tab is-active" data-filter="all">All Entries (13)</button>
+          <button type="button" class="timeline-tab" data-filter="cia">CIA Cables &amp; Policy</button>
+          <button type="button" class="timeline-tab" data-filter="border">Border &amp; Rail Sources</button>
+          <button type="button" class="timeline-tab" data-filter="soviet">Soviet / KGB Operations</button>
+          <button type="button" class="timeline-tab" data-filter="ground">Budapest Ground Events</button>
+        </div>
+
+        <div class="timeline-list" id="timeline-list">
+          <!-- Populated by app.js -->
+        </div>
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         SECTION 6 — NUMBERED CLOSING DIPTYCH & PRIMARY ARCHIVES
+         ==================================================================== -->
+    <section id="archives" class="diptych" aria-label="Primary archival sources">
+      <!-- Left Panel: Olive Field (Folio 01) -->
+      <div class="diptych-panel diptych-panel--olive">
+        <div class="diptych-top">
+          <h2 class="diptych-title">Primary Declassified Source</h2>
+          <a
+            href="https://nsarchive2.gwu.edu/NSAEBB/NSAEBB206/CSH_Hungarian_Revolution_Vol1.pdf"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="arrow-link"
+          >
+            <span>Download Full 32-Page PDF</span>
+            <span aria-hidden="true">↗</span>
+          </a>
+        </div>
+
+        <div class="diptych-art">
+          <img
+            src="assets/vienna-station.jpg"
+            alt="Archival intelligence monitoring desk representing CIA Clandestine Services History Volume I"
+          />
+          <span class="diptych-folio" aria-hidden="true">01</span>
+        </div>
+
+        <p style="font-size: 15.5px; line-height: 1.55; opacity: 0.9;">
+          Every American figure, quote, border town, and operational restriction on this site is verified directly against <strong>CIA Clandestine Services History, Volume I of II: The Hungarian Revolution and Planning for the Future (23 October – 4 November 1956)</strong>, <code>MORI DocID: 1203072</code>, authored January 1958 and declassified March 2005 via FOIA.
+        </p>
+
+        <div class="archive-grid">
+          <a
+            href="https://nsarchive2.gwu.edu/NSAEBB/NSAEBB206/CSH_Hungarian_Revolution_Vol1.pdf"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="archive-card"
+          >
+            <span class="archive-logo" aria-hidden="true">
+              <!-- National Security Archive / GWU Emblem -->
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+                <path d="M4 20h16M6 20V10m4 10V10m4 10V10m4 10V10M3 10l9-6 9 6H3z"/>
+              </svg>
+            </span>
+            <div>
+              <div class="archive-card__name">National Security Archive (GWU)</div>
+              <div class="archive-card__meta">NSAEBB 206 · CSH Vol. 1 PDF</div>
+            </div>
+          </a>
+
+          <a
+            href="https://www.cia.gov/readingroom/"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="archive-card"
+          >
+            <span class="archive-logo" aria-hidden="true">
+              <!-- CIA Compass Star Emblem -->
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+                <circle cx="12" cy="12" r="9"/>
+                <polygon points="12,4 14.2,9.8 20,12 14.2,14.2 12,20 9.8,14.2 4,12 9.8,9.8" fill="currentColor" stroke="none"/>
+              </svg>
+            </span>
+            <div>
+              <div class="archive-card__name">CIA FOIA Reading Room</div>
+              <div class="archive-card__meta">MORI DocIDs 1203072 &amp; 1203073</div>
+            </div>
+          </a>
+        </div>
+      </div>
+
+      <!-- Right Panel: Steel Field (Folio 02) -->
+      <div class="diptych-panel diptych-panel--steel">
+        <div class="diptych-top">
+          <h2 class="diptych-title">Companion Archives &amp; Repository</h2>
+          <a
+            href="https://github.com/ngdgabi/hungary-1956-intelligence-map"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="arrow-link"
+          >
+            <span>Inspect GitHub Source</span>
+            <span aria-hidden="true">↗</span>
+          </a>
+        </div>
+
+        <div class="diptych-art">
+          <img
+            src="assets/border-corridor.jpg"
+            alt="Austro-Hungarian border corridor representing cross-border historical intelligence documentation"
+          />
+          <span class="diptych-folio" aria-hidden="true">02</span>
+        </div>
+
+        <p style="font-size: 15.5px; line-height: 1.55; color: #121212;">
+          Cross-referenced with declassified British Foreign Office legation dispatches (Sir Leslie Fry &amp; Lt. Col. James Cowley), Wilson Center Cold War International History Project (CWIHP) Soviet Presidium &amp; Yugoslav records, and Radio Free Europe / Radio Liberty broadcast transcripts.
+        </p>
+
+        <div class="archive-grid">
+          <a
+            href="https://digitalarchive.wilsoncenter.org/"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="archive-card"
+          >
+            <span class="archive-logo" aria-hidden="true">
+              <!-- Wilson Center CWIHP Archive Emblem -->
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+                <circle cx="12" cy="12" r="9"/>
+                <path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/>
+              </svg>
+            </span>
+            <div>
+              <div class="archive-card__name">Wilson Center Digital Archive</div>
+              <div class="archive-card__meta">CWIHP · Soviet &amp; Yugoslav Files</div>
+            </div>
+          </a>
+
+          <a
+            href="https://www.rferl.org/"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="archive-card"
+          >
+            <span class="archive-logo" aria-hidden="true">
+              <!-- RFE/RL Broadcast Signal Emblem -->
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+                <circle cx="12" cy="12" r="2.2" fill="currentColor"/>
+                <path d="M8.5 8.5a5 5 0 0 0 0 7M15.5 8.5a5 5 0 0 1 0 7M5.5 5.5a9 9 0 0 0 0 13M18.5 5.5a9 9 0 0 1 0 13"/>
+              </svg>
+            </span>
+            <div>
+              <div class="archive-card__name">Radio Free Europe / RL</div>
+              <div class="archive-card__meta">Munich Monitoring &amp; Rebroadcasts</div>
+            </div>
+          </a>
+
+          <a
+            href="https://www.nationalarchives.gov.uk/"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="archive-card"
+          >
+            <span class="archive-logo" aria-hidden="true">
+              <!-- UK National Archives Shield Emblem -->
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+                <path d="M12 3l7 3v6c0 4.5-3 7.8-7 9-4-1.2-7-4.5-7-9V6l7-3z"/>
+                <path d="M12 8v8M9 11h6"/>
+              </svg>
+            </span>
+            <div>
+              <div class="archive-card__name">UK National Archives (Kew)</div>
+              <div class="archive-card__meta">FO 371 · Budapest Legation</div>
+            </div>
+          </a>
+
+          <a
+            href="https://github.com/ngdgabi/hungary-1956-intelligence-map"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="archive-card"
+          >
+            <span class="archive-logo" aria-hidden="true">
+              <!-- Official GitHub Octocat SVG -->
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
+                <path d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.58.11.79-.25.79-.56 0-.28-.01-1.02-.02-2-3.2.7-3.88-1.54-3.88-1.54-.52-1.33-1.28-1.69-1.28-1.69-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.71 1.26 3.37.96.1-.75.4-1.26.73-1.55-2.55-.29-5.24-1.28-5.24-5.69 0-1.26.45-2.29 1.19-3.09-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.18 1.18a11.08 11.08 0 0 1 5.79 0c2.21-1.49 3.18-1.18 3.18-1.18.63 1.59.23 2.76.11 3.05.74.8 1.19 1.83 1.19 3.09 0 4.42-2.69 5.39-5.26 5.68.41.36.78 1.06.78 2.13 0 1.54-.01 2.78-.01 3.16 0 .31.21.68.8.56A11.51 11.51 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5z"/>
+              </svg>
+            </span>
+            <div>
+              <div class="archive-card__name">GitHub Pages Repository</div>
+              <div class="archive-card__meta">Open Archival Dataset &amp; Map</div>
+            </div>
+          </a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ======================================================================
+       FOOTER DIRECTORY (Black Stage)
+       ====================================================================== -->
+  <footer class="site-footer" role="contentinfo">
+    <div class="container">
+      <div class="footer-top">
+        <div class="footer-brand">
+          <div class="nav-brand">
+            <span class="eyebrow-tick" aria-hidden="true"></span>
+            <span>ONE OFFICER. ZERO NETWORK. (1956)</span>
+          </div>
+          <p style="font-size: 14px; color: var(--color-steel); max-width: 360px; line-height: 1.5;">
+            Historical research visualization grounded strictly in declassified CIA Clandestine Services Histories (MORI DocID 1203072) and companion Cold War archives. No fictional or unverified operatives are plotted.
+          </p>
+        </div>
+
+        <div class="footer-col">
+          <span class="footer-col__head">Dossier</span>
+          <a href="#proof">Quantified Proof</a>
+          <a href="#map-section">Tactical Map</a>
+          <a href="#countries">Country Matrix</a>
+          <a href="#analysis">Field Analysis</a>
+          <a href="#chronology">Chronology</a>
+        </div>
+
+        <div class="footer-col">
+          <span class="footer-col__head">Sources</span>
+          <a href="https://nsarchive2.gwu.edu/NSAEBB/NSAEBB206/CSH_Hungarian_Revolution_Vol1.pdf" target="_blank" rel="noopener noreferrer">NSAEBB 206 PDF</a>
+          <a href="https://www.cia.gov/readingroom/" target="_blank" rel="noopener noreferrer">CIA FOIA Reading Room</a>
+          <a href="https://digitalarchive.wilsoncenter.org/" target="_blank" rel="noopener noreferrer">Wilson Center CWIHP</a>
+          <a href="https://www.nationalarchives.gov.uk/" target="_blank" rel="noopener noreferrer">UK National Archives</a>
+        </div>
+
+        <div class="footer-col">
+          <span class="footer-col__head">Methodological Note</span>
+          <p style="font-size: 13px; color: rgba(255,255,255,0.68); line-height: 1.5;">
+            Distinguishes rigorously between (1) resident official-cover intelligence officers, (2) deep-cover networks (zero confirmed for Western services), (3) cross-border Vienna probes, and (4) the Soviet KGB/GRU military apparatus.
+          </p>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <span>PRIMARY DOCUMENT: CIA CSH VOL. I (MORI DOCID 1203072) · 18 OCT – 28 NOV 1956</span>
+        <span>HOSTED ON GITHUB PAGES · OPEN HISTORICAL REFERENCE</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Scripts -->
+  <script
+    src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"
+    integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo="
+    crossorigin=""
+  ></script>
+  <script src="data.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
