@@ -1,10 +1,12 @@
-# One Officer. Zero Network. — Foreign Intelligence in Hungary (18 Oct – 28 Nov 1956)
+# Operatív felderítés 1956? — Szolgálat-antagonisztikus térkép, erőforrások és forráskritika
 
-An interactive geospatial dossier and primary-source historical analysis examining how many undercover, Hungarian-speaking foreign operatives actually worked inside Hungary between **18 October and 28 November 1956** — grounded directly in the declassified American intelligence record.
+> **Szolgálat-antagonisztikus történeti-hírszerzési dosszié (1956. október 18. – november 28.)**  
+> 10 szembenálló hírszerző és információs szereplő · 22 igazolt műveleti helyszín · 7 műveleti vektor · 8 megcáfolt mítosz · 25 forráskritikai tétel · 9 nyelv
 
-**Live Site (9 Languages):**
-- **English (EN):** [https://ngdgabi.github.io/hungary-1956-intelligence-map/](https://ngdgabi.github.io/hungary-1956-intelligence-map/)
-- **Magyar (HU):** [https://ngdgabi.github.io/hungary-1956-intelligence-map/hu/](https://ngdgabi.github.io/hungary-1956-intelligence-map/hu/)
+## Élő oldal (GitHub Pages — 9 nyelven)
+
+- **Magyar (HU — Főoldal):** [https://ngdgabi.github.io/hungary-1956-intelligence-map/](https://ngdgabi.github.io/hungary-1956-intelligence-map/) ([/hu/](https://ngdgabi.github.io/hungary-1956-intelligence-map/hu/))
+- **English (EN):** [https://ngdgabi.github.io/hungary-1956-intelligence-map/en/](https://ngdgabi.github.io/hungary-1956-intelligence-map/en/)
 - **Română (RO):** [https://ngdgabi.github.io/hungary-1956-intelligence-map/ro/](https://ngdgabi.github.io/hungary-1956-intelligence-map/ro/)
 - **Čeština (CZ):** [https://ngdgabi.github.io/hungary-1956-intelligence-map/cz/](https://ngdgabi.github.io/hungary-1956-intelligence-map/cz/)
 - **Srpski (SRB):** [https://ngdgabi.github.io/hungary-1956-intelligence-map/srb/](https://ngdgabi.github.io/hungary-1956-intelligence-map/srb/)
@@ -13,28 +15,40 @@ An interactive geospatial dossier and primary-source historical analysis examini
 - **中文 (ZH):** [https://ngdgabi.github.io/hungary-1956-intelligence-map/zh/](https://ngdgabi.github.io/hungary-1956-intelligence-map/zh/)
 - **Deutsch (DE):** [https://ngdgabi.github.io/hungary-1956-intelligence-map/de/](https://ngdgabi.github.io/hungary-1956-intelligence-map/de/)
 
-## Primary Source
+---
 
-- **CIA Clandestine Services History, Volume I of II:** *The Hungarian Revolution and Planning for the Future (23 October – 4 November 1956)*, `MORI DocID: 1203072` (written January 1958, approved for release March 2005).
-- Published by the **National Security Archive (George Washington University)**, Electronic Briefing Book No. 206: [`CSH_Hungarian_Revolution_Vol1.pdf`](https://nsarchive2.gwu.edu/NSAEBB/NSAEBB206/CSH_Hungarian_Revolution_Vol1.pdf).
+## Szolgálat-antagonisztikus erőforrás-egyenleg (1956. okt. 18. – nov. 28.)
 
-## Key Verified Findings ("The American Reality")
+| Szolgálat / Szereplő | Blokk | HUMINT | Magyar nyelv | SIGINT / Rádió | Budapesti mozgástér | Határ / Külső háló | Műveleti mandátum |
+| :--- | :--- | :---: | :---: | :---: | :---: | :---: | :---: |
+| **CIA (USA)** | Nyugati | 8 | 15 | 62 | 12 | 58 | **0** |
+| **MI6 / SIS (UK)** | Nyugati | 6 | 12 | 35 | 18 | 25 | **0** |
+| **BND / Gehlen (NSZK)** | Nyugati | 4 | 30 | 28 | 5 | 72 | **0** |
+| **SDECE (Franciaország)** | Nyugati | 3 | 10 | 18 | 10 | 18 | **0** |
+| **KGB (Szovjetunió)** | Keleti Blokk | **95** | 78 | 88 | **96** | **94** | **100** |
+| **GRU (Szovjetunió)** | Keleti Blokk | 80 | 60 | **92** | **95** | 90 | **100** |
+| **ÁVH → BM (Magyarország)** | Keleti Blokk | 35 | **100** | 40 | 28 | 45 | 60 |
+| **StB (CSR) & Securitate (RO)** | Keleti Blokk | 25 | 68 | 50 | 18 | **92** | 85 |
+| **UDBA & Jugoszláv Nagykövetség** | Semleges / YU | 48 | 75 | 32 | 52 | 64 | 25 |
+| **Nemzetközi Sajtó & MÁV** | Civil / Nyílt | **84** | **92** | 76 | **88** | 82 | **0** |
 
-| Country / Service | Undercover Hungarian-Speaking In-Country Operatives | External / Diplomatic / Border Personnel | Coverage (18 Oct – 28 Nov 1956) |
-| :--- | :--- | :--- | :--- |
-| **United States (CIA / Legation)** | **1** official-cover resident (**Géza Katona**, U.S. Legation Budapest); **0** deep-cover network | **0** Hungarian-speaking case officers in Vienna on Oct 23 → **~7** ad-hoc non-staff border speakers by Oct 31; **2** contract agents crossed briefly (Oct 26–Nov 4); **+1** TDY communicator reached Budapest Nov 2 | Fair in Western Transdanubia (4–5 one-time border contacts: Kőszeg, Szentgotthárd, Sopron, Győr, Veszprém); near-zero inside Budapest and Northeast Hungary |
-| **United Kingdom (MI6 / Legation)** | **0** confirmed undercover network | **1–2** diplomatic/attaché officers (Sir Leslie Fry, Lt. Col. James Cowley — inspected captured Soviet T-54 tank) | Central Budapest diplomatic observation; heavily diverted by Suez Crisis |
-| **West Germany (BND)** | **0** confirmed in-country network | Pullach HQ & Austrian border/refugee debriefers | External border & post-Nov 4 refugee reporting only |
-| **France (SDECE / Legation)** | **0** confirmed in-country network | Budapest diplomatic mission & Vienna listening post | Minimal; diverted by Suez Crisis |
-| **Neutral States (Austria, Switzerland, Sweden / Red Cross)** | **0** clandestine operatives | Legal border authorities & Budapest humanitarian convoys | High legal mobility; praised by CIA as less biased than Western diplomats |
-| **Yugoslavia (UDBA / Embassy)** | Diplomatic & UDBA liaison staff (bilingual) | Budapest Embassy (granted asylum to Imre Nagy Nov 4–22) | High political access to Nagy circle; unable to prevent Nov 22 KGB abduction |
-| **Soviet Union (KGB / GRU)** | **Dozens–hundreds** (KGB Chairman Ivan Serov, Amb. Yuri Andropov, military Special Departments) | 17 invading divisions (*Operation Whirlwind*) | Blindsided Oct 23–28; total 19-county control Nov 4–28 |
+---
 
-## Features
+## Fő modulok az oldalon
 
-- **Interactive Leaflet Tactical Map** plotting **18 confirmed historical locations** (diplomatic missions, CIA Vienna Base, Burgenland border contacts, MÁV railway teletype nodes, Munich RFE/BND, and Soviet KGB/military hubs) with 4-phase timeline filtering (18 Oct – 28 Nov), category & country filters, operational relay vectors, basemap switcher, and live dossier drawer.
-- **Country-by-Country Intelligence Matrix** with institutional emblems and geographic reach metrics.
-- **42-Day Declassified Chronology** filterable by CIA cables, border/rail sources, Soviet/KGB actions, and ground events.
-- **Myth-Debunking Audit (8 Major Cold War Myths)** dissecting both Soviet/Kádár White Book propaganda and Western/émigré folklore against primary declassified sources.
-- **Press & Eyewitness Information Audit** evaluating why Western correspondents *"took the prize"* in Budapest (`CSH Vol. I, p. III-26`) alongside MÁV railway stationmasters, RFE Munich monitoring, neutral convoys, and digital oral history (**[Eyewitness.hu](https://eyewitness.hu/)** — MTA–SZTE Research Group for Oral History and History Teaching).
-- **Full-Scale Academic Literature Review & Source Criticism (`Quellenkritik`)** tracing 4 historiographical waves (1956–Present), 4 methodological pillars of source criticism, and a searchable **25-Work Critical Bibliography** covering books, peer-reviewed journal articles, frontline press records, insider memoirs, propaganda artifacts, and declassified archives across all 9 languages.
+1. **Interaktív Antagonisztikus Térkép (22 igazolt helyszín, 7 műveleti vektor):**
+   - Blokk-szűrő (**Nyugati** vs. **Szovjet & Keleti Blokk [KGB, GRU, ÁVH, StB, Securitate]** vs. **Semleges/Jugoszláv [UDBA, Ausztria]** vs. **Civil Sajtó & MÁV**), 4 időszak-fázis (okt. 18. – nov. 28.), Esri Dark Gray Canvas + archivális OpenStreetMap nézet, kattintható dosszié-fiók pontos koordinátákkal és levéltári hivatkozásokkal.
+   - Kiterjesztve a keleti blokk kulcspontjaira: **Köztársaság tér (ÁVH összeomlás)**, **Komárno/Pozsony (StB határzár)**, **Nagyvárad/Arad (Securitate)**, **Snagov (Nagy Imre internálása nov. 23-tól)**.
+2. **Szolgálat vs. Szolgálat Antagonisztikus Összehasonlító (`#resources`):**
+   - Fej-fej melletti interaktív összehasonlító (CIA vs. KGB, MI6 vs. GRU, BND vs. StB/Securitate, UDBA vs. KGB, CIA vs. Sajtó & MÁV) 6-dimenziós tükör-sávdiagrammal és teljes 10×6 erőforrás-mátrixszal.
+3. **8 Mítosz Cáfolata (`#myths`):** Szovjet/Kádár „Fehér Könyvek”, Red Sox/Red Cap, SZER („jönnek az amerikai tankok”), titkos fegyverszállítmányok, Focus hadművelet, MI6/BND fedett hálózatok, nov. 4-i „előre tudás”, KGB „védekező” narratíva.
+4. **Sajtó- és Szemtanú-audit (`#press-audit`):** Miért a budapesti újságírók „vitték el a pálmát” (`CSH Vol. I, p. III-26`), a MÁV vasúti távgépíró szerepe, és az **[Eyewitness.hu](https://eyewitness.hu/)** (MTA–SZTE Elbeszélt Történelem és Történelemtanítás Kutatócsoport) szóbeli történelmi forrásértéke.
+5. **Teljes Szakirodalmi Áttekintés és Forráskritika (`#literature`):** 4 történetírói hullám (1956–jelen), 4 `Quellenkritik` módszertani kritérium, és kereshető **25 tételes kritikai bibliográfia** (könyvek, lektorált folyóiratcikkek, sajtótudósítások, emlékiratok, propagandakiadványok és feloldott levéltári gyűjtemények).
+
+## Elsődleges források
+
+- **CIA Clandestine Services History, Vol. I of II:** [`CSH_Hungarian_Revolution_Vol1.pdf`](https://nsarchive2.gwu.edu/NSAEBB/NSAEBB206/CSH_Hungarian_Revolution_Vol1.pdf) (`MORI DocID: 1203072`, NSAEBB No. 206, George Washington University)
+- **CIA FOIA Electronic Reading Room:** [cia.gov/readingroom](https://www.cia.gov/readingroom/) (`MORI DocIDs 1203072 & 1203073`)
+- **Wilson Center Digital Archive (CWIHP):** [digitalarchive.wilsoncenter.org](https://digitalarchive.wilsoncenter.org/) (Malin-jegyzetek, Szerov-táviratok, jugoszláv iratok)
+- **ÁBTL (Budapest):** [abtl.hu](https://www.abtl.hu/) (ÁVH/BM és KGB-iratok)
+- **Eyewitness.hu (MTA–SZTE):** [eyewitness.hu](https://eyewitness.hu/) (1956-os szemtanú-interjúk és elbeszélt történelem)

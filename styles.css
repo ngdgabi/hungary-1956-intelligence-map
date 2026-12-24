@@ -155,7 +155,7 @@ button {
 .nav-links {
   display: flex;
   align-items: center;
-  gap: 36px;
+  gap: 24px;
 }
 
 .nav-links a {
@@ -621,6 +621,432 @@ button {
   font-size: 12px;
   color: var(--color-marker);
   white-space: nowrap;
+}
+
+/* Antagonistic Bloc Filter Strip above Map */
+.bloc-filter-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  padding: 12px 16px;
+  border: 1px solid var(--color-graphite);
+  border-bottom: none;
+  background: #0c0c0b;
+  align-items: center;
+}
+
+.bloc-filter-label {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--color-steel);
+  margin-right: 6px;
+}
+
+.bloc-btn {
+  padding: 6px 11px;
+  border: 1px solid var(--color-graphite);
+  border-radius: var(--radius-sharp);
+  background: #141413;
+  color: rgba(255, 255, 255, 0.82);
+  font-family: var(--font-mono);
+  font-size: 11px;
+  letter-spacing: 0.04em;
+  transition: all 0.2s ease-out;
+}
+
+.bloc-btn:hover {
+  border-color: var(--color-white);
+  color: var(--color-white);
+}
+
+.bloc-btn.is-active {
+  background: var(--color-marker);
+  border-color: var(--color-marker);
+  color: var(--color-ink);
+  font-weight: 600;
+}
+
+.bloc-btn[data-bloc="EAST"].is-active {
+  background: var(--color-wine-bright);
+  border-color: var(--color-wine-bright);
+  color: var(--color-white);
+}
+
+/* ============================================================================
+   SECTION 3 — SERVICE-ANTAGONISTIC RESOURCE & CAPACITY COMPARATOR
+   ============================================================================ */
+.band-resources {
+  background: #0a0a09;
+  color: var(--color-white);
+  padding: 88px 0 96px;
+  border-top: 1px solid var(--color-graphite);
+}
+
+.res-hero-split {
+  display: grid;
+  grid-template-columns: repeat(12, 1fr);
+  gap: 24px;
+  margin-bottom: 48px;
+  align-items: center;
+}
+
+.res-hero-split__media {
+  grid-column: 1 / span 6;
+  position: relative;
+  border: 1px solid var(--color-graphite);
+  border-radius: var(--radius-sharp);
+  overflow: hidden;
+}
+
+.res-hero-split__media img {
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+}
+
+.res-blocs-grid {
+  grid-column: 7 / span 6;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 14px;
+}
+
+.bloc-summary-card {
+  border: 1px solid var(--color-graphite);
+  border-radius: var(--radius-sharp);
+  background: #121211;
+  padding: 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.bloc-summary-card--east {
+  border-top: 2px solid var(--color-wine-bright);
+}
+
+.bloc-summary-card--west {
+  border-top: 2px solid var(--color-marker);
+}
+
+.bloc-summary-card--neutral {
+  border-top: 2px solid var(--color-mist);
+}
+
+.bloc-summary-card--civil {
+  border-top: 2px solid #8ea077;
+}
+
+.bloc-summary-card__head {
+  font-family: var(--font-mono);
+  font-size: 10.5px;
+  font-weight: 600;
+  letter-spacing: 0.05em;
+  color: var(--color-marker);
+}
+
+.bloc-summary-card--east .bloc-summary-card__head {
+  color: #e97585;
+}
+
+.bloc-summary-card__stat {
+  font-size: 16px;
+  font-weight: 600;
+  line-height: 1.24;
+  color: var(--color-white);
+}
+
+.bloc-summary-card__agencies {
+  font-family: var(--font-mono);
+  font-size: 10.5px;
+  color: var(--color-steel);
+}
+
+.bloc-summary-card__verdict {
+  font-size: 13px;
+  line-height: 1.48;
+  color: rgba(255, 255, 255, 0.8);
+}
+
+/* Head-to-Head Service Comparator Shell */
+.comparator-shell {
+  border: 1px solid var(--color-graphite);
+  background: #060606;
+  padding: 28px;
+  border-radius: var(--radius-sharp);
+  margin-bottom: 52px;
+}
+
+.comparator-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 16px;
+  padding-bottom: 20px;
+  border-bottom: 1px solid var(--color-graphite);
+  margin-bottom: 24px;
+}
+
+.comparator-title {
+  font-size: 24px;
+  font-weight: 600;
+  letter-spacing: -0.015em;
+}
+
+.preset-row {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.preset-btn {
+  padding: 6px 10px;
+  border: 1px solid var(--color-graphite);
+  border-radius: var(--radius-sharp);
+  background: #141413;
+  color: rgba(255, 255, 255, 0.86);
+  font-family: var(--font-mono);
+  font-size: 11px;
+  transition: all 0.18s ease-out;
+}
+
+.preset-btn:hover,
+.preset-btn.is-active {
+  border-color: var(--color-marker);
+  background: #1f1d14;
+  color: var(--color-marker);
+}
+
+.comparator-selectors {
+  display: grid;
+  grid-template-columns: 1fr 64px 1fr;
+  gap: 16px;
+  align-items: end;
+  margin-bottom: 28px;
+}
+
+.comp-select-group {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.comp-select {
+  width: 100%;
+  padding: 11px 12px;
+  background: #141413;
+  color: var(--color-white);
+  border: 1px solid var(--color-graphite);
+  border-radius: var(--radius-sharp);
+  font-family: var(--font-mono);
+  font-size: 13px;
+  font-weight: 500;
+}
+
+.comp-vs-badge {
+  height: 42px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--font-mono);
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  color: var(--color-marker);
+  border: 1px solid var(--color-graphite);
+  background: #121210;
+}
+
+/* 6-Dimension Mirror Bar Chart */
+.mirror-bars {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  margin-bottom: 28px;
+  padding-bottom: 24px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.14);
+}
+
+.mirror-row {
+  display: grid;
+  grid-template-columns: 1fr 220px 1fr;
+  gap: 14px;
+  align-items: center;
+}
+
+.mirror-track-left,
+.mirror-track-right {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.mirror-track-left {
+  justify-content: flex-end;
+}
+
+.mirror-bar-shell {
+  flex: 1;
+  height: 12px;
+  background: #1a1a18;
+  border-radius: 1px;
+  overflow: hidden;
+  display: flex;
+}
+
+.mirror-track-left .mirror-bar-shell {
+  justify-content: flex-end;
+}
+
+.mirror-fill-a {
+  height: 100%;
+  background: var(--color-marker);
+  transition: width 0.35s ease-out;
+}
+
+.mirror-fill-b {
+  height: 100%;
+  background: var(--color-wine-bright);
+  transition: width 0.35s ease-out;
+}
+
+.mirror-val {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  font-weight: 600;
+  min-width: 34px;
+  text-align: center;
+}
+
+.mirror-metric-name {
+  text-align: center;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  letter-spacing: 0.04em;
+  color: var(--color-mist);
+}
+
+/* Head-to-Head Textual Profile Cards */
+.comp-cards {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 20px;
+}
+
+.comp-card {
+  border: 1px solid var(--color-graphite);
+  background: #111110;
+  padding: 22px;
+  border-radius: var(--radius-sharp);
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.comp-card--a {
+  border-top: 2px solid var(--color-marker);
+}
+
+.comp-card--b {
+  border-top: 2px solid var(--color-wine-bright);
+}
+
+.comp-card__title {
+  font-size: 20px;
+  font-weight: 600;
+  letter-spacing: -0.015em;
+}
+
+.comp-dl-item {
+  border-top: 1px solid rgba(255, 255, 255, 0.1);
+  padding-top: 10px;
+}
+
+.comp-dl-label {
+  display: block;
+  font-family: var(--font-mono);
+  font-size: 10.5px;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: var(--color-steel);
+  margin-bottom: 3px;
+}
+
+.comp-dl-val {
+  font-size: 13.8px;
+  line-height: 1.48;
+  color: rgba(255, 255, 255, 0.88);
+}
+
+/* 10-Service Full Resource Heatmap Matrix Table */
+.res-matrix-wrap {
+  overflow-x: auto;
+  border: 1px solid var(--color-graphite);
+  background: #0d0d0c;
+}
+
+.res-matrix-table {
+  width: 100%;
+  border-collapse: collapse;
+  min-width: 760px;
+}
+
+.res-matrix-table th,
+.res-matrix-table td {
+  padding: 13px 14px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+  text-align: left;
+  font-size: 13px;
+}
+
+.res-matrix-table th {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: var(--color-steel);
+  background: #141413;
+}
+
+.res-matrix-table tr:hover td {
+  background: rgba(255, 255, 255, 0.03);
+}
+
+.bloc-chip {
+  display: inline-block;
+  padding: 2px 7px;
+  font-family: var(--font-mono);
+  font-size: 10px;
+  font-weight: 600;
+  border-radius: 2px;
+}
+
+.bloc-chip--WEST { background: rgba(255, 200, 60, 0.18); color: var(--color-marker); }
+.bloc-chip--EAST { background: var(--color-wine); color: #ffffff; }
+.bloc-chip--NEUTRAL_REG { background: rgba(216, 216, 212, 0.18); color: var(--color-mist); }
+.bloc-chip--CIVIL { background: rgba(142, 160, 119, 0.25); color: #c7d9b0; }
+
+.heat-cell {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.heat-bar {
+  margin-top: 4px;
+  width: 68px;
+  height: 4px;
+  background: rgba(255, 255, 255, 0.12);
+}
+
+.heat-bar > span {
+  display: block;
+  height: 100%;
 }
 
 /* Map Explorer Shell (1px Graphite Frame) */
@@ -1776,12 +2202,31 @@ button {
 }
 
 @media (max-width: 920px) {
+  .res-hero-split,
+  .res-blocs-grid,
+  .comparator-selectors,
+  .mirror-row,
+  .comp-cards,
   .myth-grid,
   .press-pillars-grid,
   .waves-grid,
   .crit-grid,
   .bib-row {
     grid-template-columns: 1fr;
+  }
+  .res-hero-split__media,
+  .res-blocs-grid {
+    grid-column: 1 / -1;
+  }
+  .mirror-track-left {
+    justify-content: flex-start;
+    flex-direction: row-reverse;
+  }
+  .mirror-track-left .mirror-bar-shell {
+    justify-content: flex-start;
+  }
+  .mirror-metric-name {
+    text-align: left;
   }
   .bib-link-cell {
     text-align: left;
