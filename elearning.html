@@ -1,0 +1,495 @@
+<!DOCTYPE html>
+<html lang="hu">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>E-Learning Akadémia &amp; Tudásellenőző Rendszer — 1956 Operatív Felderítés</title>
+  <meta name="description" content="Interaktív E-Learning felület és 3-módú Tudásellenőző Rendszer az 1956-os magyar forradalom hírszerzéstörténetéről: 6 modul, 12 villámkártya, 24 kérdéses vizsgaszimulátor, Forráskritikai Detektív és nyomtatható tanúsítvány." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Inter+Tight:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+  <link rel="stylesheet" href="css/v3-extensions.css" />
+  <style>
+    .lms-tabs { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 24px; }
+    .lms-tab {
+      padding: 10px 16px;
+      font-family: var(--font-mono);
+      font-size: 12px;
+      text-transform: uppercase;
+      border: 1px solid rgba(1,1,1,0.22);
+      background: #ffffff;
+      color: #010101;
+      border-radius: 2px;
+    }
+    .lms-tab.is-active { background: #111114; color: var(--color-marker); border-color: #111114; font-weight: 600; }
+
+    .lms-progress-strip {
+      background: #111114;
+      color: #ffffff;
+      padding: 18px 22px;
+      border-radius: 2px;
+      margin-bottom: 26px;
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 16px;
+    }
+    .lms-kpi-label { font-family: var(--font-mono); font-size: 10.5px; color: var(--color-steel); display: block; }
+    .lms-kpi-val { font-size: 22px; font-weight: 600; color: var(--color-marker); font-family: var(--font-mono); }
+
+    .mod-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; }
+    .mod-card {
+      background: #ffffff;
+      border: 1px solid rgba(1,1,1,0.18);
+      border-radius: 2px;
+      padding: 22px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+    .mod-card.is-done { border-left: 4px solid #505544; }
+    .mod-check-box {
+      background: #f6f5ef;
+      border: 1px solid rgba(1,1,1,0.14);
+      padding: 14px;
+      margin-top: auto;
+    }
+    .opt-btn {
+      width: 100%;
+      text-align: left;
+      padding: 10px 13px;
+      margin-top: 7px;
+      border: 1px solid rgba(1,1,1,0.2);
+      background: #ffffff;
+      color: #010101;
+      border-radius: 2px;
+      font-size: 13.8px;
+      transition: all 0.15s;
+    }
+    .opt-btn:hover { border-color: #111114; background: #f1f0ea; }
+    .opt-btn.is-correct { background: #e3ecd8; border-color: #505544; font-weight: 600; }
+    .opt-btn.is-wrong { background: #f9dfe3; border-color: #861d2c; }
+
+    .flash-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; }
+    .flash-card {
+      min-height: 170px;
+      background: #111114;
+      color: #ffffff;
+      border: 1px solid #2e2e36;
+      border-radius: 2px;
+      padding: 20px;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      transition: transform 0.18s, border-color 0.18s;
+    }
+    .flash-card:hover { border-color: var(--color-marker); transform: translateY(-2px); }
+    .flash-card.is-flipped { background: #ffffff; color: #010101; border-color: #861d2c; }
+
+    .exam-shell { background: #ffffff; border: 1px solid rgba(1,1,1,0.2); padding: 28px; border-radius: 2px; }
+    .exam-q-card { border-bottom: 1px solid rgba(1,1,1,0.12); padding: 18px 0; }
+    .detective-card { background: #ffffff; border: 1px solid rgba(1,1,1,0.18); padding: 20px; margin-bottom: 14px; border-radius: 2px; }
+
+    .cert-box {
+      background: #ffffff;
+      border: 3px double #111114;
+      padding: 40px;
+      text-align: center;
+      color: #010101;
+      max-width: 840px;
+      margin: 0 auto;
+    }
+    .cert-title { font-size: 32px; font-weight: 700; letter-spacing: -0.02em; margin: 12px 0; }
+    .cert-name { font-size: 28px; font-family: var(--font-mono); color: #861d2c; border-bottom: 2px solid #111; display: inline-block; padding: 4px 24px; margin: 16px 0; }
+    @media (max-width: 900px) { .mod-grid, .flash-grid, .lms-progress-strip { grid-template-columns: 1fr; } }
+  </style>
+</head>
+<body class="has-suite-bar">
+  <header class="nav-rail no-print" role="banner">
+    <a href="index.html" class="nav-brand">
+      <span class="eyebrow-tick" aria-hidden="true"></span>
+      <span>[OPERATÍV FELDERÍTÉS 1956?]</span>
+    </a>
+    <nav class="nav-links">
+      <a href="index.html">Fő Dosszié</a>
+      <a href="incubator.html">Inkubátor</a>
+      <a href="lessons.html">12 Óraterv</a>
+      <a href="publication.html">Publikáció</a>
+    </nav>
+    <div class="nav-actions">
+      <button type="button" id="btn-reset-lms" class="btn-outlined">Haladás törlése ↺</button>
+    </div>
+  </header>
+
+  <nav class="suite-bar no-print" aria-label="1956 Platform Modules">
+    <div class="suite-bar__inner">
+      <a href="index.html" class="suite-pill"><span class="suite-pill__dot"></span>Fő Dosszié &amp; Szimulátor (15 Szolgálat)</a>
+      <a href="incubator.html" class="suite-pill"><span class="suite-pill__dot"></span>Hálózati Harcoló Inkubátor</a>
+      <a href="lessons.html" class="suite-pill"><span class="suite-pill__dot"></span>12 Középiskolás Óraterv</a>
+      <a href="elearning.html" class="suite-pill is-current"><span class="suite-pill__dot"></span>E-Learning &amp; Tudásellenőrző</a>
+      <a href="publication.html" class="suite-pill"><span class="suite-pill__dot"></span>Tudományos Publikáció</a>
+      <a href="documentation.html" class="suite-pill"><span class="suite-pill__dot"></span>Dokumentáció</a>
+    </div>
+  </nav>
+
+  <main>
+    <section class="subpage-hero no-print">
+      <img src="assets/vienna-station.jpg" alt="1956-os hírszerzési E-learning Akadémia és Tudásellenőző Rendszer" class="subpage-hero__bg" />
+      <div class="subpage-hero__scrim"></div>
+      <div class="container subpage-hero__content">
+        <div class="eyebrow">
+          <span class="eyebrow-tick"></span>
+          <span>[E-LEARNING AKADÉMIA &amp; TUDÁSELLENŐRZŐ RENDSZER · 6 MODUL · 24 VIZSGAKÉRDÉS]</span>
+        </div>
+        <h1 class="subpage-hero__title balance">E-Learning Felület &amp; Tudásellenőző Rendszer</h1>
+        <p class="subpage-hero__lead pretty">
+          Önálló tanulási környezet középiskolások, egyetemisták és kutatók számára: dolgozd fel a <strong>6 strukturált modult</strong>, gyakorolj a <strong>12 fogalmi villámkártyával</strong>, leplezd le a propagandát a <strong>Forráskritikai Detektívben</strong>, majd tégy próbát a <strong>24 kérdéses Érettségi Vizsgaszimulátorban</strong> és nyomtasd ki teljesítési igazolásodat!
+        </p>
+      </div>
+    </section>
+
+    <section class="band-paper-v3" style="padding:44px 0 80px;">
+      <div class="container">
+        <div class="lms-progress-strip no-print">
+          <div><span class="lms-kpi-label">TELJESÍTETT MODULOK</span><span class="lms-kpi-val" id="kpi-mods">0 / 6</span></div>
+          <div><span class="lms-kpi-label">FORRÁSKRITIKAI DETEKTÍV</span><span class="lms-kpi-val" id="kpi-det">0 / 10</span></div>
+          <div><span class="lms-kpi-label">LEGJOBB VIZSGAEREDMÉNY</span><span class="lms-kpi-val" id="kpi-exam">—</span></div>
+          <div><span class="lms-kpi-label">ÖSSZEGYŰJTÖTT XP &amp; JEGY</span><span class="lms-kpi-val" id="kpi-xp">0 XP</span></div>
+        </div>
+
+        <div class="lms-tabs no-print" role="tablist">
+          <button type="button" class="lms-tab is-active" data-lms-view="modules">01 · Tanulási Modulok (6)</button>
+          <button type="button" class="lms-tab" data-lms-view="flashcards">02 · Villámkártyák (12)</button>
+          <button type="button" class="lms-tab" data-lms-view="detective">03 · Forráskritikai Detektív (10)</button>
+          <button type="button" class="lms-tab" data-lms-view="exam">04 · Nagy Vizsgaszimulátor (24)</button>
+          <button type="button" class="lms-tab" data-lms-view="certificate">05 · Teljesítési Igazolás</button>
+        </div>
+
+        <div id="lms-stage"></div>
+      </div>
+    </section>
+  </main>
+
+  <script src="js/elearning-data.js"></script>
+  <script>
+    (function () {
+      const EL = window.INTEL1956_ELEARNING;
+      const STORAGE_KEY = "intel1956_lms_v3";
+
+      let progress = {
+        completedMods: [],
+        detectiveDone: {},
+        bestExamPct: null,
+        bestExamGrade: null,
+        studentName: ""
+      };
+      try {
+        const saved = JSON.parse(localStorage.getItem(STORAGE_KEY) || "null");
+        if (saved) progress = { ...progress, ...saved };
+      } catch (_) {}
+
+      let activeView = "modules";
+      let examAnswers = {};
+      let examSubmitted = false;
+
+      function save() {
+        try { localStorage.setItem(STORAGE_KEY, JSON.stringify(progress)); } catch (_) {}
+        updateKpis();
+      }
+
+      function gradeFromPct(pct) {
+        if (pct >= 80) return "5 (Jeles)";
+        if (pct >= 65) return "4 (Jó)";
+        if (pct >= 50) return "3 (Közepes)";
+        if (pct >= 35) return "2 (Elégséges)";
+        return "1 (Elégtelen)";
+      }
+
+      function updateKpis() {
+        const mods = progress.completedMods.length;
+        const detCorrect = Object.values(progress.detectiveDone).filter(Boolean).length;
+        const xp = mods * 100 + detCorrect * 30 + (progress.bestExamPct ? Math.round(progress.bestExamPct * 5) : 0);
+        document.getElementById("kpi-mods").textContent = `${mods} / ${EL.modules.length}`;
+        document.getElementById("kpi-det").textContent = `${detCorrect} / ${EL.detectiveCases.length}`;
+        document.getElementById("kpi-exam").textContent = progress.bestExamPct !== null ? `${progress.bestExamPct}% · ${progress.bestExamGrade}` : "Még nincs";
+        document.getElementById("kpi-xp").textContent = `${xp} XP`;
+      }
+
+      function renderModules() {
+        return `<div class="mod-grid">${EL.modules
+          .map((m) => {
+            const done = progress.completedMods.includes(m.id);
+            return `
+            <article class="mod-card ${done ? "is-done" : ""}">
+              <div style="display:flex; justify-content:space-between; align-items:center;">
+                <span class="mono-label" style="color:#861d2c;">${m.code} · ${m.lessonsRef}</span>
+                <span class="mono-label" style="padding:3px 8px; background:${done ? "#505544" : "#111114"}; color:${done ? "#fff" : "#ffc83c"};">${done ? "✓ TELJESÍTVE" : "FOLYAMATBAN"}</span>
+              </div>
+              <h3 style="font-size:20px; font-weight:600; letter-spacing:-0.02em;">${m.title}</h3>
+              <p style="font-size:14px; color:#333;">${m.summary}</p>
+              <ul style="padding-left:18px; font-size:13.8px; line-height:1.52; color:#1f1f1f; display:flex; flex-direction:column; gap:6px;">
+                ${m.keyPoints.map((kp) => `<li>${kp}</li>`).join("")}
+              </ul>
+              <div class="mod-check-box" id="mcheck-${m.id}">
+                <div class="mono-label" style="color:#861d2c; margin-bottom:6px;">ELLENŐRZŐ KÉRDÉS A MODUL LEZÁRÁSÁHOZ:</div>
+                <p style="font-size:14px; font-weight:600; margin-bottom:6px;">${m.quickCheck.q}</p>
+                ${m.quickCheck.options
+                  .map(
+                    (opt, oIdx) =>
+                      `<button type="button" class="opt-btn" data-mod-check="${m.id}:${oIdx}">${opt}</button>`
+                  )
+                  .join("")}
+                <div id="mfb-${m.id}" style="margin-top:8px; font-size:13px; color:#222;"></div>
+              </div>
+            </article>`;
+          })
+          .join("")}</div>`;
+      }
+
+      function renderFlashcards() {
+        return `
+          <p style="margin-bottom:16px; font-size:14.5px; color:#222;">Kattints bármelyik kártyára a megfordításhoz (12 alapfogalom az emelt érettségihez és forráskritikához):</p>
+          <div class="flash-grid">${EL.flashcards
+            .map(
+              (fc, i) => `
+              <div class="flash-card" data-fc="${i}" tabindex="0" role="button">
+                <span class="mono-label" style="color:#ffc83c;">KÁRTYA ${String(i + 1).padStart(2, "0")} / 12 · KATTINTS</span>
+                <div class="fc-body" style="font-size:19px; font-weight:600; line-height:1.35;">${fc.front}</div>
+                <span class="mono-label" style="opacity:0.65;">FORDÍTÁS ↻</span>
+              </div>`
+            )
+            .join("")}</div>`;
+      }
+
+      function renderDetective() {
+        return `
+          <p style="margin-bottom:18px; font-size:15px; color:#222;">Döntsd el mind a 10 állításról, hogy <strong>IGAZOLT LEVÉLTÁRI TÉNY</strong> vagy <strong>HIDEGHÁBORÚS MÍTOSZ / FÉLREVEZETÉS</strong>!</p>
+          ${EL.detectiveCases
+            .map((dc, idx) => {
+              const answered = progress.detectiveDone[idx] !== undefined;
+              const ok = progress.detectiveDone[idx] === true;
+              return `
+              <article class="detective-card">
+                <span class="mono-label" style="color:#861d2c;">ESET ${String(idx + 1).padStart(2, "0")} / 10</span>
+                <p style="font-size:16.5px; font-weight:600; margin:8px 0 12px;">${dc.statement}</p>
+                <div style="display:flex; gap:10px; flex-wrap:wrap;">
+                  <button type="button" class="lms-tab" data-det="${idx}:FACT">✓ IGAZOLT TÉNY</button>
+                  <button type="button" class="lms-tab" data-det="${idx}:MYTH">✕ MÍTOSZ / PROPAGANDA</button>
+                </div>
+                ${
+                  answered
+                    ? `<div style="margin-top:12px; padding:12px; background:${ok ? "#e3ecd8" : "#f9dfe3"}; border-left:4px solid ${ok ? "#505544" : "#861d2c"}; font-size:13.8px;">
+                        <strong>${ok ? "HELYES BESOROLÁS!" : "TÉVES BESOROLÁS — NÉZD MEG A FORRÁST:"}</strong> ${dc.proof}
+                       </div>`
+                    : ""
+                }
+              </article>`;
+            })
+            .join("")}`;
+      }
+
+      function renderExam() {
+        let score = 0;
+        if (examSubmitted) {
+          EL.quizBank.forEach((q) => {
+            if (examAnswers[q.id] === q.correct) score++;
+          });
+        }
+        const pct = Math.round((score / EL.quizBank.length) * 100);
+
+        return `
+          <div class="exam-shell">
+            <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:12px; border-bottom:2px solid #111; padding-bottom:14px; margin-bottom:16px;">
+              <div>
+                <span class="mono-label" style="color:#861d2c;">NAGY VIZSGASZIMULÁTOR · 24 KÉRDÉS (15 SZOLGÁLAT, IDŐMODELL, EBI, FORRÁSKRITIKA)</span>
+                <h2 style="font-size:24px; font-weight:600; margin-top:4px;">Emelt szintű tudásellenőrző teszt</h2>
+              </div>
+              <div style="display:flex; gap:8px;">
+                <button type="button" id="btn-submit-exam" class="lms-tab is-active">Teszt kiértékelése ✓</button>
+                <button type="button" id="btn-reset-exam" class="lms-tab">Újrakezdés ↺</button>
+              </div>
+            </div>
+
+            ${
+              examSubmitted
+                ? `<div style="background:#111114; color:#fff; padding:20px; border-radius:2px; margin-bottom:22px;">
+                     <span class="mono-label" style="color:#ffc83c;">VIZSGAEREDMÉNY</span>
+                     <div style="font-size:28px; font-weight:700; margin:6px 0;">${score} / ${EL.quizBank.length} pont (${pct}%) — Érdemjegy: ${gradeFromPct(pct)}</div>
+                     <p style="font-size:13.5px; color:#d8d8d4;">Alább minden kérdésnél láthatod a pontos levéltári magyarázatot. Az eredményed elmentve a Teljesítési Igazoláshoz!</p>
+                   </div>`
+                : ""
+            }
+
+            ${EL.quizBank
+              .map((q, idx) => {
+                const chosen = examAnswers[q.id];
+                return `
+                <div class="exam-q-card">
+                  <div class="mono-label" style="color:#861d2c;">${String(idx + 1).padStart(2, "0")}. KÉRDÉS · ${q.topic}</div>
+                  <p style="font-size:15.5px; font-weight:600; margin:6px 0 8px;">${q.q}</p>
+                  ${q.options
+                    .map((opt, oIdx) => {
+                      let cls = "opt-btn";
+                      if (examSubmitted) {
+                        if (oIdx === q.correct) cls += " is-correct";
+                        else if (chosen === oIdx) cls += " is-wrong";
+                      } else if (chosen === oIdx) {
+                        cls += " is-correct";
+                      }
+                      return `<button type="button" class="${cls}" data-exam-q="${q.id}:${oIdx}">${String.fromCharCode(65 + oIdx)}) ${opt}</button>`;
+                    })
+                    .join("")}
+                  ${
+                    examSubmitted
+                      ? `<div style="margin-top:8px; padding:10px 12px; background:#f6f5ef; font-size:13px; border-left:3px solid #505544;"><strong>Levéltári magyarázat:</strong> ${q.explain}</div>`
+                      : ""
+                  }
+                </div>`;
+              })
+              .join("")}
+          </div>`;
+      }
+
+      function renderCertificate() {
+        const mods = progress.completedMods.length;
+        const det = Object.values(progress.detectiveDone).filter(Boolean).length;
+        const today = new Date().toLocaleDateString("hu-HU");
+        return `
+          <div class="no-print" style="max-width:840px; margin:0 auto 20px; display:flex; gap:10px; flex-wrap:wrap; align-items:center;">
+            <input type="text" id="cert-name-input" class="bib-search" style="flex:1; min-width:240px;" placeholder="Írd be a neved a tanúsítványhoz..." value="${progress.studentName || ""}" />
+            <button type="button" class="lms-tab is-active" onclick="window.print()">🖨 Igazolás nyomtatása / Mentés PDF-be</button>
+          </div>
+          <div class="cert-box print-clean">
+            <div class="mono-label" style="color:#861d2c;">OPERATÍV FELDERÍTÉS 1956? — E-LEARNING AKADÉMIA</div>
+            <h2 class="cert-title">TELJESÍTÉSI IGAZOLÁS</h2>
+            <p style="font-size:15px;">Igazoljuk, hogy</p>
+            <div class="cert-name" id="cert-name-display">${progress.studentName || "[Tanuló / Kutató neve]"}</div>
+            <p style="font-size:15px; max-width:620px; margin:10px auto 22px; line-height:1.6;">
+              feldolgozta az <strong>„Operatív felderítés 1956? — 15 szolgálat, időbeli modell, beágyazottság és forráskritika”</strong> e-learning tananyagot és teljesítette a tudásellenőző rendszert.
+            </p>
+            <div style="display:grid; grid-template-columns:repeat(3,1fr); gap:12px; border-top:1px solid #ccc; border-bottom:1px solid #ccc; padding:16px 0; font-family:var(--font-mono); font-size:12.5px;">
+              <div><strong>Modulok:</strong><br/>${mods} / ${EL.modules.length}</div>
+              <div><strong>Forráskritikai Detektív:</strong><br/>${det} / ${EL.detectiveCases.length}</div>
+              <div><strong>Vizsgaeredmény:</strong><br/>${progress.bestExamPct !== null ? `${progress.bestExamPct}% (${progress.bestExamGrade})` : "Folyamatban"}</div>
+            </div>
+            <p style="margin-top:18px; font-family:var(--font-mono); font-size:11.5px; color:#555;">Kiállítás dátuma: ${today} · Forrás: ngdgabi.github.io/hungary-1956-intelligence-map</p>
+          </div>`;
+      }
+
+      function render() {
+        updateKpis();
+        const stage = document.getElementById("lms-stage");
+        if (!stage) return;
+        if (activeView === "modules") stage.innerHTML = renderModules();
+        else if (activeView === "flashcards") stage.innerHTML = renderFlashcards();
+        else if (activeView === "detective") stage.innerHTML = renderDetective();
+        else if (activeView === "exam") stage.innerHTML = renderExam();
+        else if (activeView === "certificate") stage.innerHTML = renderCertificate();
+        wireStageEvents();
+      }
+
+      function wireStageEvents() {
+        document.querySelectorAll("[data-mod-check]").forEach((btn) => {
+          btn.addEventListener("click", () => {
+            const [mId, oIdxStr] = btn.dataset.modCheck.split(":");
+            const oIdx = Number(oIdxStr);
+            const mod = EL.modules.find((x) => x.id === mId);
+            if (!mod) return;
+            const fb = document.getElementById(`mfb-${mId}`);
+            if (oIdx === mod.quickCheck.correct) {
+              btn.classList.add("is-correct");
+              if (!progress.completedMods.includes(mId)) {
+                progress.completedMods.push(mId);
+                save();
+              }
+              if (fb) fb.innerHTML = `<strong style="color:#505544;">✓ Helyes! Modul teljesítve!</strong> ${mod.quickCheck.explain}`;
+            } else {
+              btn.classList.add("is-wrong");
+              if (fb) fb.innerHTML = `<strong style="color:#861d2c;">✕ Nem pontos.</strong> Próbáld újra — olvasd át a modul kulcspontjait!`;
+            }
+          });
+        });
+
+        document.querySelectorAll("[data-fc]").forEach((card) => {
+          card.addEventListener("click", () => {
+            const fc = EL.flashcards[Number(card.dataset.fc)];
+            const flipped = card.classList.toggle("is-flipped");
+            const body = card.querySelector(".fc-body");
+            if (body) {
+              body.textContent = flipped ? fc.back : fc.front;
+              body.style.fontSize = flipped ? "14px" : "19px";
+              body.style.fontWeight = flipped ? "400" : "600";
+            }
+          });
+        });
+
+        document.querySelectorAll("[data-det]").forEach((btn) => {
+          btn.addEventListener("click", () => {
+            const [idxStr, pick] = btn.dataset.det.split(":");
+            const idx = Number(idxStr);
+            const ok = EL.detectiveCases[idx].verdict === pick;
+            progress.detectiveDone[idx] = ok;
+            save();
+            render();
+          });
+        });
+
+        document.querySelectorAll("[data-exam-q]").forEach((btn) => {
+          btn.addEventListener("click", () => {
+            if (examSubmitted) return;
+            const [qId, oIdx] = btn.dataset.examQ.split(":");
+            examAnswers[qId] = Number(oIdx);
+            render();
+          });
+        });
+
+        document.getElementById("btn-submit-exam")?.addEventListener("click", () => {
+          examSubmitted = true;
+          let score = 0;
+          EL.quizBank.forEach((q) => { if (examAnswers[q.id] === q.correct) score++; });
+          const pct = Math.round((score / EL.quizBank.length) * 100);
+          if (progress.bestExamPct === null || pct >= progress.bestExamPct) {
+            progress.bestExamPct = pct;
+            progress.bestExamGrade = gradeFromPct(pct);
+            save();
+          }
+          render();
+          window.scrollTo({ top: 340, behavior: "smooth" });
+        });
+
+        document.getElementById("btn-reset-exam")?.addEventListener("click", () => {
+          examAnswers = {};
+          examSubmitted = false;
+          render();
+        });
+
+        document.getElementById("cert-name-input")?.addEventListener("input", (e) => {
+          progress.studentName = e.target.value;
+          save();
+          const disp = document.getElementById("cert-name-display");
+          if (disp) disp.textContent = progress.studentName || "[Tanuló / Kutató neve]";
+        });
+      }
+
+      document.querySelectorAll("[data-lms-view]").forEach((tab) => {
+        tab.addEventListener("click", () => {
+          activeView = tab.dataset.lmsView;
+          document.querySelectorAll("[data-lms-view]").forEach((t) => t.classList.toggle("is-active", t === tab));
+          render();
+        });
+      });
+
+      document.getElementById("btn-reset-lms")?.addEventListener("click", () => {
+        progress = { completedMods: [], detectiveDone: {}, bestExamPct: null, bestExamGrade: null, studentName: "" };
+        examAnswers = {};
+        examSubmitted = false;
+        save();
+        render();
+      });
+
+      render();
+    })();
+  </script>
+</body>
+</html>

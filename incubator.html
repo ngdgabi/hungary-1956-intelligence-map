@@ -1,0 +1,285 @@
+<!DOCTYPE html>
+<html lang="hu">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Hálózati Harcoló Inkubátor — 1956 Operatív Felderítés Szimulátor</title>
+  <meta name="description" content="Interaktív Hálózati Harcoló Inkubátor és Monte Carlo szimulátor az 1956-os magyar forradalom 15 külön vett hírszerző, állambiztonsági és civil információs hálózatának összeméréséhez (okt. 18. – nov. 28.)." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Inter+Tight:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+  <link rel="stylesheet" href="css/v3-extensions.css" />
+  <style>
+    .inc-grid { display: grid; grid-template-columns: 370px 1fr; gap: 20px; align-items: start; }
+    .inc-canvas-wrap {
+      position: relative;
+      background: #070709;
+      border: 1px solid #2e2e36;
+      border-radius: 2px;
+      overflow: hidden;
+    }
+    #incubator-canvas { width: 100%; height: 500px; display: block; }
+    .inc-hud {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      padding: 12px 16px;
+      background: #101014;
+      border-bottom: 1px solid rgba(255,255,255,0.12);
+      font-family: var(--font-mono);
+      font-size: 11.5px;
+    }
+    .inc-controls-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      padding: 12px 16px;
+      background: #101014;
+      border-top: 1px solid rgba(255,255,255,0.12);
+      align-items: center;
+    }
+    .inc-btn {
+      padding: 7px 13px;
+      border: 1px solid rgba(255,255,255,0.28);
+      border-radius: 2px;
+      font-family: var(--font-mono);
+      font-size: 11.5px;
+      color: #ffffff;
+      background: rgba(255,255,255,0.04);
+      transition: all 0.18s;
+    }
+    .inc-btn:hover { border-color: var(--color-marker); color: var(--color-marker); }
+    .inc-btn--primary { background: var(--color-marker); color: #010101; border-color: var(--color-marker); font-weight: 600; }
+    .inc-btn--primary:hover { background: #ffd666; color: #010101; }
+    .inc-btn--danger { border-color: #b8293d; color: #f499a7; }
+    .inc-slot-card {
+      background: #121217;
+      border: 1px solid rgba(255,255,255,0.14);
+      border-radius: 2px;
+      padding: 12px;
+      margin-bottom: 10px;
+    }
+    .inc-slot-head { display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-bottom: 8px; }
+    .inc-scoreboard {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 12px;
+      margin-top: 16px;
+    }
+    .inc-score-card {
+      background: #101014;
+      border: 1px solid rgba(255,255,255,0.14);
+      border-top: 3px solid var(--color-marker);
+      padding: 14px;
+      border-radius: 2px;
+    }
+    .inc-log {
+      max-height: 260px;
+      overflow-y: auto;
+      background: #0b0b0e;
+      border: 1px solid rgba(255,255,255,0.12);
+      padding: 12px;
+      font-family: var(--font-mono);
+      font-size: 11.5px;
+      line-height: 1.55;
+      color: #d8d8d4;
+      margin-top: 16px;
+    }
+    .inc-log-entry { padding: 3px 0; border-bottom: 1px solid rgba(255,255,255,0.06); }
+    .inc-log-day { color: var(--color-marker); font-weight: 600; margin-right: 8px; }
+    .inc-log-alert { color: #f499a7; }
+    .inc-mc-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 12px;
+      margin-top: 14px;
+    }
+    .eq-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; margin-top: 18px; }
+    .eq-card { background: #101014; border: 1px solid rgba(255,255,255,0.14); padding: 16px; border-radius: 2px; }
+    .eq-card code { display: block; background: #070709; color: var(--color-marker); padding: 8px 10px; font-family: var(--font-mono); font-size: 11.5px; margin: 8px 0; overflow-x: auto; }
+    @media (max-width: 1080px) { .inc-grid { grid-template-columns: 1fr; } .eq-grid { grid-template-columns: 1fr; } }
+  </style>
+</head>
+<body class="has-suite-bar">
+  <header class="nav-rail" role="banner">
+    <a href="index.html" class="nav-brand">
+      <span class="eyebrow-tick" aria-hidden="true"></span>
+      <span>[OPERATÍV FELDERÍTÉS 1956?]</span>
+    </a>
+    <nav class="nav-links" aria-label="Inkubátor szakaszok">
+      <a href="#arena">Harci Aréna</a>
+      <a href="#montecarlo">Monte Carlo (100×)</a>
+      <a href="#equations">Matematikai Modell</a>
+      <a href="index.html#temporal-hungarian">Időbeli Modell</a>
+    </nav>
+    <div class="nav-actions">
+      <a href="index.html" class="btn-outlined">← Vissza a Fő Dossziéhoz</a>
+      <a href="https://github.com/ngdgabi/hungary-1956-intelligence-map" target="_blank" rel="noopener noreferrer" class="nav-github" title="GitHub Repository">
+        <svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor"><path d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.58.11.79-.25.79-.56 0-.28-.01-1.02-.02-2-3.2.7-3.88-1.54-3.88-1.54-.52-1.33-1.28-1.69-1.28-1.69-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.71 1.26 3.37.96.1-.75.4-1.26.73-1.55-2.55-.29-5.24-1.28-5.24-5.69 0-1.26.45-2.29 1.19-3.09-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.18 1.18a11.08 11.08 0 0 1 5.79 0c2.21-1.49 3.18-1.18 3.18-1.18.63 1.59.23 2.76.11 3.05.74.8 1.19 1.83 1.19 3.09 0 4.42-2.69 5.39-5.26 5.68.41.36.78 1.06.78 2.13 0 1.54-.01 2.78-.01 3.16 0 .31.21.68.8.56A11.51 11.51 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5z"/></svg>
+      </a>
+    </div>
+  </header>
+
+  <nav class="suite-bar" aria-label="1956 Platform Modules">
+    <div class="suite-bar__inner">
+      <a href="index.html" class="suite-pill"><span class="suite-pill__dot"></span>Fő Dosszié &amp; Szimulátor (15 Szolgálat)</a>
+      <a href="incubator.html" class="suite-pill is-current"><span class="suite-pill__dot"></span>Hálózati Harcoló Inkubátor</a>
+      <a href="lessons.html" class="suite-pill"><span class="suite-pill__dot"></span>12 Középiskolás Óraterv</a>
+      <a href="elearning.html" class="suite-pill"><span class="suite-pill__dot"></span>E-Learning &amp; Tudásellenőrző</a>
+      <a href="publication.html" class="suite-pill"><span class="suite-pill__dot"></span>Tudományos Publikáció</a>
+      <a href="documentation.html" class="suite-pill"><span class="suite-pill__dot"></span>Dokumentáció</a>
+    </div>
+  </nav>
+
+  <main>
+    <section class="subpage-hero">
+      <img src="assets/incubator-warroom.jpg" alt="1956-os Hálózati Harcoló Inkubátor műveleti asztal" class="subpage-hero__bg" />
+      <div class="subpage-hero__scrim"></div>
+      <div class="container subpage-hero__content">
+        <div class="eyebrow">
+          <span class="eyebrow-tick"></span>
+          <span>[HÁLÓZATI HARCOLÓ INKUBÁTOR · 42 NAPOS IDŐBELI &amp; MONTE CARLO SZIMULÁTOR]</span>
+        </div>
+        <h1 class="subpage-hero__title balance">Hálózati Harcoló Inkubátor (1956)</h1>
+        <p class="subpage-hero__lead pretty">
+          Mérd össze szimulált környezetben a <strong>15 külön vett szolgálat</strong> (köztük a 3 magyar szolgálat: ÁVH→BM, MNVK-2 és Nemzetőrség/FHB) információs és elhárító hálózatait! Kövesd valós időben a 42 napos (okt. 18. – nov. 28.) krízispályát, a lehallgatásokat, a csomópontok felgöngyölítését, a szövetségi együttműködéseket, és futtass <strong>100 körös Monte Carlo statisztikát</strong> kontrafaktuális forgatókönyvekkel!
+        </p>
+      </div>
+    </section>
+
+    <section id="arena" class="band-dark-console" style="padding-top:44px;">
+      <div class="container">
+        <div style="margin-bottom:20px;">
+          <span class="mono-label" style="color:var(--color-marker);">FORGATÓKÖNYV VÁLASZTÁSA (TÖRTÉNELMI &amp; KONTRAFAKTUÁLIS):</span>
+          <div class="preset-row" id="inc-scenario-row" style="margin-top:10px;"></div>
+          <p id="inc-scenario-desc" style="font-size:13.5px; color:rgba(255,255,255,0.78); margin-top:8px;"></p>
+        </div>
+
+        <div class="inc-grid">
+          <!-- Left Operator Control Panel -->
+          <div class="sim-panel">
+            <div class="sim-panel__title">
+              <span>RÉSZTVEVŐ HÁLÓZATOK (2–4 SZOLGÁLAT)</span>
+              <button type="button" id="btn-add-slot" class="inc-btn" style="padding:3px 8px; font-size:10.5px;">+ Hálózat</button>
+            </div>
+            <div id="inc-slots-container"></div>
+
+            <div style="border-top:1px solid rgba(255,255,255,0.12); padding-top:14px; margin-top:12px;">
+              <div class="sim-panel__title"><span>GLOBÁLIS SZIMULÁCIÓS KÖRNYEZET</span></div>
+              <label class="sim-slider-row" style="margin-bottom:10px;">
+                <div class="sim-slider-head">
+                  <span>Történelmi sokkesemények (Okt. 28 ÁVH, Nov. 4 Forgószél)</span>
+                  <span class="sim-val" id="env-shocks-lbl">BEKAPCSOLVA</span>
+                </div>
+                <input type="checkbox" id="env-shocks" checked style="width:auto;" />
+              </label>
+              <label class="sim-slider-row" style="margin-bottom:10px;">
+                <div class="sim-slider-head">
+                  <span>Szövetségi együttműködés bónusz (KGB↔BM↔Securitate / Nemzetőrség↔MÁV)</span>
+                  <span class="sim-val" id="env-coop-lbl">100%</span>
+                </div>
+                <input type="range" id="env-coop" min="0" max="150" step="10" value="100" />
+              </label>
+              <label class="sim-slider-row">
+                <div class="sim-slider-head">
+                  <span>Szimulációs sebesség</span>
+                  <span class="sim-val" id="env-speed-lbl">1.0×</span>
+                </div>
+                <input type="range" id="env-speed" min="0.5" max="3" step="0.5" value="1" />
+              </label>
+            </div>
+          </div>
+
+          <!-- Right Tactical Canvas & Telemetry -->
+          <div>
+            <div class="inc-canvas-wrap">
+              <div class="inc-hud">
+                <div>
+                  <span style="color:var(--color-marker);">NAP:</span> <strong id="hud-day">0 / 42</strong>
+                  <span style="margin-left:14px; color:var(--color-steel);" id="hud-date">1956. okt. 18.</span>
+                </div>
+                <div id="hud-phase-pill" style="color:#ffd666;">I. FÁZIS · ALAPÁLLAPOT</div>
+                <div id="hud-status" style="color:#8ea077;">KÉSZENLÉTBEN</div>
+              </div>
+
+              <canvas id="incubator-canvas" width="900" height="500" aria-label="Hálózati harcoló inkubátor élő szimulációs vászon"></canvas>
+
+              <div class="inc-controls-bar">
+                <button type="button" id="btn-sim-play" class="inc-btn inc-btn--primary">▶ Szimuláció indítása</button>
+                <button type="button" id="btn-sim-step" class="inc-btn">⏭ +1 nap léptetés</button>
+                <button type="button" id="btn-sim-reset-arena" class="inc-btn inc-btn--danger">↺ Visszaállítás</button>
+                <button type="button" id="btn-mc-run" class="inc-btn" style="border-color:#ffc83c; color:#ffc83c;">🎲 100× Monte Carlo futtatás</button>
+                <button type="button" id="btn-export-json" class="inc-btn" style="margin-left:auto;">⬇ Jelentés export (JSON)</button>
+              </div>
+            </div>
+
+            <div class="inc-scoreboard" id="inc-scoreboard"></div>
+
+            <div class="inc-log" id="inc-log" aria-live="polite">
+              <div class="inc-log-entry"><span class="inc-log-day">[RENDSZER]</span> Válassz forgatókönyvet vagy hangold a hálózatokat, majd nyomd meg a „Szimuláció indítása” gombot!</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Monte Carlo Statistical Output -->
+    <section id="montecarlo" class="band-dark-console" style="background:#050507; padding:60px 0;">
+      <div class="container">
+        <div class="eyebrow">
+          <span class="eyebrow-tick"></span>
+          <span>[MONTE CARLO ÉRZÉKENYSÉGVIZSGÁLAT · 100 FÜGGETLEN FUTTATÁS]</span>
+        </div>
+        <h2 style="font-size:28px; font-weight:600; margin-top:10px; letter-spacing:-0.02em;">Statisztikai eloszlás: Győzelmi arány, hálózati túlélés és átlagos igazolt hírhozam</h2>
+        <p style="font-size:14.5px; color:rgba(255,255,255,0.75); margin-top:8px; max-width:800px;">
+          Egyetlen futtatást torzíthatnak a véletlen tényezők (pl. egy lebukott futár vagy szerencsés rádió-lehallgatás). A 100 körös Monte Carlo motor megmutatja a strukturális egyensúlyt és a 90%-os konfidencia-intervallumot.
+        </p>
+        <div id="mc-results" class="inc-mc-grid">
+          <div class="sim-panel" style="grid-column: 1 / -1; color:var(--color-steel); font-family:var(--font-mono); font-size:12px;">
+            Kattints a fenti „🎲 100× Monte Carlo futtatás” gombra a statisztikai eloszlás kiszámításához!
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Transparent Mathematical Combat Equations -->
+    <section id="equations" class="band-dark-console" style="padding:60px 0;">
+      <div class="container">
+        <div class="eyebrow">
+          <span class="eyebrow-tick"></span>
+          <span>[ÁTLÁTHATÓ MATEMATIKAI MODELL · NULÁRA VITATHATÓ FEKETE DOBOZ]</span>
+        </div>
+        <h2 style="font-size:28px; font-weight:600; margin-top:10px; letter-spacing:-0.02em;">Az Inkubátor 4 alapegyenlete</h2>
+        <div class="eq-grid">
+          <article class="eq-card">
+            <span class="mono-label" style="color:var(--color-marker);">01 // NAPI IGAZOLT INFORMÁCIÓS HOZAM</span>
+            <code>Y_i(t) = N_aktív(t) · (0.45·EBI_i(t) + 0.30·SIGINT_i + 0.25·MOB_i(t)) / 100 · K_szöv(t)</code>
+            <p style="font-size:13px; color:rgba(255,255,255,0.78); line-height:1.5;">Minden túlélő csomópont naponta a fázisfüggő beágyazottság, technikai képesség, mozgástér és aktív szövetségi szorzó (pl. KGB↔BM vagy Nemzetőrség↔MÁV) arányában termel verifikált információt.</p>
+          </article>
+          <article class="eq-card">
+            <span class="mono-label" style="color:var(--color-marker);">02 // ELHÁRÍTÓ FELGÖNGYÖLÍTÉSI VALÓSZÍNŰSÉG</span>
+            <code>P_lebukás(a → v, t) = clamp(0.015 · (CI_a · M_a(t)) / (Stealth_v + BurnRes_v + 0.6·EBI_v), 0, 0.35)</code>
+            <p style="font-size:13px; color:rgba(255,255,255,0.78); line-height:1.5;">Csak a kényszerítő mandátummal (M_a > 0) bíró elhárító szereplők tudnak ellenséges csomópontokat lekapcsolni; a magas beágyazottság és rejtőzködés védi a célhálózatot.</p>
+          </article>
+          <article class="eq-card">
+            <span class="mono-label" style="color:var(--color-marker);">03 // SIGINT LEHALLGATÁS &amp; KÉSLELTETÉS</span>
+            <code>P_lehallgatás(a → v) = 0.22 · max(0, SIGINT_a - Crypto_v) / 100</code>
+            <p style="font-size:13px; color:rgba(255,255,255,0.78); line-height:1.5;">A nyílt rádióforgalmazás és alacsony rejtjel-védelem (pl. szabad rádiók, okt. 24-i szovjet harcászati rádió) növeli a lehallgatás esélyét, amely extra információs pontot ad a lehallgató hálózatnak.</p>
+          </article>
+          <article class="eq-card">
+            <span class="mono-label" style="color:var(--color-marker);">04 // TÖRTÉNELMI IDŐBELI SOKKOK (NAP 1–42)</span>
+            <code>Nap 6 (Okt. 23): Kitörés · Nap 11 (Okt. 28): ÁVH összeomlás · Nap 17 (Nov. 3): Tököl · Nap 18 (Nov. 4): Forgószél</code>
+            <p style="font-size:13px; color:rgba(255,255,255,0.78); line-height:1.5;">A történelmi sokk-kapcsolóval tesztelhető, hogyan töri meg a nov. 4-i szovjet páncélos invázió a civil MÁV/Nemzetőrség hálózatokat, illetve hogyan épül újjá a KGB–BM tengely.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script src="js/metrics-data.js"></script>
+  <script src="js/incubator.js"></script>
+</body>
+</html>

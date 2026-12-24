@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="hu">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Módszertani &amp; Műszaki Dokumentáció — Operatív felderítés 1956?</title>
+  <meta name="description" content="Teljes műszaki, adatmodell-, képlet-, szimulátor- és pedagógiai dokumentáció az Operatív felderítés 1956? nyílt forráskódú platformhoz." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Inter+Tight:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+  <link rel="stylesheet" href="css/v3-extensions.css" />
+  <style>
+    .doc-shell { max-width: 1080px; margin: 0 auto; display: flex; flex-direction: column; gap: 22px; }
+    .doc-card { background: #101014; border: 1px solid rgba(255,255,255,0.14); border-radius: 2px; padding: 26px 28px; color: #ededed; }
+    .doc-card h2 { font-size: 22px; color: #ffffff; margin-bottom: 12px; letter-spacing: -0.02em; }
+    .doc-card p, .doc-card li { font-size: 14.5px; line-height: 1.6; color: rgba(255,255,255,0.82); }
+    .doc-card pre { background: #070709; border: 1px solid #2b2b33; padding: 14px; font-family: var(--font-mono); font-size: 12px; color: var(--color-marker); overflow-x: auto; margin: 12px 0; line-height: 1.55; }
+    .doc-table { width: 100%; border-collapse: collapse; margin-top: 12px; font-size: 13px; }
+    .doc-table th, .doc-table td { border: 1px solid rgba(255,255,255,0.14); padding: 9px 12px; text-align: left; }
+    .doc-table th { background: #18181f; color: var(--color-marker); font-family: var(--font-mono); font-size: 11px; text-transform: uppercase; }
+  </style>
+</head>
+<body class="has-suite-bar">
+  <header class="nav-rail" role="banner">
+    <a href="index.html" class="nav-brand">
+      <span class="eyebrow-tick" aria-hidden="true"></span>
+      <span>[OPERATÍV FELDERÍTÉS 1956?]</span>
+    </a>
+    <nav class="nav-links">
+      <a href="#architektura">Architektúra</a>
+      <a href="#adatmodell">Adatmodell (15)</a>
+      <a href="#keplettar">Képlettár</a>
+      <a href="#deploy">GitHub Pages</a>
+    </nav>
+    <div class="nav-actions">
+      <a href="docs/DOKUMENTACIO.md" class="btn-outlined">DOKUMENTACIO.md ↗</a>
+      <a href="https://github.com/ngdgabi/hungary-1956-intelligence-map" target="_blank" rel="noopener noreferrer" class="btn-outlined" style="border-color:var(--color-marker); color:var(--color-marker);">GitHub Repo ↗</a>
+    </div>
+  </header>
+
+  <nav class="suite-bar" aria-label="1956 Platform Modules">
+    <div class="suite-bar__inner">
+      <a href="index.html" class="suite-pill"><span class="suite-pill__dot"></span>Fő Dosszié &amp; Szimulátor (15 Szolgálat)</a>
+      <a href="incubator.html" class="suite-pill"><span class="suite-pill__dot"></span>Hálózati Harcoló Inkubátor</a>
+      <a href="lessons.html" class="suite-pill"><span class="suite-pill__dot"></span>12 Középiskolás Óraterv</a>
+      <a href="elearning.html" class="suite-pill"><span class="suite-pill__dot"></span>E-Learning &amp; Tudásellenőrző</a>
+      <a href="publication.html" class="suite-pill"><span class="suite-pill__dot"></span>Tudományos Publikáció</a>
+      <a href="documentation.html" class="suite-pill is-current"><span class="suite-pill__dot"></span>Dokumentáció</a>
+    </div>
+  </nav>
+
+  <main>
+    <section class="subpage-hero">
+      <img src="assets/ops-briefing.jpg" alt="Műszaki és módszertani dokumentáció" class="subpage-hero__bg" />
+      <div class="subpage-hero__scrim"></div>
+      <div class="container subpage-hero__content">
+        <div class="eyebrow">
+          <span class="eyebrow-tick"></span>
+          <span>[MŰSZAKI &amp; MÓDSZERTANI DOKUMENTÁCIÓ · v3.1 · TELJES KÉPLETTÁR]</span>
+        </div>
+        <h1 class="subpage-hero__title balance">Teljes Rendszer- és Módszertani Dokumentáció</h1>
+        <p class="subpage-hero__lead pretty">
+          Az <strong>Operatív felderítés 1956?</strong> önálló, zero-build statikus webplatform architektúrája, a 15 külön vett szolgálat adatmodellje, a 4-fázisú magyar időmodell, a 10-dimenziós képlettár, a Hálózati Harcoló Inkubátor egyenletei és a GitHub Pages publikálási útmutatója.
+        </p>
+      </div>
+    </section>
+
+    <section class="band-dark-console" style="padding:48px 0 84px;">
+      <div class="container doc-shell">
+        <article id="architektura" class="doc-card">
+          <span class="mono-label" style="color:var(--color-marker);">01 // PLATFORM ARCHITEKTÚRA &amp; FÁJLTÉRKÉP</span>
+          <h2>6 önálló, egymásba kapcsolt HTML/JS alkalmazás (Zero-Build GitHub Pages)</h2>
+          <p>A teljes rendszer tiszta HTML5, CSS3, Vanilla JS, Canvas 2D, SVG és Leaflet alapokra épül — külső build-lánc és szerveroldali függőség nélkül, így közvetlenül futtatható GitHub Pages-en vagy bármely iskolai gépen offline is.</p>
+          <table class="doc-table">
+            <thead><tr><th>Fájl / Könyvtár</th><th>Szerepkör</th><th>Kulcsfunkciók</th></tr></thead>
+            <tbody>
+              <tr><td><code>index.html</code> + <code>app.js</code> + <code>js/analytics-engine.js</code></td><td>Fő Dosszié (v3.1)</td><td>22-helyszínes Leaflet térkép, 10D Mérőszám-kódex, EBI, 4-fázisú magyar időmodell, Parametrikus Szimulátor, 15-szolgálatos FTE/PPP mátrix, 18-kérdéses FAQ, 9 nyelv.</td></tr>
+              <tr><td><code>js/metrics-data.js</code></td><td>Központi Kvantitatív Adatbázis</td><td>Mind a 15 külön szolgálat (CIA, MI6, BND, SDECE, KGB, GRU, ÁVH→BM, MNVK-2, Nemzetőrség/FHB, StB, Securitate, UDBA, Ausztria, Sajtó, MÁV), 4-fázisú pályák, magyar együttműködési mátrix, 6 vitaparaméter.</td></tr>
+              <tr><td><code>incubator.html</code> + <code>js/incubator.js</code></td><td>Hálózati Harcoló Inkubátor</td><td>2–4 hálózat élő Canvas-ütköztetése 42 napon át, történelmi sokkok, szövetségi bónuszok, 100× Monte Carlo statisztika, JSON export.</td></tr>
+              <tr><td><code>lessons.html</code> + <code>js/lessons-data.js</code></td><td>12 Középiskolás Óraterv</td><td>12×45 perces NAT-kompatibilis tanári forgatókönyv, levéltári tényanyag, forrásrészletek, nyomtatható PDF nézet.</td></tr>
+              <tr><td><code>elearning.html</code> + <code>js/elearning-data.js</code></td><td>E-Learning &amp; Tudásellenőrző</td><td>6 modul, 12 villámkártya, 10 Forráskritikai Detektív eset, 24 kérdéses vizsgaszimulátor (1–5 jegy), localStorage, nyomtatható igazolás.</td></tr>
+              <tr><td><code>publication.html</code> + <code>docs/PUBLIKACIO_*.md</code></td><td>Tudományos Publikáció</td><td>Folyóirat-szintű tanulmány (HU+EN absztrakt, képletek, 15-szolgálatos összegző tábla, APA 7 &amp; BibTeX, 15+ kulcshivatkozás).</td></tr>
+            </tbody>
+          </table>
+        </article>
+
+        <article id="adatmodell" class="doc-card">
+          <span class="mono-label" style="color:var(--color-marker);">02 // A 15 KÜLÖN VETT SZOLGÁLAT &amp; IDŐBELI MODELLEZÉS</span>
+          <h2>Miért 15 külön szereplő és 4 időfázis?</h2>
+          <p>Minden összevont kategóriát szétbontottunk, és felvettük mindhárom 1956-os magyar állambiztonsági/katonai formációt:</p>
+          <ul style="padding-left:20px; margin-top:10px; display:flex; flex-direction:column; gap:6px;">
+            <li><strong>Nyugati (4):</strong> CIA, MI6/SIS, BND/Gehlen, SDECE.</li>
+            <li><strong>Szovjet &amp; Keleti Blokk külső (4):</strong> KGB, GRU, StB (Csehszlovákia), Securitate (Románia).</li>
+            <li><strong>Magyar Szolgálatok (3 — külön időbeli modellel!):</strong> ÁVH→BM Állambiztonság (U-görbe), MNVK-2 Magyar Katonai Felderítés (kettészakadás), Forradalmi Honvédelmi Bizottmány &amp; Nemzetőrség (okt. 28–nov. 3. ablak).</li>
+            <li><strong>Semleges &amp; Regionális (2):</strong> UDBA (Jugoszlávia), Osztrák Staatspolizei/Gendarmerie &amp; Semlegesek.</li>
+            <li><strong>Civil / Nyílt Hálózatok (2):</strong> Nemzetközi Sajtótudósítók, MÁV Vasúti Távgépíró &amp; Szabad Rádiók.</li>
+          </ul>
+        </article>
+
+        <article id="keplettar" class="doc-card">
+          <span class="mono-label" style="color:var(--color-marker);">03 // TELJES KÉPLETTÁR &amp; PPP KONVERZIÓ</span>
+          <h2>Matematikai formalizálás (OEI, EBI, ROI és Inkubátor)</h2>
+          <pre>
+1. Beágyazottsági Index (EBI, 0–100):
+   EBI = E_előzetes(0..30) + E_hozzáférés(0..25) + E_nyelv_kultúra(0..25) + E_sokkállóság(0..20)
+
+2. Dinamikus Erőforrás-hatékonyság (D10, ROI):
+   InfoYield = (HUMINT + EBI + SIGINT + SPEED + ACC) / 5
+   EFF = clamp( (InfoYield / ln(1 + max(2, Cost_1956_kUSD_PPP))) * 3.15, 10, 99 )
+
+3. Kompozit Operatív Hatékonysági Index (OEI) az Előzetes Hálózati Kényszerrel (μ):
+   OEI_raw = Σ(w_k * S_k(t)) / Σ(w_k)
+   Ha EBI &lt; 35:  OEI = OEI_raw * (1 - ((35 - EBI)/35) * (μ - 1.0) * 0.45)
+   Ha EBI ≥ 55:  OEI = OEI_raw * (1 + ((EBI - 55)/45) * (μ - 1.0) * 0.14)
+
+4. Költség-standardizálás (1956 USD PPP → 2026 USD):
+   Cost_2026 = Cost_1956_PPP * 11.6  (US BLS CPI 1956→2026 tényező)
+   Keleti Blokk PPP módosító (szimulátorban): eastBlocPppFactor ∈ [0.60, 1.50]
+
+5. Hálózati Harcoló Inkubátor napi dinamika (Nap t = 1..42):
+   Y_i(t) = N_aktív(t) * (0.45*EBI_i(t) + 0.30*SIGINT_i + 0.25*MOB_i(t))/100 * K_szöv(t) * U(0.85, 1.15)
+   P_lebukás(a→v, t) = clamp( 0.015 * (CI_a * M_a(t)/100) / max(25, (Stealth_v + BurnRes_v + 0.6*EBI_v)/18), 0, 0.28 )
+   P_lehallgatás(a→v) = 0.22 * max(0, SIGINT_a - Crypto_v) / 100
+          </pre>
+        </article>
+
+        <article id="deploy" class="doc-card">
+          <span class="mono-label" style="color:var(--color-marker);">04 // GITHUB PAGES ÜZEMELTETÉS &amp; VERZIÓKEZELÉS</span>
+          <h2>Önálló oldal elérése és helyi futtatás</h2>
+          <pre>
+# Élő önálló oldal (GitHub Pages):
+https://ngdgabi.github.io/hungary-1956-intelligence-map/
+  ├── /index.html          (Fő Dosszié, Térkép, Szimulátor, Időmodell, FAQ)
+  ├── /incubator.html      (Hálózati Harcoló Inkubátor &amp; Monte Carlo)
+  ├── /lessons.html        (12 Középiskolás Óraterv + Tényanyag)
+  ├── /elearning.html      (E-Learning Akadémia &amp; Tudásellenőrző)
+  ├── /publication.html    (Teljes Tudományos Publikáció)
+  └── /documentation.html  (Módszertani &amp; Műszaki Dokumentáció)
+
+# Helyi előnézet:
+python3 -m http.server 8080
+          </pre>
+        </article>
+      </div>
+    </section>
+  </main>
+</body>
+</html>

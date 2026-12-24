@@ -25,8 +25,9 @@
     crossorigin=""
   />
   <link rel="stylesheet" href="styles.css" />
+  <link rel="stylesheet" href="css/v3-extensions.css" />
 </head>
-<body>
+<body class="has-suite-bar">
   <!-- ======================================================================
        FIXED NAVIGATION RAIL (Clean 6 links + Language Switcher + PDF + GitHub)
        ====================================================================== -->
@@ -81,6 +82,19 @@
       </a>
     </div>
   </header>
+
+  <!-- PLATFORM SUITE BAR (Seamless navigation across all 6 standalone apps/modules) -->
+  <nav class="suite-bar" aria-label="1956 Platform Modules">
+    <div class="suite-bar__inner">
+      <a href="index.html" class="suite-pill is-current"><span class="suite-pill__dot"></span>Fő Dosszié &amp; Szimulátor (15 Szolgálat)</a>
+      <a href="incubator.html" class="suite-pill"><span class="suite-pill__dot"></span>Hálózati Harcoló Inkubátor</a>
+      <a href="lessons.html" class="suite-pill"><span class="suite-pill__dot"></span>12 Középiskolás Óraterv</a>
+      <a href="elearning.html" class="suite-pill"><span class="suite-pill__dot"></span>E-Learning &amp; Tudásellenőrző</a>
+      <a href="publication.html" class="suite-pill"><span class="suite-pill__dot"></span>Tudományos Publikáció</a>
+      <a href="documentation.html" class="suite-pill"><span class="suite-pill__dot"></span>Dokumentáció</a>
+      <a href="#faq" class="suite-pill"><span class="suite-pill__dot"></span>FAQ (18)</a>
+    </div>
+  </nav>
 
   <main id="top">
     <!-- ====================================================================
@@ -333,6 +347,366 @@
         <h3 class="mono-label" style="color: var(--color-marker); margin-bottom: 14px;" id="t-res-matrix-title"></h3>
         <div class="res-matrix-wrap">
           <table class="res-matrix-table" id="res-matrix-table"></table>
+        </div>
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         SECTION 3A — 10-DIMENSION METRICS CODEX & QUANTIFIED EMBEDDEDNESS (EBI)
+         ==================================================================== -->
+    <section id="metrics-codex" class="band-paper-v3" aria-labelledby="codex-heading">
+      <div class="container">
+        <div class="editorial-pair">
+          <div class="editorial-pair__left">
+            <div class="eyebrow eyebrow--wine">
+              <span class="eyebrow-tick" aria-hidden="true"></span>
+              <span>[03A // MŰVELETI MÉRŐSZÁM-KÓDEX · 10 DIMENZIÓ + EBI]</span>
+            </div>
+            <span class="mono-label" style="color: rgba(1,1,1,0.62);">EXPLICIT DEFINÍCIÓK · KÉPLETEK · LEVÉLTÁRI RUBRIKÁK</span>
+          </div>
+          <div class="editorial-pair__right">
+            <h2 id="codex-heading" class="section-thesis balance">
+              Minden mérőszám pontos definíciója és a Beágyazottsági Index (EBI) kvantifikálása
+            </h2>
+            <p class="pretty" style="margin-top: 14px; font-size: 16px; line-height: 1.56; color: #242424;">
+              Egyetlen operatív pontszám sem „fekete doboz”. Az alábbi 10 dimenziós kódex minden egyes mérőszámot matematikai képlethez és 0 / 50 / 100 levéltári horgonypontokhoz köt — külön kiemelve a 4 részmutatóból felépülő <strong>Beágyazottsági Indexet (EBI)</strong>, amely számszerűsíti, ki rendelkezett működő hálózattal 1956. október 23. előtt.
+            </p>
+          </div>
+        </div>
+
+        <div class="codex-grid" id="metrics-codex-grid"></div>
+
+        <!-- 4-Component Quantified Embeddedness Index (EBI) Visualizer -->
+        <div class="ebi-panel">
+          <div class="eyebrow">
+            <span class="eyebrow-tick" aria-hidden="true"></span>
+            <span>[KVANTIFIKÁLT BEÁGYAZOTTSÁGI INDEX · EBI = 0–100 · MIND A 15 KÜLÖN VETT SZOLGÁLAT]</span>
+          </div>
+          <h3 style="font-size:24px; font-weight:600; margin-top:8px; letter-spacing:-0.02em;">
+            Az 55 pontos „Előzetes Hálózati Küszöb”: 4 strukturális komponens lebontása
+          </h3>
+          <div class="ebi-legend">
+            <span><i class="ebi-swatch" style="background:#b8293d;"></i>Előzetes okt. 23. előtti hálózat (0–30)</span>
+            <span><i class="ebi-swatch" style="background:#ffc83c;"></i>Intézményi &amp; társadalmi hozzáférés (0–25)</span>
+            <span><i class="ebi-swatch" style="background:#8ea077;"></i>Tolmácsmentes nyelv &amp; kultúra (0–25)</span>
+            <span><i class="ebi-swatch" style="background:#8e9291;"></i>Krízis-sokkállóság okt. 23–nov. 4. (0–20)</span>
+            <span><i class="ebi-swatch" style="background:#ffc83c; width:3px;"></i>55 pontos működőképességi küszöb</span>
+          </div>
+          <div class="ebi-chart" id="ebi-stacked-chart"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         SECTION 3B — TEMPORAL MODEL (4 PHASES) & HUNGARIAN SERVICES COOPERATION
+         ==================================================================== -->
+    <section id="temporal-hungarian" class="band-dark-console" aria-labelledby="temporal-heading">
+      <div class="container">
+        <div class="editorial-pair">
+          <div class="editorial-pair__left">
+            <div class="eyebrow">
+              <span class="eyebrow-tick" aria-hidden="true"></span>
+              <span>[03B // IDŐBELI MODELL (4 FÁZIS) &amp; A MAGYAR SZOLGÁLATOK EGYÜTTMŰKÖDÉSEI]</span>
+            </div>
+            <span class="mono-label" style="color: var(--color-steel);">ÁVH→BM · MNVK-2 · NEMZETŐRSÉG/FHB · OKT. 18. – NOV. 28.</span>
+          </div>
+          <div class="editorial-pair__right">
+            <h2 id="temporal-heading" class="section-thesis balance">
+              Hogyan alakult át a három magyar szolgálat és együttműködési hálója 42 nap alatt?
+            </h2>
+            <p class="pretty" style="margin-top: 14px; font-size: 16px; line-height: 1.56; color: rgba(255,255,255,0.8);">
+              Az 1956-os magyar állambiztonsági és katonai felderítő tér nem statikus, hanem éles törésvonalak mentén mozgott: az <strong>ÁVH → BM</strong> (U-görbe: összeomlás okt. 28–30-án, majd KGB-irányítású újjáépítés nov. 4. után), az <strong>MNVK-2</strong> (kettészakadt katonai felderítés a GRU és a magyar honvédség között), valamint a <strong>Forradalmi Honvédelmi Bizottmány &amp; Nemzetőrség</strong> (okt. 28–nov. 3. között felívelő, majd Tökölnél lefejezett hazai struktúra).
+            </p>
+          </div>
+        </div>
+
+        <div class="sim-panel" style="margin-top: 26px;">
+          <div class="sim-panel__title">
+            <span>4-FÁZISÚ IDŐBELI PÁLYAGÖRBE (OEI 0–100 · MAGYAR ÉS KULCS-SZOLGÁLATOK)</span>
+            <span style="color:var(--color-steel);">VASTAG VONALAK = 3 MAGYAR SZOLGÁLAT</span>
+          </div>
+          <div class="sim-scatter-wrap" style="margin-bottom:0;">
+            <svg id="temporal-trajectory-svg" viewBox="0 0 920 370" role="img" aria-label="4-fázisú időbeli operatív hatékonysági görbe"></svg>
+          </div>
+        </div>
+
+        <div style="margin-top: 30px;">
+          <div class="cost-toolbar" style="margin-top:0;">
+            <div>
+              <span class="mono-label" style="color:var(--color-marker);">MAGYAR SZOLGÁLATOK EGYÜTTMŰKÖDÉSI MÁTRIXA IDŐFÁZIS SZERINT</span>
+              <p style="font-size:13.5px; color:rgba(255,255,255,0.74); margin-top:4px;">Válts időfázist: nézd meg, hogyan szakadtak fel és álltak át az ÁVH, az MNVK-2 és a Nemzetőrség szövetségei!</p>
+            </div>
+            <div class="preset-row">
+              <button type="button" class="preset-btn is-active" data-coop-phase="p1">I. Fázis (Okt. 18–22)</button>
+              <button type="button" class="preset-btn" data-coop-phase="p2">II. Fázis (Okt. 23–29)</button>
+              <button type="button" class="preset-btn" data-coop-phase="p3">III. Fázis (Okt. 30–Nov. 3)</button>
+              <button type="button" class="preset-btn" data-coop-phase="p4">IV. Fázis (Nov. 4–28)</button>
+            </div>
+          </div>
+          <div class="coop-grid" id="hu-coop-matrix"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         SECTION 3C — INTERACTIVE PARAMETRIC EFFECTIVENESS & DEBATE SIMULATOR
+         ==================================================================== -->
+    <section id="parametric-simulator" class="band-dark-console" style="background:#050507;" aria-labelledby="sim-heading">
+      <div class="container">
+        <div class="editorial-pair">
+          <div class="editorial-pair__left">
+            <div class="eyebrow">
+              <span class="eyebrow-tick" aria-hidden="true"></span>
+              <span>[03C // PARAMETRIKUS HATÉKONYSÁG- ÉS VITASZIMULÁTOR · 15 SZOLGÁLAT]</span>
+            </div>
+            <span class="mono-label" style="color: var(--color-steel);">ÁLLÍTHATÓ SÚLYOK · VITATHATÓ FELTÉTELEZÉSEK · IDŐFÁZISOK</span>
+          </div>
+          <div class="editorial-pair__right">
+            <h2 id="sim-heading" class="section-thesis balance">
+              Vitatható történészi feltevések? Állítsd át a paramétereket élőben!
+            </h2>
+            <p class="pretty" style="margin-top: 14px; font-size: 16px; line-height: 1.56; color: rgba(255,255,255,0.8);">
+              Mivel a hírszerzéstörténetben számos dimenzió súlya és besorolása szakmai vita tárgya (pl. az RFE CIA-hoz számítása, a T–54-es súlya, a keleti blokk PPP-árfolyama, vagy a kényszerítő mandátum kizárása), az alábbi szimulátorban valós időben tesztelheted mind a <strong>15 külön vett szolgálat</strong> rangsorát és <strong>Beágyazottság vs. Hatékonyság</strong> pozícióját.
+            </p>
+          </div>
+        </div>
+
+        <div style="margin-top:24px; display:flex; flex-direction:column; gap:10px;">
+          <div style="display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:10px;">
+            <span class="mono-label" style="color:var(--color-marker);">IDŐFÁZIS-KAPCSOLÓ (42 NAPOS ÁTLAG VAGY EGYEDI FÁZIS):</span>
+            <button type="button" id="btn-sim-reset" class="btn-outlined" style="font-size:12px; padding:6px 12px;">Alapértékek visszaállítása ↺</button>
+          </div>
+          <div class="preset-row" id="sim-phase-row"></div>
+          <div class="sim-phase-banner" id="sim-phase-banner"></div>
+          <div class="preset-row" id="sim-preset-row"></div>
+        </div>
+
+        <div class="sim-layout">
+          <div class="sim-panel">
+            <div class="sim-panel__title">
+              <span>10 DIMENZIÓ SÚLYOZÁSA (0–35%)</span>
+              <span>ÉLŐ ÚJRASZÁMOLÁS</span>
+            </div>
+            <div class="sim-weights-grid" id="sim-weights-grid"></div>
+
+            <div class="sim-panel__title" style="margin-top:6px;">
+              <span>6 VITATHATÓ SZAKIRODALMI PARAMÉTER</span>
+            </div>
+            <div class="sim-disputed-grid" id="sim-disputed-grid"></div>
+          </div>
+
+          <div class="sim-panel">
+            <div class="sim-insights-row" id="sim-dynamic-insight"></div>
+            <div class="sim-panel__title">
+              <span>BEÁGYAZOTTSÁG (EBI) VS. OPERATÍV HATÉKONYSÁG (OEI) · BUBORÉKMÉRET = KÖLTSÉG</span>
+              <span style="color:#ffc83c;">15 KÜLÖN SZOLGÁLAT</span>
+            </div>
+            <div class="sim-scatter-wrap">
+              <svg id="sim-scatter-svg" viewBox="0 0 640 370" role="img" aria-label="Beágyazottság vs operatív hatékonyság szórásdiagram"></svg>
+            </div>
+            <div class="sim-panel__title">
+              <span>ÉLŐ RANGSOR (MIND A 15 KÜLÖN VETT SZOLGÁLAT)</span>
+              <span>OEI · EBI · TISZTA INFO</span>
+            </div>
+            <div class="sim-ranking-list" id="sim-ranking-list"></div>
+          </div>
+        </div>
+
+        <!-- Upgraded 15-Service Separated 10D Head-to-Head Comparator -->
+        <div class="comparator-shell" style="margin-top: 32px;">
+          <div class="comparator-top">
+            <h3 class="comparator-title">15 Külön Vett Szolgálat — 10-Dimenziós Fej-Fej Melletti Ütköztető</h3>
+            <div class="preset-row">
+              <button type="button" class="preset-btn" data-sep13-pair="avh:kgb">ÁVH→BM vs. KGB</button>
+              <button type="button" class="preset-btn" data-sep13-pair="mnvk2:gru">MNVK-2 vs. GRU</button>
+              <button type="button" class="preset-btn" data-sep13-pair="nemzetorseg:kgb">Nemzetőrség vs. KGB</button>
+              <button type="button" class="preset-btn" data-sep13-pair="stb:securitate">StB vs. Securitate</button>
+              <button type="button" class="preset-btn" data-sep13-pair="cia:mav_radio">CIA vs. MÁV</button>
+              <button type="button" class="preset-btn" data-sep13-pair="intl_press:austria_neutral">Sajtó vs. Ausztria</button>
+            </div>
+          </div>
+          <div class="comparator-selectors">
+            <div class="comp-select-group">
+              <label for="sep13-select-a" class="mono-label" style="color: var(--color-marker);">A oldal (15 külön szolgálat)</label>
+              <select id="sep13-select-a" class="comp-select"></select>
+            </div>
+            <div class="comp-vs-badge" aria-hidden="true">VS</div>
+            <div class="comp-select-group">
+              <label for="sep13-select-b" class="mono-label" style="color: #e97585;">B oldal (15 külön szolgálat)</label>
+              <select id="sep13-select-b" class="comp-select"></select>
+            </div>
+          </div>
+          <div class="mirror-bars" id="sep13-bars"></div>
+          <div class="comp-cards" id="sep13-cards"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         SECTION 3D — STANDARDIZED PERSONNEL (FTE) & RESOURCE ESTIMATION
+         ==================================================================== -->
+    <section id="resource-estimation" class="band-dark-console" aria-labelledby="res-est-heading">
+      <div class="container">
+        <div class="editorial-pair">
+          <div class="editorial-pair__left">
+            <div class="eyebrow">
+              <span class="eyebrow-tick" aria-hidden="true"></span>
+              <span>[03D // SZEMÉLYI ÁLLOMÁNY (FTE) &amp; RÁFORDÍTOTT ERŐFORRÁS-BECSLÉS]</span>
+            </div>
+            <span class="mono-label" style="color: var(--color-steel);">1956 USD PPP · 2026 USD (×11,6 CPI) · A/B/C MEGBÍZHATÓSÁG</span>
+          </div>
+          <div class="editorial-pair__right">
+            <h2 id="res-est-heading" class="section-thesis balance">
+              Hány ember és mennyi pénz dolgozott valójában Magyarországon 42 nap alatt?
+            </h2>
+            <p class="pretty" style="margin-top: 14px; font-size: 16px; line-height: 1.56; color: rgba(255,255,255,0.8);">
+              Az erőforrások valódi összehasonlíthatósága érdekében mind a 15 szolgálatot <strong>Magyarország-specifikus teljes munkaidős egyenértékre (FTE)</strong> és <strong>vásárlóerő-paritásos (PPP) 1956-os USD-költségre</strong> szabványosítottuk. Minden sornál látható az alsó–felső bizonytalansági sáv, a forrásalap és az A/B/C megbízhatósági osztály.
+            </p>
+          </div>
+        </div>
+
+        <div class="cost-toolbar">
+          <div style="font-family:var(--font-mono); font-size:11.5px; color:var(--color-steel);">
+            MEGJEGYZÉS: A Keleti Blokk PPP-szorzója és az RFE költség-hozzárendelése a fenti Szimulátorban állítható és élőben frissíti ezt a táblázatot.
+          </div>
+          <div class="preset-row">
+            <button type="button" class="preset-btn is-active" data-cost-mode="1956">1956 USD (PPP)</button>
+            <button type="button" class="preset-btn" data-cost-mode="2026">2026 USD (Inflációval ×11,6)</button>
+          </div>
+        </div>
+
+        <div class="res-est-wrap">
+          <table class="res-est-table">
+            <thead>
+              <tr>
+                <th>Szolgálat / Szereplő (15 külön)</th>
+                <th>Belföldi állomány (HU FTE)</th>
+                <th>Külső / Határ / HQ állomány (FTE)</th>
+                <th id="th-cost-unit">42 napos becsült költség (1956 USD eq., PPP)</th>
+                <th style="text-align:center;">EBI</th>
+                <th style="text-align:center;">ROI</th>
+                <th style="text-align:center;">OEI</th>
+              </tr>
+            </thead>
+            <tbody id="res-est-tbody"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         SECTION 3E — STANDING GEOPOLITICAL INTEREST & PRE-EXISTING NETWORK LAW
+         ==================================================================== -->
+    <section id="standing-interest" class="band-paper-v3" aria-labelledby="interest-heading">
+      <div class="container">
+        <div class="editorial-pair">
+          <div class="editorial-pair__left">
+            <div class="eyebrow eyebrow--wine">
+              <span class="eyebrow-tick" aria-hidden="true"></span>
+              <span>[03E // ÁLLANDÓ ÉRDEKLŐDÉS &amp; ELŐZETES HÁLÓZATI KÉNYSZER]</span>
+            </div>
+            <span class="mono-label" style="color: rgba(1,1,1,0.62);">SZAKIRODALMI SZINTÉZIS · 1945–1956 · 15 SZOLGÁLAT</span>
+          </div>
+          <div class="editorial-pair__right">
+            <h2 id="interest-heading" class="section-thesis balance">
+              Miért érdekelhette (vagy nem érdekelte) állandó jelleggel Magyarország a szolgálatokat — és miért csak a meglévő hálózat adott érdemi információt?
+            </h2>
+          </div>
+        </div>
+
+        <div class="law-hero-split">
+          <div class="law-hero-media">
+            <img src="assets/railway-teletype.jpg" alt="1956-os magyar vasúti forgalmi iroda távgépíróval hajnalban" />
+            <span class="doc-chapter__caption">[MÁV TÁVGÉPÍRÓ // AZ ELŐZETES INFRASTRUKTÚRA EREJE]</span>
+          </div>
+          <div class="law-pillars-grid" id="pre-existing-pillars"></div>
+        </div>
+
+        <div class="cost-toolbar">
+          <span class="mono-label" style="color:var(--color-wine);">SZŰRÉS BLOKK SZERINT (15 KÜLÖN SZOLGÁLAT):</span>
+          <div class="preset-row">
+            <button type="button" class="preset-btn is-active" style="color:#010101; border-color:rgba(1,1,1,0.28);" data-interest-bloc="ALL">Mind (15)</button>
+            <button type="button" class="preset-btn" style="color:#010101; border-color:rgba(1,1,1,0.28);" data-interest-bloc="HU_SVC">Magyar Szolgálatok (3)</button>
+            <button type="button" class="preset-btn" style="color:#010101; border-color:rgba(1,1,1,0.28);" data-interest-bloc="WEST">Nyugati (4)</button>
+            <button type="button" class="preset-btn" style="color:#010101; border-color:rgba(1,1,1,0.28);" data-interest-bloc="EAST">Szovjet &amp; Keleti Blokk (4)</button>
+            <button type="button" class="preset-btn" style="color:#010101; border-color:rgba(1,1,1,0.28);" data-interest-bloc="NEUTRAL_REG">Semleges &amp; YU (2)</button>
+            <button type="button" class="preset-btn" style="color:#010101; border-color:rgba(1,1,1,0.28);" data-interest-bloc="CIVIL">Civil Sajtó &amp; MÁV (2)</button>
+          </div>
+        </div>
+
+        <div class="interest-grid" id="standing-interest-grid"></div>
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         SECTION 3F — PLATFORM ECOSYSTEM GATEWAY (5 STANDALONE COMPANION APPS)
+         ==================================================================== -->
+    <section id="ecosystem" class="band-dark-console" aria-labelledby="eco-heading">
+      <div class="container">
+        <div class="editorial-pair">
+          <div class="editorial-pair__left">
+            <div class="eyebrow">
+              <span class="eyebrow-tick" aria-hidden="true"></span>
+              <span>[03F // ÖNÁLLÓ MODULOK · SZIMULÁTOR · OKTATÁS · PUBLIKÁCIÓ]</span>
+            </div>
+          </div>
+          <div class="editorial-pair__right">
+            <h2 id="eco-heading" class="section-thesis balance">
+              Teljes kutatási, szimulációs és középiskolai oktatási ökoszisztéma
+            </h2>
+          </div>
+        </div>
+
+        <div class="gateway-grid">
+          <a href="incubator.html" class="gateway-card">
+            <img src="assets/incubator-warroom.jpg" alt="Hálózati Harcoló Inkubátor műveleti asztal" class="gateway-card__img" />
+            <div class="gateway-card__body">
+              <span class="mono-label" style="color:var(--color-marker);">[01 // SZIMULÁTOR]</span>
+              <h3 class="gateway-card__title">Hálózati Harcoló Inkubátor</h3>
+              <p class="gateway-card__desc">Ereszd egymásnak a 15 külön szolgálat hálózatait 42 napos valós idejű és 100 körös Monte Carlo szimulációban — történelmi és kontrafaktuális forgatókönyvekkel.</p>
+              <span class="gateway-card__cta">Inkubátor megnyitása →</span>
+            </div>
+          </a>
+
+          <a href="lessons.html" class="gateway-card">
+            <img src="assets/classroom-seminar.jpg" alt="12 középiskolás történelem óraterv és forrásgyűjtemény" class="gateway-card__img" />
+            <div class="gateway-card__body">
+              <span class="mono-label" style="color:var(--color-marker);">[02 // PEDAGÓGIA · NAT]</span>
+              <h3 class="gateway-card__title">12 Középiskolás Óraterv + Tényanyag</h3>
+              <p class="gateway-card__desc">11–12. évfolyamra és fakultációra kidolgozott, 45 perces, percre bontott tanári forgatókönyvek, elsődleges forrásrészletek, munkalapok és nyomtatható PDF-nézet.</p>
+              <span class="gateway-card__cta">12 óraterv megnyitása →</span>
+            </div>
+          </a>
+
+          <a href="elearning.html" class="gateway-card">
+            <img src="assets/vienna-station.jpg" alt="Interaktív E-Learning Akadémia és Tudásellenőző Rendszer" class="gateway-card__img" />
+            <div class="gateway-card__body">
+              <span class="mono-label" style="color:var(--color-marker);">[03 // LMS &amp; KVÍZ]</span>
+              <h3 class="gateway-card__title">E-Learning &amp; Tudásellenőző Rendszer</h3>
+              <p class="gateway-card__desc">6 interaktív tanulási modul, villámkártyák, 36 kérdéses érettségi vizsgaszimulátor, Forráskritikai Detektív mód és nyomtatható teljesítési igazolás.</p>
+              <span class="gateway-card__cta">E-Learning indítása →</span>
+            </div>
+          </a>
+
+          <a href="publication.html" class="gateway-card">
+            <img src="assets/publication-archive.jpg" alt="Tudományos publikáció 1956 hírszerzési hálózatairól" class="gateway-card__img" />
+            <div class="gateway-card__body">
+              <span class="mono-label" style="color:var(--color-marker);">[04 // MONOGRÁFIA]</span>
+              <h3 class="gateway-card__title">Teljes Tudományos Publikáció</h3>
+              <p class="gateway-card__desc">Folyóirat-szintű tanulmány (HU + EN absztrakt, 10-dimenziós matematikai modell, EBI küszöbelmélet, magyar szolgálatok időmodellje, Monte Carlo eredmények, BibTeX/APA).</p>
+              <span class="gateway-card__cta">Publikáció olvasása →</span>
+            </div>
+          </a>
+
+          <a href="documentation.html" class="gateway-card">
+            <img src="assets/ops-briefing.jpg" alt="Rendszer- és módszertani dokumentáció" class="gateway-card__img" />
+            <div class="gateway-card__body">
+              <span class="mono-label" style="color:var(--color-marker);">[05 // DOKUMENTÁCIÓ]</span>
+              <h3 class="gateway-card__title">Módszertani &amp; Műszaki Dokumentáció</h3>
+              <p class="gateway-card__desc">Teljes adatmodell-séma, képlettár, PPP-költségkalkuláció, szimulátor-egyenletek, forráskód-architektúra és GitHub Pages üzemeltetési útmutató.</p>
+              <span class="gateway-card__cta">Dokumentáció megnyitása →</span>
+            </div>
+          </a>
         </div>
       </div>
     </section>
@@ -693,6 +1067,45 @@
         </div>
       </div>
     </section>
+    <!-- ====================================================================
+         SECTION 11 — BALANCED, EVIDENCE-BASED FAQ (18 QUESTIONS)
+         ==================================================================== -->
+    <section id="faq" class="band-paper-v3" aria-labelledby="faq-heading">
+      <div class="container">
+        <div class="editorial-pair">
+          <div class="editorial-pair__left">
+            <div class="eyebrow eyebrow--wine">
+              <span class="eyebrow-tick" aria-hidden="true"></span>
+              <span>[11 // GYAKRAN ISMÉTELT KÉRDÉSEK (FAQ) · 18 TÉNYALAPÚ VÁLASZ]</span>
+            </div>
+            <span class="mono-label" style="color: rgba(1,1,1,0.62);">LOGIKUS · KIEGYENSÚLYOZOTT · FORRÁSKRITIKAI</span>
+          </div>
+          <div class="editorial-pair__right">
+            <h2 id="faq-heading" class="section-thesis balance">
+              Gyakran ismételt kérdések a mérőszámokról, a magyar szolgálatokról, a mítoszokról és a szimulátorokról
+            </h2>
+          </div>
+        </div>
+
+        <div class="faq-controls">
+          <div class="preset-row">
+            <button type="button" class="preset-btn is-active" style="color:#010101; border-color:rgba(1,1,1,0.28);" data-faq-cat="all">Összes (18)</button>
+            <button type="button" class="preset-btn" style="color:#010101; border-color:rgba(1,1,1,0.28);" data-faq-cat="methodology">Módszertan</button>
+            <button type="button" class="preset-btn" style="color:#010101; border-color:rgba(1,1,1,0.28);" data-faq-cat="hungarian">Magyar Szolgálatok</button>
+            <button type="button" class="preset-btn" style="color:#010101; border-color:rgba(1,1,1,0.28);" data-faq-cat="networks">Beágyazottság</button>
+            <button type="button" class="preset-btn" style="color:#010101; border-color:rgba(1,1,1,0.28);" data-faq-cat="resources">Erőforrások</button>
+            <button type="button" class="preset-btn" style="color:#010101; border-color:rgba(1,1,1,0.28);" data-faq-cat="myths">Mítoszok</button>
+            <button type="button" class="preset-btn" style="color:#010101; border-color:rgba(1,1,1,0.28);" data-faq-cat="simulator">Szimulátor &amp; Oktatás</button>
+          </div>
+          <div style="display:flex; align-items:center; gap:10px;">
+            <input type="search" id="faq-search" class="bib-search" style="min-width:240px;" placeholder="Keresés a kérdések között..." aria-label="Keresés a FAQ-ban" />
+            <span id="faq-count" class="bib-count">18 / 18 kérdés</span>
+          </div>
+        </div>
+
+        <div class="faq-list" id="faq-list"></div>
+      </div>
+    </section>
   </main>
 
   <!-- ======================================================================
@@ -757,5 +1170,7 @@
   <script src="i18n/review-hu.js"></script>
   <script src="i18n/antag-hu.js"></script>
   <script src="app.js"></script>
+  <script src="js/metrics-data.js"></script>
+  <script src="js/analytics-engine.js"></script>
 </body>
 </html>

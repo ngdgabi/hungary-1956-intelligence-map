@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="hu">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Tudományos Publikáció — Beágyazottság, erőforrás-aszimmetria és információs paradoxon (1956)</title>
+  <meta name="description" content="Teljes tudományos tanulmány az 1956-os magyar forradalom 15 hírszerző, állambiztonsági és civil információs hálózatának kvantitatív, időbeli és hálózati szimulációs elemzéséről." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Inter+Tight:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+  <link rel="stylesheet" href="css/v3-extensions.css" />
+  <style>
+    .pub-wrap { max-width: 960px; margin: 0 auto; background: #ffffff; border: 1px solid rgba(1,1,1,0.18); padding: 48px 54px; color: #111111; }
+    .pub-meta-top { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 10px; font-family: var(--font-mono); font-size: 11px; color: #861d2c; border-bottom: 2px solid #111; padding-bottom: 12px; margin-bottom: 24px; }
+    .pub-h1 { font-size: clamp(26px, 3.4vw, 38px); font-weight: 700; line-height: 1.15; letter-spacing: -0.025em; margin-bottom: 14px; }
+    .pub-subtitle { font-size: 17px; color: #444; line-height: 1.48; margin-bottom: 22px; }
+    .pub-abstract { background: #f6f5ef; border-left: 4px solid #861d2c; padding: 18px 20px; margin: 18px 0; font-size: 14.5px; line-height: 1.62; }
+    .pub-h2 { font-size: 22px; font-weight: 700; margin: 34px 0 12px; padding-top: 18px; border-top: 1px solid rgba(1,1,1,0.14); letter-spacing: -0.015em; }
+    .pub-h3 { font-size: 16.5px; font-weight: 600; margin: 20px 0 8px; color: #861d2c; }
+    .pub-p { font-size: 15.2px; line-height: 1.68; margin-bottom: 14px; color: #1b1b1b; }
+    .pub-formula { background: #111114; color: #ffc83c; padding: 14px 18px; font-family: var(--font-mono); font-size: 12.5px; border-radius: 2px; margin: 16px 0; overflow-x: auto; line-height: 1.6; }
+    .pub-table { width: 100%; border-collapse: collapse; margin: 18px 0; font-size: 12.8px; }
+    .pub-table th, .pub-table td { border: 1px solid rgba(1,1,1,0.18); padding: 8px 10px; text-align: left; }
+    .pub-table th { background: #141418; color: #ffc83c; font-family: var(--font-mono); font-size: 10.5px; text-transform: uppercase; }
+    .cite-box { background: #111114; color: #e4e4e7; padding: 18px; border-radius: 2px; font-family: var(--font-mono); font-size: 11.5px; line-height: 1.55; margin: 18px 0; }
+    .pub-bib-list { padding-left: 20px; display: flex; flex-direction: column; gap: 8px; font-size: 13.8px; line-height: 1.55; }
+    @media (max-width: 760px) { .pub-wrap { padding: 24px 20px; } }
+    @media print { .pub-wrap { border: none; padding: 0; max-width: 100%; } }
+  </style>
+</head>
+<body class="has-suite-bar">
+  <header class="nav-rail no-print" role="banner">
+    <a href="index.html" class="nav-brand">
+      <span class="eyebrow-tick" aria-hidden="true"></span>
+      <span>[OPERATÍV FELDERÍTÉS 1956?]</span>
+    </a>
+    <nav class="nav-links">
+      <a href="#absztrakt">Absztrakt</a>
+      <a href="#modszertan">Módszertan</a>
+      <a href="#magyar-ido">Magyar Időmodell</a>
+      <a href="#szimulacio">Monte Carlo</a>
+      <a href="#irodalom">Irodalom</a>
+    </nav>
+    <div class="nav-actions">
+      <button type="button" class="btn-outlined" onclick="window.print()">🖨 Nyomtatás / PDF mentés</button>
+      <a href="docs/PUBLIKACIO_1956_OPERATIV_FELDERITES.md" class="btn-outlined" style="border-color:var(--color-marker); color:var(--color-marker);">Markdown ↗</a>
+    </div>
+  </header>
+
+  <nav class="suite-bar no-print" aria-label="1956 Platform Modules">
+    <div class="suite-bar__inner">
+      <a href="index.html" class="suite-pill"><span class="suite-pill__dot"></span>Fő Dosszié &amp; Szimulátor (15 Szolgálat)</a>
+      <a href="incubator.html" class="suite-pill"><span class="suite-pill__dot"></span>Hálózati Harcoló Inkubátor</a>
+      <a href="lessons.html" class="suite-pill"><span class="suite-pill__dot"></span>12 Középiskolás Óraterv</a>
+      <a href="elearning.html" class="suite-pill"><span class="suite-pill__dot"></span>E-Learning &amp; Tudásellenőrző</a>
+      <a href="publication.html" class="suite-pill is-current"><span class="suite-pill__dot"></span>Tudományos Publikáció</a>
+      <a href="documentation.html" class="suite-pill"><span class="suite-pill__dot"></span>Dokumentáció</a>
+    </div>
+  </nav>
+
+  <main>
+    <section class="subpage-hero no-print">
+      <img src="assets/publication-archive.jpg" alt="1956-os levéltári tanulmány és forráskritikai kutatás" class="subpage-hero__bg" />
+      <div class="subpage-hero__scrim"></div>
+      <div class="container subpage-hero__content">
+        <div class="eyebrow">
+          <span class="eyebrow-tick"></span>
+          <span>[TUDOMÁNYOS PUBLIKÁCIÓ · MONOGRÁFIA-TANULMÁNY · NYÍLT HOZZÁFÉRÉS]</span>
+        </div>
+        <h1 class="subpage-hero__title balance">Beágyazottság, erőforrás-aszimmetria és információs paradoxon</h1>
+        <p class="subpage-hero__lead pretty">
+          Tizenöt hírszerző, állambiztonsági és civil információs hálózat kvantitatív, időbeli és hálózati szimulációs összehasonlítása az 1956-os magyar forradalomban (1956. október 18. – november 28.).
+        </p>
+      </div>
+    </section>
+
+    <section class="band-paper-v3" style="padding:48px 0 84px;">
+      <div class="container">
+        <article class="pub-wrap print-clean">
+          <div class="pub-meta-top">
+            <span>KUTATÁSI TANULMÁNY · v3.1 (2026) · OPEN ACCESS</span>
+            <span>IDŐABLAK: 1956. OKT. 18. – NOV. 28. (42 NAP · 4 FÁZIS)</span>
+          </div>
+
+          <h1 class="pub-h1">Beágyazottság, erőforrás-aszimmetria és információs paradoxon: Tizenöt hírszerző, állambiztonsági és civil hálózat operatív hatékonysága az 1956-os magyar forradalomban</h1>
+          <p class="pub-subtitle">Embeddedness, Resource Asymmetry, and the Information Paradox: A Multi-Dimensional Quantitative, Temporal, and Network-Simulation Study of Fifteen Intelligence and Civil Actors in Hungary, October 18 – November 28, 1956</p>
+
+          <div id="absztrakt" class="pub-abstract">
+            <strong>Absztrakt (HU):</strong> A hidegháborús propaganda évtizedeken át szimmetrikus „kémháborúként” vagy nyugati hírszerző szolgálatok által irányított akcióként láttatta az 1956-os magyar forradalmat. Jelen tanulmány amerikai (CIA MORI 1203072/1203073), szovjet (Malin-jegyzetek, Szerov-táviratok), magyar (ÁBTL, HM HIM), brit (FO 371), német (UHK BND), csehszlovák (ABS/ÚPN), román (CNSAS), jugoszláv (CWIHP) és osztrák (ÖStA) levéltári forrásokra támaszkodva <strong>15 egymástól elkülönített szolgálat és információs hálózat</strong> teljesítményét modellezi 10 explicit, képlettel definiált dimenzióban és 4 időfázisban. Bevezetjük a 4 komponensű <strong>Beágyazottsági Indexet (EBI, 0–100)</strong>, valamint a szabványosított <strong>FTE és 1956-os USD PPP</strong> erőforrás-becslést. Eredményeink kvantitatívan igazolják az <em>Előzetes Hálózati Kényszer</em> törvényét: az EBI = 55 küszöbérték alatt lévő valamennyi nyugati szolgálat (CIA: 14, MI6: 15, BND: 21, SDECE: 9) stratégiai vaksággal küzdött, míg a 4-fázisú magyar időmodell feltárja az ÁVH→BM „U-görbéjét”, az MNVK-2 szakadását és a Nemzetőrség 5 napos intézményi ablakát. Tiszta információs dimenzióban (kényszerítő mandátum nélkül) a spontán MÁV vasúti távgépíró-hálózat (EBI: 92, ROI: 99) és a budapesti nemzetközi sajtó felülmúlta a nyugati titkosszolgálatokat.
+          </div>
+
+          <div class="pub-abstract" style="border-left-color:#505544;">
+            <strong>Abstract (EN):</strong> Challenging Cold War myths of a symmetric covert war in Budapest, this study constructs an explicit 10-dimensional operational effectiveness framework (OEI), a 4-component Embeddedness Index (EBI), standardized FTE and 1956 USD PPP resource estimates, and a 4-phase temporal model across <strong>15 individually separated actors</strong>—including all three Hungarian formations (ÁVH→BM, MNVK-2 military intelligence, and the revolutionary National Guard/FHB)—during the 42-day crisis window (Oct 18 – Nov 28, 1956). Quantitative analysis and 100-run Monte Carlo network simulations empirically confirm the <em>Pre-Existing Network Imperative</em>: because clandestine HUMINT infrastructure requires 18–36 months to build, only actors exceeding the EBI ≥ 55 threshold delivered timely, actionable intelligence during the 13-day armed uprising.
+          </div>
+
+          <h2 class="pub-h2">1. Bevezetés és kutatási kérdések</h2>
+          <p class="pub-p">Az 1956-os magyar forradalom hírszerzéstörténete a poszt-1989-es levéltári forradalom (Békés, Byrne, Rainer, Granville, Gati, Baráth, Tabajdi–Ungváry) egyik leginkább átírt területe. Bár a kvalitatív történetírás már egyértelműen cáfolta mind a Kádár-korszak „Fehér Könyveinek” nyugati összeesküvés-mítoszát, mind a nyugati „felszabadítási” retorika illúzióját, eddig hiányzott egy olyan <strong>egységes, átlátható, többdimenziós kvantitatív és időbeli keretrendszer</strong>, amely minden érintett szolgálatot külön kezel, összehasonlíthatóvá teszi az eltérő gazdasági rendszerek erőforrásait, és interaktív érzékenységvizsgálatnak veti alá a vitatható szakirodalmi feltevéseket.</p>
+          <p class="pub-p">Kutatásunk négy központi kérdésre ad ellenőrizhető választ: (K1) Miért érdekelte (vagy miért nem érdekelte) állandó jelleggel Magyarország az egyes szolgálatokat 1945–1956 között? (K2) Hogyan számszerűsíthető a társadalmi-intézményi beágyazottság, és valóban fennállt-e az <em>Előzetes Hálózati Kényszer</em>? (K3) Hogyan alakult át a három magyar szolgálat (ÁVH→BM, MNVK-2, Nemzetőrség/FHB) és azok együttműködési hálója a 42 nap 4 fázisában? (K4) Mit mutatnak a 100 körös Monte Carlo hálózati szimulációk a történelmi és kontrafaktuális forgatókönyvekre?</p>
+
+          <h2 class="pub-h2">2. Szakirodalmi szintézis: Állandó geopolitikai érdeklődés (1945–1956)</h2>
+          <p class="pub-p">A nemzetközi levéltári szakirodalom összevetése rámutat, hogy a szolgálatok 1956. október 23-i felkészültségét közvetlenül az előző évtized állandó stratégiai prioritásai határozták meg:</p>
+          <ul class="lesson-list" style="margin-bottom:16px;">
+            <li><strong>Szovjetunió (KGB és GRU — Egzisztenciális 1. prioritás):</strong> Az 1955. május 15-i Osztrák Államszerződéssel a szovjet csapatok kiürítették Ausztriát, így Magyarország (Különleges Hadtest / Déli Hadseregcsoport) vált a Varsói Szerződés közép-európai előretolt bástyájává. Ehhez járult a pécsi/mecseki uránbányászat (szovjet atomprogram) és a blokk-kohézió dominóhatásának félelme.</li>
+            <li><strong>Szomszédos keleti blokk és Jugoszlávia (StB, Securitate, UDBA — Magas, kisebbségi és rezsimvédelmi prioritás):</strong> Az StB az 500 000+ fős felvidéki magyar kisebbség, a Securitate az 1,5 milliós erdélyi magyarság és a temesvári diáklázadás miatt (valamint Gheorghiu-Dej 1958-as szovjet csapatkivonási célja érdekében), az UDBA pedig az 1948–55-ös Kominform-konfliktus és a vajdasági kétnyelvű állomány miatt tartott fenn állandó, mély figyelőhálózatot.</li>
+            <li><strong>Nyugati hatalmak (CIA, MI6, BND, SDECE — Másod- és harmadrangú prioritás):</strong> A CIA bécsi bázisán Magyarország az „utolsó előtti helyen” állt (CSH Vol. I, p. III-1); az 1955-ös osztrák semlegesség felszámolta a nyugati megszállási bázisokat; Nagy-Britannia és Franciaország figyelmét és erőforrásait pedig 1956. okt. 29-től teljesen lekötötte a Szuezi-válság.</li>
+            <li><strong>Semleges Ausztria és civil infrastruktúra (MÁV, Sajtó):</strong> Ausztria 1955-ös semlegessége alkotmányos határvédelmi és menekültkezelési kényszert teremtett; a MÁV vasúti távgépíró-hálózat pedig organikus országos logisztikai infrastruktúraként vált a legpontosabb katonai megfigyelő rendszerré.</li>
+          </ul>
+
+          <h2 id="modszertan" class="pub-h2">3. Módszertan: A 10-dimenziós OEI modell és a Beágyazottsági Index (EBI)</h2>
+          <p class="pub-p">Minden egyes szolgálatot 10 ortogonális, 0–100 skálára normalizált dimenzióban értékelünk: <code>D01 HUMINT</code>, <code>D02 Beágyazottság (EBI)</code>, <code>D03 Nyelvi kompetencia</code>, <code>D04 SIGINT/Tech</code>, <code>D05 Mozgástér</code>, <code>D06 Határhálózat</code>, <code>D07 Mandátum</code>, <code>D08 Jelentési sebesség</code>, <code>D09 Pontosság</code> és <code>D10 Erőforrás-hatékonyság (ROI)</code>. A Beágyazottsági Index (EBI) négy additív komponensből épül fel:</p>
+          <div class="pub-formula">
+            EBI_i = E_előzetes(0–30) + E_hozzáférés(0–25) + E_nyelv_kultúra(0–25) + E_sokkállóság(0–20)<br/>
+            OEI_i(t) = [ Σ_k (w_k · S_{i,k}(t)) / Σ_k w_k ] · Φ(EBI_i(t), μ)
+          </div>
+          <p class="pub-p">Ahol <code>w_k</code> a felhasználó által a Parametrikus Szimulátorban állítható dimenziósúly, <code>Φ(EBI, μ)</code> pedig az Előzetes Hálózati Kényszer küszöbfüggvénye (<code>EBI &lt; 35</code> esetén büntető, <code>EBI ≥ 55</code> esetén stabilitási tényező, <code>μ ∈ [0.7, 1.6]</code>). A 42 napos pénzügyi erőforrásokat vásárlóerő-paritásos (PPP) 1956-os USD-egyenértékre (valamint <code>×11.6</code> CPI szorzóval 2026-os USD-re) konvertáltuk, minden tételnél feltüntetve a <code>[min–max]</code> bizonytalansági sávot és az A/B/C levéltári megbízhatósági osztályt.</p>
+
+          <h2 id="magyar-ido" class="pub-h2">4. A 15 külön vett szolgálat és a 4-fázisú magyar időmodell</h2>
+          <p class="pub-p">A tanulmány egyik legfontosabb módszertani újítása a keleti blokk és a hazai magyar szervek szétválasztása és 4 időfázisban (I: okt. 18–22., II: okt. 23–29., III: okt. 30–nov. 3., IV: nov. 4–28.) történő dinamikus modellezése:</p>
+
+          <table class="pub-table">
+            <thead>
+              <tr>
+                <th>Szolgálat (15 külön)</th>
+                <th>Blokk</th>
+                <th>Belföldi FTE</th>
+                <th>Külső FTE</th>
+                <th>42n költség (1956 USD PPP)</th>
+                <th>EBI</th>
+                <th>Alap OEI</th>
+                <th>Megb.</th>
+              </tr>
+            </thead>
+            <tbody id="pub-summary-tbody"></tbody>
+          </table>
+
+          <h3 class="pub-h3">A három magyar szolgálat időbeli dinamikája és együttműködési törésvonalai</h3>
+          <p class="pub-p">A dinamikus modell három eltérő magyar pályagörbét tár fel: (1) az <strong>ÁVH → BM Állambiztonság</strong> klasszikus <em>U-görbét</em> ír le (I. fázisban 98%-os KGB-szimbiózis és 92-es EBI → III. fázisban okt. 28-i feloszlatás és Köztársaság téri összeomlás → IV. fázisban KGB-irányítású újjáépítés és 92%-os StB/Securitate együttműködés); (2) az <strong>MNVK-2 (Magyar Katonai Felderítés)</strong> a szovjet GRU-val való szoros integrációból okt. 23. után belső lojalitási szakadásba és operatív bénulásba csúszik, majd nov. 4. után tisztogatással visszaintegrálódik a GRU-ba; (3) a <strong>Forradalmi Honvédelmi Bizottmány és Nemzetőrség</strong> (Maléter, Király, Kopácsi) okt. 28–nov. 3. között rendkívül magas hazai beágyazottságot és 90%-os MÁV-együttműködést ér el, ám elhárítás és rejtjeles külkapcsolat híján a nov. 3-i tököli KGB-csapda lefejezi.</p>
+
+          <h2 id="szimulacio" class="pub-h2">5. A Hálózati Harcoló Inkubátor Monte Carlo eredményei</h2>
+          <p class="pub-p">A platformba épített 42 napos diszkrét idejű hálózati szimulátor (<code>incubator.html</code>) 100 független Monte Carlo iterációban teszteli a történelmi és kontrafaktuális konfigurációkat. Két robusztus strukturális következtetés emelkedik ki: (1) a történelmi 1956-os alaphelyzetben a KGB–BM szövetség 42 napos dominanciája a kényszerítő mandátum és a nov. 4-i sokk miatt meghaladja a 90%-ot, ugyanakkor az okt. 23–nov. 3. közötti szűk forradalmi ablakban a MÁV és a Sajtó napi verifikált hírhozama megközelíti vagy meghaladja a nagyhatalmi ügynökségekét; (2) a kontrafaktuális kísérletben (+50 EBI és +12 csomópont a CIA számára 1954-től) a nyugati információs hozam több mint megháromszorozódik, de a 17 szovjet hadosztály katonai kényszerítő túlsúlyát hírszerzési eszközökkel nem lehet ellensúlyozni.</p>
+
+          <h2 class="pub-h2">6. Pedagógiai adaptáció és következtetések</h2>
+          <p class="pub-p">A kutatás eredményeit 12 db, 45 perces középiskolai óratervbe (<code>lessons.html</code>) és egy 6 modulos, 24 kérdéses vizsgaszimulátorral ellátott E-Learning akadémiába (<code>elearning.html</code>) ültettük át. A forráskritika, a kvantitatív gondolkodás és az interaktív szimuláció ötvözése lehetővé teszi, hogy a diákok ne dogmatikus kijelentéseket tanuljanak be, hanem maguk teszteljék a levéltári bizonyítékok és a történészi vitapontok érzékenységét.</p>
+
+          <h2 id="hivatkozas" class="pub-h2">7. Hivatkozás (APA 7 &amp; BibTeX)</h2>
+          <div class="cite-box" id="cite-apa">
+            <strong>APA 7:</strong> Nagy, G. D. (2026). <em>Beágyazottság, erőforrás-aszimmetria és információs paradoxon: Tizenöt hírszerző, állambiztonsági és civil hálózat operatív hatékonysága az 1956-os magyar forradalomban</em> [Interaktív kutatási dosszié, szimulátor és tanulmány, v3.1]. GitHub Pages. https://ngdgabi.github.io/hungary-1956-intelligence-map/publication.html
+          </div>
+          <div class="cite-box" id="cite-bib">@misc{nagy2026operativ1956,
+  author       = {Nagy, Gábor Dániel},
+  title        = {Beágyazottság, erőforrás-aszimmetria és információs paradoxon: Tizenöt hírszerző, állambiztonsági és civil hálózat operatív hatékonysága az 1956-os magyar forradalomban},
+  year         = {2026},
+  version      = {3.1},
+  howpublished = {Open-Access Archival Dossier, Network Combat Incubator \& Study},
+  url          = {https://ngdgabi.github.io/hungary-1956-intelligence-map/publication.html}
+}</div>
+
+          <h2 id="irodalom" class="pub-h2">8. Válogatott levéltári források és szakirodalom</h2>
+          <ol class="pub-bib-list">
+            <li>CIA Clandestine Services History (1958 / feloldva 2005). <em>The Hungarian Revolution and Planning for the Future</em>, Vol. I of II (MORI DocID 1203072) &amp; Budapest Base History (MORI DocID 1203073). National Security Archive Electronic Briefing Book No. 206, George Washington University.</li>
+            <li>Békés, Cs., Byrne, M., &amp; Rainer, J. M. (Eds.). (2002). <em>The 1956 Hungarian Revolution: A History in Documents</em>. Budapest–New York: CEU Press / National Security Archive.</li>
+            <li>Malin, V. N. (1956). <em>Working Notes from the Session of the CPSU CC Presidium, Oct 23 – Nov 4, 1956</em>. Cold War International History Project (CWIHP), Wilson Center Digital Archive.</li>
+            <li>Gati, C. (2006). <em>Failed Illusions: Moscow, Washington, Budapest, and the 1956 Hungarian Revolt</em>. Stanford University Press / Woodrow Wilson Center Press.</li>
+            <li>Granville, J. (2004). <em>The First Domino: International Decision Making During the Hungarian Crisis of 1956</em>. Texas A&amp;M University Press.</li>
+            <li>Tabajdi, G., &amp; Ungváry, K. (2008). <em>Elhallgatott múlt: A pártállam és a belügy</em>. Budapest: 1956-os Intézet – Corvina.</li>
+            <li>Baráth, M. (2022). <em>Szovjet tanácsadók és KGB-iratok Magyarországon 1956-ban</em>. Állambiztonsági Szolgálatok Történeti Levéltára (ÁBTL) / SBU kutatások.</li>
+            <li>Horváth, M. (2006). <em>1956 hadikrónikája</em>. Budapest: Akadémiai Kiadó (MNVK-2 és szovjet hadműveleti adatok).</li>
+            <li>Aldrich, R. J. (2001). <em>The Hidden Hand: Britain, America and Cold War Secret Intelligence</em>. London: John Murray (MI6 &amp; T–54).</li>
+            <li>Hechelhammer, B., &amp; Müller, R.-D. (UHK BND). <em>Der Bundesnachrichtendienst und die Ungarnkrise 1956</em>. Független BND Történész Bizottság.</li>
+            <li>Deletant, D. (1995) &amp; Bottoni, S. (2006). <em>Securitate, Erdély és az 1956-os magyar forradalom</em>. CNSAS (Bukarest) levéltári vizsgálatok.</li>
+            <li>Janek, I. (2016). <em>Csehszlovákia és az 1956-os magyar forradalom (ABS/ÚPN StB-iratok)</em>. Budapest: MTA BTK.</li>
+            <li>Rauchensteiner, M. (1993). <em>Spätherbst 1956: Die Neutralität auf dem Prüfstand</em>. Bécs: ÖStA.</li>
+            <li>Fryer, P. (1956). <em>Hungarian Tragedy</em>. London; valamint Jones, R. (1957). Pulitzer Prize International Reporting Archive (United Press).</li>
+            <li>MTA–SZTE Elbeszélt Történelem és Történelemtanítás Kutatócsoport: <em>Eyewitness.hu</em> (1956-os oral history archívum).</li>
+          </ol>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <script src="js/metrics-data.js"></script>
+  <script>
+    (function () {
+      const M = window.INTEL1956_METRICS;
+      const tbody = document.getElementById("pub-summary-tbody");
+      if (!M || !tbody) return;
+      const w = M.weightPresets[0].weights;
+      const rows = M.services.map((s) => {
+        let sum = 0, ws = 0;
+        M.dimensions.forEach((d) => { sum += (w[d.id] || 0) * s.scores[d.id]; ws += w[d.id] || 0; });
+        let oei = sum / ws;
+        if (s.scores.embeddedness < 35) oei *= 1 - ((35 - s.scores.embeddedness) / 35) * 0.25 * 0.45;
+        else if (s.scores.embeddedness >= 55) oei *= 1 + ((s.scores.embeddedness - 55) / 45) * 0.25 * 0.14;
+        return { s, oei };
+      }).sort((a, b) => b.oei - a.oei);
+
+      tbody.innerHTML = rows.map(({ s, oei }) => `
+        <tr>
+          <td><strong>${s.name}</strong></td>
+          <td>${s.blocLabel}</td>
+          <td>${s.resources.inCountryFte.mid.toLocaleString("hu-HU")}</td>
+          <td>${s.resources.externalFte.mid.toLocaleString("hu-HU")}</td>
+          <td>$${s.resources.cost1956UsdK.mid.toLocaleString("hu-HU")}k</td>
+          <td><strong>${s.scores.embeddedness}</strong></td>
+          <td><strong>${oei.toFixed(1)}</strong></td>
+          <td>${s.confidence}</td>
+        </tr>`).join("");
+    })();
+  </script>
+</body>
+</html>

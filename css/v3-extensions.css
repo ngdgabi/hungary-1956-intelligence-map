@@ -1,0 +1,842 @@
+/* ============================================================================
+   OPERATÍV FELDERÍTÉS 1956? — v3.0 EXTENSIONS STYLESHEET
+   Refero Synthesis Lock:
+   - Primary: Anduril (Black #000, Warm Paper #f1f0ea, Steel #8e9291, Olive #505544, 2px sharp)
+   - Secondary Narrow Borrows:
+     * Amini (#861d2c wine rubrics, #ffc83c marker ticks)
+     * Palantir (operator console framing for Simulator & Network Combat Incubator)
+     * Hex (warm drafting-paper reading layout for 12 Lessons, LMS & Publication)
+   ============================================================================ */
+
+/* Platform Suite Sub-Navigation Banner (links all 6 standalone pages seamlessly) */
+.suite-bar {
+  position: fixed;
+  top: 72px;
+  left: 0;
+  right: 0;
+  z-index: 990;
+  background: rgba(12, 12, 14, 0.94);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.14);
+  backdrop-filter: blur(10px);
+}
+
+.suite-bar__inner {
+  max-width: 1440px;
+  margin: 0 auto;
+  padding: 0 var(--gutter);
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  overflow-x: auto;
+  height: 40px;
+  scrollbar-width: none;
+}
+.suite-bar__inner::-webkit-scrollbar { display: none; }
+
+.suite-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 5px 11px;
+  border-radius: 2px;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  color: rgba(255, 255, 255, 0.74);
+  border: 1px solid transparent;
+  transition: all 0.2s ease-out;
+}
+.suite-pill:hover {
+  color: #ffffff;
+  border-color: rgba(255, 255, 255, 0.25);
+  background: rgba(255, 255, 255, 0.05);
+}
+.suite-pill.is-current {
+  color: #010101;
+  background: var(--color-marker);
+  border-color: var(--color-marker);
+  font-weight: 600;
+}
+.suite-pill__dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 1px;
+  background: currentColor;
+  opacity: 0.85;
+}
+
+/* Offset main anchor jumps for 72px nav + 40px suite bar */
+[id] { scroll-margin-top: 124px; }
+body.has-suite-bar main { padding-top: 40px; }
+
+/* Prevent hero meta overlap at narrow/tablet viewports */
+@media (max-width: 1024px) {
+  .suite-bar__inner {
+    height: auto;
+    padding: 6px 16px;
+    flex-wrap: wrap;
+    row-gap: 4px;
+  }
+  .suite-pill {
+    font-size: 10px;
+    padding: 4px 8px;
+  }
+  .hero-stage {
+    padding-top: 130px !important;
+    gap: 28px !important;
+  }
+  .hero-top-meta {
+    position: relative !important;
+    top: auto !important;
+    left: auto !important;
+    right: auto !important;
+    margin-bottom: 18px;
+  }
+}
+
+/* Band helpers */
+.band-dark-console {
+  background: #09090b;
+  color: #ffffff;
+  padding: 84px 0;
+  border-top: 1px solid rgba(255, 255, 255, 0.12);
+}
+
+.band-paper-v3 {
+  background: var(--color-paper);
+  color: var(--color-ink);
+  padding: 84px 0;
+  border-top: 1px solid rgba(1, 1, 1, 0.14);
+}
+
+.band-olive-v3 {
+  background: var(--color-olive);
+  color: #ffffff;
+  padding: 84px 0;
+  border-top: 1px solid rgba(255, 255, 255, 0.14);
+}
+
+/* ============================================================================
+   10-DIMENSION METRICS CODEX
+   ============================================================================ */
+.codex-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+  margin-top: 32px;
+}
+
+.codex-card {
+  background: #ffffff;
+  border: 1px solid rgba(1, 1, 1, 0.18);
+  border-radius: 2px;
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.codex-card__top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+}
+
+.codex-code {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--color-wine);
+  letter-spacing: 0.05em;
+}
+
+.codex-cat {
+  font-family: var(--font-mono);
+  font-size: 10px;
+  padding: 2px 7px;
+  border-radius: 2px;
+  background: #141416;
+  color: #f1f0ea;
+  letter-spacing: 0.05em;
+}
+
+.codex-title {
+  font-size: 18px;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  color: #010101;
+}
+
+.codex-def {
+  font-size: 14px;
+  line-height: 1.52;
+  color: #242424;
+}
+
+.codex-formula {
+  background: #111113;
+  color: var(--color-marker);
+  padding: 8px 12px;
+  border-radius: 2px;
+  font-family: var(--font-mono);
+  font-size: 11.5px;
+  overflow-x: auto;
+}
+
+.codex-rubric {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  font-size: 12.5px;
+  line-height: 1.42;
+  color: #2c2c2c;
+  border-top: 1px solid rgba(1, 1, 1, 0.1);
+  padding-top: 10px;
+}
+
+.rubric-dot {
+  display: inline-block;
+  width: 7px;
+  height: 7px;
+  border-radius: 1px;
+  margin-right: 6px;
+}
+.rubric-dot--low { background: #b8293d; }
+.rubric-dot--mid { background: #d4a84f; }
+.rubric-dot--high { background: #505544; }
+
+.codex-cite {
+  margin-top: auto;
+  font-family: var(--font-mono);
+  font-size: 10.5px;
+  color: rgba(1, 1, 1, 0.62);
+}
+
+/* ============================================================================
+   EMBEDDEDNESS INDEX (EBI) STACKED BAR CHART
+   ============================================================================ */
+.ebi-panel {
+  margin-top: 40px;
+  background: #0d0d10;
+  color: #ffffff;
+  border: 1px solid #303036;
+  border-radius: 2px;
+  padding: 26px;
+}
+
+.ebi-legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px;
+  margin: 14px 0 22px;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  color: #d8d8d4;
+}
+.ebi-legend span { display: inline-flex; align-items: center; gap: 7px; }
+.ebi-swatch { width: 12px; height: 10px; border-radius: 1px; display: inline-block; }
+
+.ebi-chart { display: flex; flex-direction: column; gap: 11px; }
+
+.ebi-row {
+  display: grid;
+  grid-template-columns: 245px 1fr 185px;
+  align-items: center;
+  gap: 14px;
+  padding: 7px 10px;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  background: rgba(255, 255, 255, 0.02);
+}
+
+.ebi-row__label {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  font-size: 13.5px;
+}
+
+.ebi-emblem {
+  width: 28px;
+  height: 28px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  border-radius: 2px;
+  flex-shrink: 0;
+  background: rgba(255, 255, 255, 0.05);
+}
+
+.band-paper-v3 .ebi-emblem,
+.band-paper .ebi-emblem {
+  border-color: rgba(1, 1, 1, 0.24);
+  background: rgba(1, 1, 1, 0.04);
+  color: #010101;
+}
+
+.ebi-bar-wrap {
+  position: relative;
+  height: 20px;
+  background: rgba(255, 255, 255, 0.07);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  display: flex;
+  overflow: hidden;
+}
+
+.ebi-threshold-line {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 2px;
+  background: var(--color-marker);
+  z-index: 3;
+}
+
+.ebi-seg { height: 100%; display: block; transition: width 0.35s ease; }
+.ebi-seg--pre { background: #b8293d; }
+.ebi-seg--acc { background: #ffc83c; }
+.ebi-seg--lang { background: #8ea077; }
+.ebi-seg--res { background: #8e9291; }
+
+.ebi-row__score {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  font-family: var(--font-mono);
+}
+.ebi-total { font-size: 16px; font-weight: 600; color: #ffffff; min-width: 28px; }
+.ebi-status { font-size: 9.5px; letter-spacing: 0.04em; padding: 2px 6px; border-radius: 2px; }
+.ebi-row--viable .ebi-status { background: rgba(142, 160, 119, 0.22); color: #c7d9b0; }
+.ebi-row--blind .ebi-status { background: rgba(184, 41, 61, 0.28); color: #f4a4b0; }
+
+/* ============================================================================
+   13-SERVICE STANDARDIZED PERSONNEL & COST TABLE
+   ============================================================================ */
+.cost-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 14px;
+  margin: 26px 0 16px;
+}
+
+.res-est-wrap {
+  overflow-x: auto;
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  background: #0e0e11;
+}
+
+.res-est-table {
+  width: 100%;
+  border-collapse: collapse;
+  min-width: 1060px;
+}
+.res-est-table th {
+  text-align: left;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--color-marker);
+  padding: 13px 14px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.18);
+  background: #141418;
+}
+.res-est-table td {
+  padding: 14px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+  vertical-align: top;
+  font-size: 13px;
+  color: #ededed;
+}
+.res-est-table tr:hover td { background: rgba(255, 255, 255, 0.03); }
+
+.svc-cell-head { display: flex; align-items: flex-start; gap: 10px; }
+.fte-main { font-family: var(--font-mono); font-size: 14px; font-weight: 600; color: #ffffff; }
+.fte-range { font-family: var(--font-mono); font-size: 11px; color: var(--color-steel); margin-top: 2px; }
+.fte-note { font-size: 11.5px; color: rgba(255, 255, 255, 0.72); line-height: 1.42; margin-top: 5px; max-width: 260px; }
+
+.cost-bar { height: 5px; background: rgba(255, 255, 255, 0.1); margin-top: 6px; border-radius: 1px; overflow: hidden; }
+.cost-bar span { display: block; height: 100%; }
+
+.conf-badge {
+  display: inline-block;
+  font-family: var(--font-mono);
+  font-size: 9.5px;
+  padding: 2px 6px;
+  border-radius: 2px;
+  margin-left: 5px;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+}
+.conf-badge--A { background: rgba(142, 160, 119, 0.24); color: #cde0b6; border-color: rgba(142, 160, 119, 0.5); }
+.conf-badge--B { background: rgba(255, 200, 60, 0.16); color: #ffe08a; border-color: rgba(255, 200, 60, 0.45); }
+.conf-badge--C { background: rgba(184, 41, 61, 0.22); color: #f5a3af; border-color: rgba(184, 41, 61, 0.45); }
+
+.num-col { text-align: center; }
+.metric-pill {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 48px;
+  padding: 4px 8px;
+  font-family: var(--font-mono);
+  font-size: 14px;
+  font-weight: 600;
+  border: 1px solid rgba(255, 255, 255, 0.24);
+  border-radius: 2px;
+}
+.metric-pill--oei {
+  background: var(--color-marker);
+  color: #010101;
+  border-color: var(--color-marker);
+}
+
+/* ============================================================================
+   PARAMETRIC SIMULATOR (PALANTIR OPERATOR CONSOLE)
+   ============================================================================ */
+.sim-layout {
+  display: grid;
+  grid-template-columns: 420px 1fr;
+  gap: 22px;
+  margin-top: 28px;
+  align-items: start;
+}
+
+.sim-panel {
+  background: #101014;
+  border: 1px solid #2e2e36;
+  border-radius: 2px;
+  padding: 20px;
+}
+
+.sim-panel__title {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--color-marker);
+  margin-bottom: 14px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.sim-weights-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px 14px;
+  margin-bottom: 20px;
+}
+
+.sim-slider-row {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  font-size: 12px;
+  color: #e4e4e7;
+}
+.sim-slider-head {
+  display: flex;
+  justify-content: space-between;
+  font-family: var(--font-mono);
+  font-size: 11px;
+}
+.sim-val { color: var(--color-marker); font-family: var(--font-mono); font-weight: 600; }
+
+input[type="range"] {
+  width: 100%;
+  accent-color: var(--color-marker);
+  cursor: pointer;
+}
+
+.sim-disputed-grid {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  border-top: 1px solid rgba(255, 255, 255, 0.12);
+  padding-top: 16px;
+}
+
+.disputed-card {
+  background: rgba(255, 255, 255, 0.03);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  padding: 11px 12px;
+  border-radius: 2px;
+}
+.disputed-card__head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  font-size: 12.5px;
+  margin-bottom: 6px;
+}
+.disputed-card__desc {
+  font-size: 11.5px;
+  color: rgba(255, 255, 255, 0.68);
+  line-height: 1.42;
+  margin-top: 4px;
+}
+
+.toggle-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-family: var(--font-mono);
+  font-size: 10.5px;
+  color: var(--color-marker);
+  cursor: pointer;
+}
+
+.sim-insights-row {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+  margin-bottom: 18px;
+}
+.insight-kpi {
+  background: #141418;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  padding: 13px 14px;
+  border-radius: 2px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+.insight-kpi strong { font-size: 18px; color: #ffffff; letter-spacing: -0.02em; }
+.insight-kpi small { font-size: 11.5px; color: var(--color-steel); }
+
+.sim-scatter-wrap {
+  border: 1px solid #2e2e36;
+  background: #0a0a0c;
+  margin-bottom: 18px;
+  overflow: hidden;
+}
+.sim-scatter-wrap svg { width: 100%; height: auto; display: block; }
+
+.sim-ranking-list { display: flex; flex-direction: column; gap: 7px; }
+.sim-rank-row {
+  display: grid;
+  grid-template-columns: 38px 205px 1fr 175px;
+  align-items: center;
+  gap: 10px;
+  padding: 7px 10px;
+  background: rgba(255, 255, 255, 0.025);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+}
+.sim-rank-pos { font-family: var(--font-mono); font-size: 12px; color: var(--color-steel); }
+.sim-rank-name { font-size: 13px; display: flex; align-items: center; }
+.sim-rank-bar-shell { height: 10px; background: rgba(255, 255, 255, 0.08); border-radius: 1px; overflow: hidden; }
+.sim-rank-bar { height: 100%; transition: width 0.25s ease; }
+.sim-rank-metrics { display: flex; align-items: center; justify-content: flex-end; gap: 8px; font-family: var(--font-mono); }
+.sim-oei-badge {
+  background: var(--color-marker);
+  color: #010101;
+  font-family: var(--font-mono);
+  font-size: 12px;
+  font-weight: 600;
+  padding: 2px 7px;
+  border-radius: 2px;
+}
+.sim-sub-stat { font-size: 10.5px; color: var(--color-steel); }
+
+/* ============================================================================
+   STANDING GEOPOLITICAL INTEREST & PRE-EXISTING NETWORK LAW
+   ============================================================================ */
+.law-hero-split {
+  display: grid;
+  grid-template-columns: 1.05fr 1.35fr;
+  gap: 24px;
+  margin: 28px 0 36px;
+  align-items: stretch;
+}
+.law-hero-media {
+  position: relative;
+  border: 1px solid rgba(1, 1, 1, 0.22);
+  overflow: hidden;
+  min-height: 280px;
+}
+.law-hero-media img { width: 100%; height: 100%; object-fit: cover; }
+
+.law-pillars-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 14px;
+}
+.law-pillar-card {
+  background: #111114;
+  color: #ffffff;
+  border: 1px solid #2f2f36;
+  padding: 18px;
+  border-radius: 2px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.law-pillar-title { font-size: 16px; font-weight: 600; line-height: 1.3; }
+.law-pillar-body { font-size: 13.5px; line-height: 1.5; color: rgba(255, 255, 255, 0.8); }
+
+.interest-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+  margin-top: 20px;
+}
+.interest-card {
+  background: #ffffff;
+  border: 1px solid rgba(1, 1, 1, 0.18);
+  border-radius: 2px;
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 11px;
+}
+.interest-card__top { display: flex; justify-content: space-between; align-items: flex-start; gap: 10px; }
+.interest-card__name { font-size: 16.5px; font-weight: 600; color: #010101; }
+.interest-card__prio { display: block; font-size: 12px; color: var(--color-wine); font-weight: 500; margin-top: 2px; }
+.interest-card__why { font-size: 13.8px; line-height: 1.54; color: #1e1e1e; }
+.interest-card__proof {
+  background: #f6f5ef;
+  border-left: 3px solid var(--color-wine);
+  padding: 10px 12px;
+  font-size: 13px;
+  line-height: 1.48;
+  color: #262626;
+}
+.interest-card__cite { font-family: var(--font-mono); font-size: 10.5px; color: rgba(1, 1, 1, 0.62); margin-top: auto; }
+
+.ebi-pill {
+  font-family: var(--font-mono);
+  font-size: 11.5px;
+  font-weight: 600;
+  padding: 3px 8px;
+  border-radius: 2px;
+  white-space: nowrap;
+}
+.ebi-pill--ok { background: #505544; color: #ffffff; }
+.ebi-pill--low { background: #861d2c; color: #ffffff; }
+
+/* ============================================================================
+   PLATFORM GATEWAY CARDS (Incubator, 12 Lessons, E-Learning, Publication, Docs)
+   ============================================================================ */
+.gateway-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 16px;
+  margin-top: 28px;
+}
+.gateway-card {
+  background: #101014;
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  border-radius: 2px;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  transition: border-color 0.2s ease, transform 0.2s ease;
+}
+.gateway-card:hover { border-color: var(--color-marker); transform: translateY(-2px); }
+.gateway-card__img { height: 155px; width: 100%; object-fit: cover; border-bottom: 1px solid rgba(255, 255, 255, 0.12); }
+.gateway-card__body { padding: 18px; display: flex; flex-direction: column; gap: 8px; flex: 1; }
+.gateway-card__title { font-size: 18px; font-weight: 600; color: #ffffff; }
+.gateway-card__desc { font-size: 13.5px; color: rgba(255, 255, 255, 0.76); line-height: 1.5; flex: 1; }
+.gateway-card__cta { font-family: var(--font-mono); font-size: 11.5px; color: var(--color-marker); margin-top: 6px; }
+
+/* ============================================================================
+   FAQ ACCORDION SECTION
+   ============================================================================ */
+.faq-controls {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  margin: 26px 0 18px;
+}
+
+.faq-list { display: flex; flex-direction: column; gap: 10px; }
+.faq-item {
+  background: #ffffff;
+  border: 1px solid rgba(1, 1, 1, 0.18);
+  border-radius: 2px;
+}
+.faq-summary {
+  list-style: none;
+  cursor: pointer;
+  padding: 16px 20px;
+  display: grid;
+  grid-template-columns: 34px auto 1fr 22px;
+  align-items: center;
+  gap: 12px;
+  font-weight: 600;
+  font-size: 15.5px;
+  color: #010101;
+}
+.faq-summary::-webkit-details-marker { display: none; }
+.faq-num { font-family: var(--font-mono); font-size: 12px; color: var(--color-wine); }
+.faq-cat-pill {
+  font-family: var(--font-mono);
+  font-size: 10px;
+  text-transform: uppercase;
+  padding: 3px 7px;
+  background: #141416;
+  color: #f1f0ea;
+  border-radius: 2px;
+}
+.faq-plus { font-family: var(--font-mono); font-size: 18px; text-align: right; transition: transform 0.2s; }
+.faq-item[open] .faq-plus { transform: rotate(45deg); color: var(--color-wine); }
+.faq-answer {
+  padding: 0 20px 18px 66px;
+  font-size: 14.5px;
+  line-height: 1.62;
+  color: #242424;
+  border-top: 1px solid rgba(1, 1, 1, 0.08);
+  padding-top: 14px;
+}
+
+/* ============================================================================
+   SHARED SUBPAGE HEADER HERO (Incubator, Lessons, E-Learning, Publication, Docs)
+   ============================================================================ */
+.subpage-hero {
+  position: relative;
+  min-height: 360px;
+  display: flex;
+  align-items: flex-end;
+  padding: 136px 0 46px;
+  background: #000000;
+  overflow: hidden;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.16);
+}
+.subpage-hero__bg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  opacity: 0.42;
+}
+.subpage-hero__scrim {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, rgba(0, 0, 0, 0.65) 0%, rgba(0, 0, 0, 0.88) 100%);
+}
+.subpage-hero__content { position: relative; z-index: 2; }
+.subpage-hero__title {
+  font-size: clamp(32px, 4.4vw, 56px);
+  font-weight: 600;
+  letter-spacing: -0.03em;
+  line-height: 1.06;
+  margin: 12px 0 14px;
+}
+.subpage-hero__lead {
+  max-width: 820px;
+  font-size: 16.5px;
+  line-height: 1.56;
+  color: rgba(255, 255, 255, 0.84);
+}
+
+/* Hungarian service chip & temporal cooperation matrix */
+.bloc-chip--HU_SVC {
+  background: rgba(224, 109, 83, 0.24);
+  color: #ffc5b5;
+  border: 1px solid rgba(224, 109, 83, 0.55);
+}
+
+.sim-phase-banner {
+  background: rgba(255, 200, 60, 0.08);
+  border-left: 3px solid var(--color-marker);
+  padding: 11px 14px;
+  font-size: 13px;
+  line-height: 1.5;
+  color: #f1f0ea;
+  margin-bottom: 16px;
+}
+
+.coop-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+  margin-top: 18px;
+}
+
+.coop-card {
+  background: #101014;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  border-radius: 2px;
+  padding: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.coop-card__head {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 10px;
+}
+
+.coop-arrow {
+  font-size: 15px;
+  font-weight: 600;
+  color: #ffffff;
+  margin-top: 3px;
+}
+
+.coop-level {
+  font-family: var(--font-mono);
+  font-size: 10px;
+  padding: 3px 8px;
+  border-radius: 2px;
+  border: 1px solid transparent;
+  white-space: nowrap;
+}
+
+.coop-bar-shell {
+  height: 6px;
+  background: rgba(255, 255, 255, 0.08);
+  border-radius: 1px;
+  overflow: hidden;
+}
+.coop-bar-shell span {
+  display: block;
+  height: 100%;
+  transition: width 0.3s ease;
+}
+
+.coop-desc {
+  font-size: 13px;
+  line-height: 1.48;
+  color: rgba(255, 255, 255, 0.8);
+}
+
+/* Print optimization for Lessons, Publication & Certificate */
+@media print {
+  .nav-rail, .suite-bar, .no-print { display: none !important; }
+  body { background: #ffffff !important; color: #000000 !important; }
+  .print-clean { border: none !important; box-shadow: none !important; background: #ffffff !important; color: #000000 !important; }
+}
+
+/* Responsive */
+@media (max-width: 1100px) {
+  .sim-layout { grid-template-columns: 1fr; }
+  .law-hero-split { grid-template-columns: 1fr; }
+  .gateway-grid { grid-template-columns: 1fr 1fr; }
+}
+
+@media (max-width: 820px) {
+  .codex-grid, .interest-grid, .law-pillars-grid, .gateway-grid, .sim-insights-row, .coop-grid {
+    grid-template-columns: 1fr;
+  }
+  .ebi-row { grid-template-columns: 1fr; gap: 8px; }
+  .sim-rank-row { grid-template-columns: 32px 1fr; }
+  .sim-rank-bar-shell, .sim-rank-metrics { grid-column: 1 / -1; }
+  .faq-summary { grid-template-columns: 28px 1fr 20px; }
+  .faq-cat-pill { display: none; }
+  .faq-answer { padding-left: 20px; }
+}

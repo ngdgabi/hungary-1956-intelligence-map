@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html lang="hu">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>12 Középiskolás Óraterv + Tényanyag — Operatív felderítés 1956?</title>
+  <meta name="description" content="12 komplett, 45 perces középiskolás történelem óraterv (11–12. évfolyam, NAT-kompatibilis) az 1956-os hírszerzéstörténethez: tényanyaggal, forrásrészletekkel, munkalapokkal és nyomtatható PDF-nézettel." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Inter+Tight:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+  <link rel="stylesheet" href="css/v3-extensions.css" />
+  <style>
+    .lessons-shell { display: grid; grid-template-columns: 310px 1fr; gap: 24px; align-items: start; }
+    .lessons-sidebar {
+      position: sticky;
+      top: 128px;
+      background: #ffffff;
+      border: 1px solid rgba(1,1,1,0.18);
+      border-radius: 2px;
+      max-height: calc(100vh - 150px);
+      overflow-y: auto;
+    }
+    .lesson-nav-btn {
+      width: 100%;
+      text-align: left;
+      padding: 12px 14px;
+      border-bottom: 1px solid rgba(1,1,1,0.1);
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+      color: #010101;
+      transition: background 0.15s;
+    }
+    .lesson-nav-btn:hover { background: #f6f5ef; }
+    .lesson-nav-btn.is-active { background: #111114; color: #ffffff; border-left: 4px solid var(--color-marker); }
+    .lesson-nav-code { font-family: var(--font-mono); font-size: 10.5px; color: var(--color-wine); font-weight: 600; }
+    .lesson-nav-btn.is-active .lesson-nav-code { color: var(--color-marker); }
+    .lesson-nav-title { font-size: 13px; font-weight: 600; line-height: 1.32; }
+
+    .lesson-doc {
+      background: #ffffff;
+      border: 1px solid rgba(1,1,1,0.2);
+      border-radius: 2px;
+      padding: 32px;
+      color: #010101;
+    }
+    .lesson-meta-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      align-items: center;
+      justify-content: space-between;
+      border-bottom: 1px solid rgba(1,1,1,0.14);
+      padding-bottom: 14px;
+      margin-bottom: 20px;
+    }
+    .lesson-pill {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      padding: 4px 9px;
+      background: #f1f0ea;
+      border: 1px solid rgba(1,1,1,0.18);
+      border-radius: 2px;
+    }
+    .lesson-h2 { font-size: 28px; font-weight: 600; letter-spacing: -0.025em; line-height: 1.18; margin-bottom: 16px; }
+    .lesson-block { margin-top: 24px; padding-top: 20px; border-top: 1px solid rgba(1,1,1,0.12); }
+    .lesson-block__head { font-family: var(--font-mono); font-size: 11.5px; color: var(--color-wine); font-weight: 600; letter-spacing: 0.05em; text-transform: uppercase; margin-bottom: 10px; }
+    .lesson-list { padding-left: 20px; display: flex; flex-direction: column; gap: 7px; font-size: 14.8px; line-height: 1.56; color: #1e1e1e; }
+    .source-box {
+      background: #f6f5ef;
+      border-left: 4px solid var(--color-wine);
+      padding: 16px 18px;
+      margin-top: 8px;
+    }
+    .source-box blockquote { font-size: 15.5px; font-style: italic; line-height: 1.55; color: #111; margin: 8px 0 12px; }
+    .script-table { width: 100%; border-collapse: collapse; margin-top: 8px; }
+    .script-table th, .script-table td { border: 1px solid rgba(1,1,1,0.16); padding: 10px 12px; text-align: left; font-size: 13.8px; vertical-align: top; }
+    .script-table th { background: #141418; color: var(--color-marker); font-family: var(--font-mono); font-size: 11px; text-transform: uppercase; }
+    .assess-box { background: #111114; color: #f1f0ea; padding: 16px 18px; border-radius: 2px; margin-top: 10px; font-size: 14.5px; line-height: 1.55; }
+    .print-all-only { display: none; }
+    @media print {
+      .lessons-shell { display: block; }
+      .lessons-sidebar, .subpage-hero, .lesson-actions-row { display: none !important; }
+      .lesson-doc { border: none; padding: 0; }
+      .page-break { page-break-before: always; }
+    }
+    @media (max-width: 960px) {
+      .lessons-shell { grid-template-columns: 1fr; }
+      .lessons-sidebar { position: static; max-height: 320px; }
+    }
+  </style>
+</head>
+<body class="has-suite-bar">
+  <header class="nav-rail no-print" role="banner">
+    <a href="index.html" class="nav-brand">
+      <span class="eyebrow-tick" aria-hidden="true"></span>
+      <span>[OPERATÍV FELDERÍTÉS 1956?]</span>
+    </a>
+    <nav class="nav-links">
+      <a href="index.html">Fő Dosszié</a>
+      <a href="incubator.html">Inkubátor</a>
+      <a href="elearning.html">E-Learning &amp; Kvíz</a>
+      <a href="publication.html">Publikáció</a>
+    </nav>
+    <div class="nav-actions">
+      <button type="button" id="btn-print-lesson" class="btn-outlined">🖨 Aktuális óra nyomtatása</button>
+      <button type="button" id="btn-print-all" class="btn-outlined" style="border-color:var(--color-marker); color:var(--color-marker);">📚 Mind a 12 óra (PDF)</button>
+    </div>
+  </header>
+
+  <nav class="suite-bar no-print" aria-label="1956 Platform Modules">
+    <div class="suite-bar__inner">
+      <a href="index.html" class="suite-pill"><span class="suite-pill__dot"></span>Fő Dosszié &amp; Szimulátor (15 Szolgálat)</a>
+      <a href="incubator.html" class="suite-pill"><span class="suite-pill__dot"></span>Hálózati Harcoló Inkubátor</a>
+      <a href="lessons.html" class="suite-pill is-current"><span class="suite-pill__dot"></span>12 Középiskolás Óraterv</a>
+      <a href="elearning.html" class="suite-pill"><span class="suite-pill__dot"></span>E-Learning &amp; Tudásellenőrző</a>
+      <a href="publication.html" class="suite-pill"><span class="suite-pill__dot"></span>Tudományos Publikáció</a>
+      <a href="documentation.html" class="suite-pill"><span class="suite-pill__dot"></span>Dokumentáció</a>
+    </div>
+  </nav>
+
+  <main>
+    <section class="subpage-hero no-print">
+      <img src="assets/classroom-seminar.jpg" alt="Középiskolás történelem forráselemző szemináriumi asztal" class="subpage-hero__bg" />
+      <div class="subpage-hero__scrim"></div>
+      <div class="container subpage-hero__content">
+        <div class="eyebrow">
+          <span class="eyebrow-tick"></span>
+          <span>[PEDAGÓGIAI CSOMAG · 12 × 45 PERCES ÓRATERV · 11–12. ÉVFOLYAM &amp; FAKULTÁCIÓ]</span>
+        </div>
+        <h1 class="subpage-hero__title balance">12 Középiskolás Óraterv &amp; Teljes Tényanyag</h1>
+        <p class="subpage-hero__lead pretty">
+          Azonnal tanítható, NAT-kompatibilis féléves kurzusterv középiskolások számára: minden órához komplett levéltári <strong>tényanyag</strong>, percre bontott <strong>45 perces óravezetés</strong>, <strong>elsődleges forrásrészlet</strong> kérdésekkel, interaktív szimulátor-feladat és emelt szintű érettségi értékelési szempontsor tartozik.
+        </p>
+      </div>
+    </section>
+
+    <section class="band-paper-v3" style="padding:48px 0 80px;">
+      <div class="container">
+        <div class="lessons-shell">
+          <aside class="lessons-sidebar no-print" id="lessons-sidebar" aria-label="12 óraterv választó"></aside>
+          <article class="lesson-doc print-clean" id="lesson-stage"></article>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script src="js/lessons-data.js"></script>
+  <script>
+    (function () {
+      const LESSONS = window.INTEL1956_LESSONS || [];
+      let currentIdx = 0;
+
+      function renderLessonHtml(l) {
+        return `
+          <div class="lesson-meta-bar">
+            <div style="display:flex; flex-wrap:wrap; gap:8px;">
+              <span class="lesson-pill" style="background:#111114; color:#ffc83c; border-color:#111114;">${l.code}</span>
+              <span class="lesson-pill">${l.grade}</span>
+              <span class="lesson-pill">${l.duration}</span>
+              <span class="lesson-pill" style="color:#861d2c; font-weight:600;">${l.competency}</span>
+            </div>
+            <div class="lesson-actions-row no-print" style="display:flex; gap:8px;">
+              <button type="button" class="lesson-pill" style="cursor:pointer;" onclick="window.__navLesson(-1)">← Előző</button>
+              <button type="button" class="lesson-pill" style="cursor:pointer;" onclick="window.__navLesson(1)">Következő →</button>
+            </div>
+          </div>
+
+          <h2 class="lesson-h2 balance">${l.num}. óra: ${l.title}</h2>
+
+          <div class="lesson-block" style="margin-top:12px; padding-top:14px;">
+            <div class="lesson-block__head">01 // TANULÁSI CÉLOK ÉS KOMPETENCIÁK</div>
+            <ul class="lesson-list">${l.objectives.map((o) => `<li>${o}</li>`).join("")}</ul>
+          </div>
+
+          <div class="lesson-block">
+            <div class="lesson-block__head">02 // ELLENŐRZÖTT LEVÉLTÁRI TÉNYANYAG (TANÁRI ÉS DIÁK VÁZLAT)</div>
+            <ul class="lesson-list">${l.facts.map((f) => `<li>${f}</li>`).join("")}</ul>
+          </div>
+
+          <div class="lesson-block">
+            <div class="lesson-block__head">03 // ELSŐDLEGES FORRÁSRÉSZLET &amp; FORRÁSKRITIKAI MUNKALAP</div>
+            <div class="source-box">
+              <div style="font-family:var(--font-mono); font-size:11px; color:#861d2c; font-weight:600;">${l.primarySource.cite}</div>
+              <blockquote>${l.primarySource.quote}</blockquote>
+              <ol class="lesson-list">${l.primarySource.questions.map((q) => `<li><strong>Feladat:</strong> ${q}</li>`).join("")}</ol>
+            </div>
+          </div>
+
+          <div class="lesson-block">
+            <div class="lesson-block__head">04 // PERCRE BONTOTT 45 PERCES ÓRAVEZETÉS</div>
+            <table class="script-table">
+              <thead>
+                <tr><th style="width:82px;">Időkeret</th><th style="width:165px;">Didaktikai szakasz</th><th>Tanári és tanulói tevékenység</th></tr>
+              </thead>
+              <tbody>
+                ${l.timeline.map((t) => `<tr><td style="font-family:var(--font-mono); font-weight:600;">${t.min}</td><td><strong>${t.phase}</strong></td><td>${t.activity}</td></tr>`).join("")}
+              </tbody>
+            </table>
+          </div>
+
+          <div class="lesson-block">
+            <div class="lesson-block__head">05 // ÉRTÉKELÉS, DIFFERENCIÁLÁS ÉS EMELT ÉRETTSÉGI FELADAT</div>
+            <div class="assess-box">${l.assessment}</div>
+          </div>
+        `;
+      }
+
+      function renderSidebar() {
+        const sb = document.getElementById("lessons-sidebar");
+        if (!sb) return;
+        sb.innerHTML = LESSONS.map(
+          (l, idx) => `
+          <button type="button" class="lesson-nav-btn ${idx === currentIdx ? "is-active" : ""}" data-l-idx="${idx}">
+            <span class="lesson-nav-code">${l.code} · ${l.competency}</span>
+            <span class="lesson-nav-title">${l.title}</span>
+          </button>`
+        ).join("");
+        sb.querySelectorAll("[data-l-idx]").forEach((btn) => {
+          btn.addEventListener("click", () => {
+            currentIdx = Number(btn.dataset.lIdx);
+            render();
+          });
+        });
+      }
+
+      function render() {
+        renderSidebar();
+        const stage = document.getElementById("lesson-stage");
+        if (stage && LESSONS[currentIdx]) {
+          stage.innerHTML = renderLessonHtml(LESSONS[currentIdx]);
+        }
+      }
+
+      window.__navLesson = function (delta) {
+        currentIdx = (currentIdx + delta + LESSONS.length) % LESSONS.length;
+        render();
+        window.scrollTo({ top: 360, behavior: "smooth" });
+      };
+
+      document.getElementById("btn-print-lesson")?.addEventListener("click", () => window.print());
+      document.getElementById("btn-print-all")?.addEventListener("click", () => {
+        const stage = document.getElementById("lesson-stage");
+        if (!stage) return;
+        const orig = stage.innerHTML;
+        stage.innerHTML = LESSONS.map((l, i) => `<div class="${i > 0 ? "page-break" : ""}">${renderLessonHtml(l)}</div>`).join("");
+        window.print();
+        setTimeout(() => { stage.innerHTML = orig; }, 300);
+      });
+
+      render();
+    })();
+  </script>
+</body>
+</html>
