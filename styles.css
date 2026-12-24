@@ -816,9 +816,41 @@ button {
   color: var(--color-white);
 }
 
-/* Custom Leaflet Tooltip & Marker Polish */
+/* Custom Leaflet Tooltip, Controls & Archival Tile Filter */
 .leaflet-container {
   font-family: var(--font-display);
+}
+
+.archival-osm-tiles {
+  filter: grayscale(68%) sepia(14%) contrast(1.04) brightness(0.95);
+}
+
+.leaflet-bar {
+  border: 1px solid var(--color-graphite) !important;
+  border-radius: 2px !important;
+  box-shadow: none !important;
+}
+
+.leaflet-bar a {
+  background: #0b0b0b !important;
+  color: #ffffff !important;
+  border-bottom: 1px solid var(--color-graphite) !important;
+}
+
+.leaflet-bar a:hover {
+  background: #1c1c1a !important;
+  color: var(--color-marker) !important;
+}
+
+.leaflet-control-attribution {
+  background: rgba(0, 0, 0, 0.78) !important;
+  color: rgba(255, 255, 255, 0.65) !important;
+  font-family: var(--font-mono) !important;
+  font-size: 10px !important;
+}
+
+.leaflet-control-attribution a {
+  color: rgba(255, 255, 255, 0.85) !important;
 }
 
 .tactical-tooltip {
@@ -1225,6 +1257,12 @@ button {
   line-height: 1;
   letter-spacing: -0.03em;
   pointer-events: none;
+  text-shadow: 0 2px 14px rgba(0, 0, 0, 0.45);
+}
+
+.diptych-panel--steel .diptych-folio {
+  color: var(--color-paper);
+  text-shadow: 0 2px 16px rgba(0, 0, 0, 0.72);
 }
 
 /* External Institutional Archive Cards (with clean SVG logos per User Rule #3) */
