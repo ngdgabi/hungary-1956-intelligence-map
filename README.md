@@ -35,3 +35,5 @@ An interactive geospatial dossier and primary-source historical analysis examini
 - **Interactive Leaflet Tactical Map** plotting **18 confirmed historical locations** (diplomatic missions, CIA Vienna Base, Burgenland border contacts, MÁV railway teletype nodes, Munich RFE/BND, and Soviet KGB/military hubs) with 4-phase timeline filtering (18 Oct – 28 Nov), category & country filters, operational relay vectors, basemap switcher, and live dossier drawer.
 - **Country-by-Country Intelligence Matrix** with institutional emblems and geographic reach metrics.
 - **42-Day Declassified Chronology** filterable by CIA cables, border/rail sources, Soviet/KGB actions, and ground events.
+- **Myth-Debunking Audit (8 Major Cold War Myths)** dissecting both Soviet/Kádár White Book propaganda and Western/émigré folklore against primary declassified sources.
+- **Full-Scale Academic Literature Review** tracing 4 historiographical waves (1957–Present) plus a filterable **12-Source Annotated Bibliography** across all 9 languages.

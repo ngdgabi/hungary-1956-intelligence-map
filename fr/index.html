@@ -39,6 +39,7 @@
       <a href="#countries" id="t-nav-countries">By Country</a>
       <a href="#analysis" id="t-nav-analysis">Field Analysis</a>
       <a href="#chronology" id="t-nav-chronology">Chronology</a>
+      <a href="#myths" id="t-nav-myths">Myths &amp; Literature</a>
       <a href="#archives" id="t-nav-archives">Primary Source</a>
     </nav>
 
@@ -363,7 +364,79 @@
     </section>
 
     <!-- ====================================================================
-         SECTION 6 — NUMBERED CLOSING DIPTYCH & PRIMARY ARCHIVES
+         SECTION 6 — MYTH-DEBUNKING AUDIT (Black Stage #000000)
+         ==================================================================== -->
+    <section id="myths" class="band-myths" aria-labelledby="myths-heading">
+      <div class="container">
+        <div class="editorial-pair">
+          <div class="editorial-pair__left">
+            <div class="eyebrow">
+              <span class="eyebrow-tick" aria-hidden="true"></span>
+              <span id="t-myths-eyebrow">[06 // MYTH-DEBUNKING AUDIT]</span>
+            </div>
+            <span id="t-myths-meta" class="mono-label" style="color: var(--color-steel);">
+              COLD WAR PROPAGANDA VS. DECLASSIFIED RECORD
+            </span>
+          </div>
+          <div class="editorial-pair__right">
+            <h2 id="myths-heading" class="section-thesis balance">
+              Eight Enduring Myths About Foreign Intelligence in Hungary (1956) — Debunked
+            </h2>
+            <p id="t-myths-intro" class="pretty" style="margin-top: 16px; font-size: 16px; line-height: 1.55; color: rgba(255,255,255,0.78);"></p>
+          </div>
+        </div>
+
+        <div class="myth-tabs" role="tablist" aria-label="Filter myth categories">
+          <button type="button" class="myth-tab is-active" data-myth-filter="all">All Myths (8)</button>
+          <button type="button" class="myth-tab" data-myth-filter="soviet_myth">Soviet / Kádár Propaganda</button>
+          <button type="button" class="myth-tab" data-myth-filter="west_myth">Western / Émigré Folklore</button>
+          <button type="button" class="myth-tab" data-myth-filter="ops_myth">Operational &amp; Technical Myths</button>
+        </div>
+
+        <div class="myth-grid" id="myth-grid"></div>
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         SECTION 7 — FULL-SCALE LITERATURE REVIEW (Warm Paper #f1f0ea)
+         ==================================================================== -->
+    <section id="literature" class="band-paper" aria-labelledby="lit-heading">
+      <div class="container">
+        <div class="editorial-pair">
+          <div class="editorial-pair__left">
+            <div class="eyebrow eyebrow--wine">
+              <span class="eyebrow-tick" aria-hidden="true"></span>
+              <span id="t-lit-eyebrow">[07 // FULL-SCALE LITERATURE REVIEW]</span>
+            </div>
+            <span id="t-lit-meta" class="mono-label" style="color: rgba(1,1,1,0.62);">
+              HISTORIOGRAPHY OF INTELLIGENCE OPERATIONS IN HUNGARY (1945–1957)
+            </span>
+          </div>
+          <div class="editorial-pair__right">
+            <h2 id="lit-heading" class="section-thesis balance">
+              Seven Decades of Scholarship: From Cold War Polemics to Declassified Clandestine Histories
+            </h2>
+            <p id="t-lit-intro" class="pretty" style="margin-top: 16px; font-size: 16px; line-height: 1.55; color: #242424;"></p>
+          </div>
+        </div>
+
+        <h3 id="t-lit-waves-title" class="lit-subhead">Four Historiographical Waves</h3>
+        <div class="waves-grid" id="waves-grid"></div>
+
+        <h3 id="t-lit-bib-title" class="lit-subhead">Annotated Core Bibliography (12 Landmark Sources)</h3>
+        <div class="timeline-filters" role="tablist" aria-label="Filter scholarly bibliography">
+          <button type="button" class="timeline-tab bib-tab is-active" data-bib-filter="all">All Sources (12)</button>
+          <button type="button" class="timeline-tab bib-tab" data-bib-filter="primary">Declassified Primary Archives</button>
+          <button type="button" class="timeline-tab bib-tab" data-bib-filter="us_rfe">U.S., CIA &amp; RFE Studies</button>
+          <button type="button" class="timeline-tab bib-tab" data-bib-filter="soviet_hu">Soviet KGB &amp; Hungarian Archives</button>
+          <button type="button" class="timeline-tab bib-tab" data-bib-filter="europe">UK, BND &amp; Regional Intel</button>
+        </div>
+        <div class="bib-list" id="bib-list"></div>
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         SECTION 8 — NUMBERED CLOSING DIPTYCH & PRIMARY ARCHIVES
          ==================================================================== -->
     <section id="archives" class="diptych" aria-label="Primary archival sources">
       <div class="diptych-panel diptych-panel--olive">
@@ -530,6 +603,8 @@
           <a href="#countries" id="t-footer-c1-2">Country Matrix</a>
           <a href="#analysis" id="t-footer-c1-3">Field Analysis</a>
           <a href="#chronology" id="t-footer-c1-4">Chronology</a>
+          <a href="#myths" id="t-footer-myths">Myth Audit</a>
+          <a href="#literature" id="t-footer-lit">Literature Review</a>
         </div>
 
         <div class="footer-col">
@@ -562,7 +637,9 @@
   <script>window.__DOSSIER_LANG__ = "fr"; window.__ASSET_BASE__ = "../";</script>
   <script src="../data.js"></script>
   <script src="../i18n/en.js"></script>
+  <script src="../i18n/review-en.js"></script>
   <script src="../i18n/fr.js"></script>
+  <script src="../i18n/review-fr.js"></script>
   <script src="../app.js"></script>
 </body>
 </html>

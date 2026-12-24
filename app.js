@@ -56,18 +56,33 @@
     return map[code] || map.en;
   }
 
-  function loadLocaleScript(code) {
+  function getReviewLocale(code) {
+    const map = window.DOSSIER_REVIEW_LOCALES || {};
+    return map[code] || map.en;
+  }
+
+  function loadScriptOnce(src, checkFn) {
     return new Promise((resolve) => {
-      if (window.DOSSIER_LOCALES && window.DOSSIER_LOCALES[code]) {
-        resolve(window.DOSSIER_LOCALES[code]);
+      if (checkFn()) {
+        resolve(true);
         return;
       }
       const script = document.createElement("script");
-      script.src = `${ASSET_BASE}i18n/${code}.js`;
-      script.onload = () => resolve(getLocale(code));
-      script.onerror = () => resolve(getLocale("en"));
+      script.src = src;
+      script.onload = () => resolve(true);
+      script.onerror = () => resolve(false);
       document.head.appendChild(script);
     });
+  }
+
+  async function loadLocaleBundle(code) {
+    await Promise.all([
+      loadScriptOnce(`${ASSET_BASE}i18n/${code}.js`, () => Boolean(window.DOSSIER_LOCALES && window.DOSSIER_LOCALES[code])),
+      loadScriptOnce(`${ASSET_BASE}i18n/review-${code}.js`, () =>
+        Boolean(window.DOSSIER_REVIEW_LOCALES && window.DOSSIER_REVIEW_LOCALES[code])
+      )
+    ]);
+    return { L10N: getLocale(code), REV: getReviewLocale(code) };
   }
 
   const state = {
@@ -77,7 +92,9 @@
     countryFilter: "ALL",
     selectedLocationId: "us-legation-budapest",
     basemap: "dark",
-    timelineFilter: "all"
+    timelineFilter: "all",
+    mythFilter: "all",
+    bibFilter: "all"
   };
 
   // --------------------------------------------------------------------------
@@ -679,12 +696,127 @@
       .join("");
   }
 
+  function renderMythsAndLiterature() {
+    const REV = getReviewLocale(state.lang);
+    if (!REV) return;
+
+    setText("t-nav-myths", REV.navMyths);
+    setText("t-footer-myths", REV.footerMyths);
+    setText("t-footer-lit", REV.footerLit);
+
+    // Myths Section
+    const ms = REV.mythsSection;
+    setText("t-myths-eyebrow", ms.eyebrow);
+    setText("t-myths-meta", ms.meta);
+    setText("myths-heading", ms.heading);
+    setText("t-myths-intro", ms.intro);
+    document.querySelectorAll(".myth-tab").forEach((btn) => {
+      const k = btn.dataset.mythFilter;
+      if (ms.tabs[k]) btn.textContent = ms.tabs[k];
+    });
+
+    const mythGridEl = document.getElementById("myth-grid");
+    if (mythGridEl) {
+      const items =
+        state.mythFilter === "all"
+          ? ms.items
+          : ms.items.filter((m) => m.category === state.mythFilter);
+
+      mythGridEl.innerHTML = items
+        .map((m, idx) => {
+          const num = String(ms.items.indexOf(m) + 1).padStart(2, "0");
+          const badgeClass =
+            m.verdictType === "nuanced" ? "verdict-badge--nuanced" : "verdict-badge--debunked";
+          return `
+            <article class="myth-card">
+              <div class="myth-card__top">
+                <span class="myth-index">[MYTH ${num} / 08]</span>
+                <span class="verdict-badge ${badgeClass}">${m.verdict}</span>
+              </div>
+              <div class="myth-claim-box">
+                <span class="myth-micro-label">${ms.labels.claim}</span>
+                <h3 class="myth-claim">“${m.claim}”</h3>
+                <p class="myth-origin"><strong>${ms.labels.origin}:</strong> ${m.origin}</p>
+              </div>
+              <div class="myth-reality-box">
+                <span class="myth-micro-label" style="color: var(--color-marker);">${ms.labels.reality}</span>
+                <p class="myth-reality pretty">${m.reality}</p>
+              </div>
+              <div class="myth-evidence">${ms.labels.evidence}: ${m.evidence}</div>
+            </article>
+          `;
+        })
+        .join("");
+    }
+
+    // Literature Review Section
+    const ls = REV.litSection;
+    setText("t-lit-eyebrow", ls.eyebrow);
+    setText("t-lit-meta", ls.meta);
+    setText("lit-heading", ls.heading);
+    setText("t-lit-intro", ls.intro);
+    setText("t-lit-waves-title", ls.wavesTitle);
+    setText("t-lit-bib-title", ls.bibTitle);
+
+    const wavesEl = document.getElementById("waves-grid");
+    if (wavesEl) {
+      wavesEl.innerHTML = ls.waves
+        .map(
+          (w) => `
+          <article class="wave-card">
+            <span class="wave-period">${w.period}</span>
+            <h4 class="wave-title">${w.title}</h4>
+            <p class="wave-summary pretty">${w.summary}</p>
+          </article>
+        `
+        )
+        .join("");
+    }
+
+    document.querySelectorAll(".bib-tab").forEach((btn) => {
+      const k = btn.dataset.bibFilter;
+      if (ls.bibTabs[k]) btn.textContent = ls.bibTabs[k];
+    });
+
+    const bibEl = document.getElementById("bib-list");
+    if (bibEl) {
+      const works =
+        state.bibFilter === "all"
+          ? ls.works
+          : ls.works.filter((w) => w.track === state.bibFilter);
+
+      bibEl.innerHTML = works
+        .map(
+          (w) => `
+          <article class="bib-row">
+            <div class="bib-year">${w.year}</div>
+            <div>
+              <div class="bib-author">${w.author}</div>
+              <span class="bib-pub">${w.publisher}</span>
+            </div>
+            <div>
+              <h4 class="bib-title">${w.title}</h4>
+              <p class="bib-contrib pretty">${w.contribution}</p>
+            </div>
+            <div class="bib-link-cell">
+              <a href="${w.url}" target="_blank" rel="noopener noreferrer" class="arrow-link">
+                <span>${ls.bibLabels.viewSource}</span>
+                <span aria-hidden="true">↗</span>
+              </a>
+            </div>
+          </article>
+        `
+        )
+        .join("");
+    }
+  }
+
   // --------------------------------------------------------------------------
   // 4. LANGUAGE SWITCHER ORCHESTRATOR
   // --------------------------------------------------------------------------
   async function switchLanguage(nextCode) {
     if (!VALID_CODES.has(nextCode)) return;
-    const L10N = await loadLocaleScript(nextCode);
+    const { L10N } = await loadLocaleBundle(nextCode);
     state.lang = nextCode;
 
     // Update URL cleanly without reload when on root, or navigate cleanly between /xx/ routes
@@ -710,6 +842,7 @@
     syncMapAndControls();
     renderCountryMatrix();
     renderTimeline();
+    renderMythsAndLiterature();
   }
 
   // Controls event listeners
@@ -746,13 +879,33 @@
     selectLocation("us-legation-budapest", false);
   });
 
-  document.querySelectorAll(".timeline-tab").forEach((tab) => {
+  document.querySelectorAll(".timeline-tab:not(.bib-tab)").forEach((tab) => {
     tab.addEventListener("click", () => {
       state.timelineFilter = tab.dataset.filter;
-      document.querySelectorAll(".timeline-tab").forEach((t) => {
+      document.querySelectorAll(".timeline-tab:not(.bib-tab)").forEach((t) => {
         t.classList.toggle("is-active", t === tab);
       });
       renderTimeline();
+    });
+  });
+
+  document.querySelectorAll(".myth-tab").forEach((tab) => {
+    tab.addEventListener("click", () => {
+      state.mythFilter = tab.dataset.mythFilter;
+      document.querySelectorAll(".myth-tab").forEach((t) => {
+        t.classList.toggle("is-active", t === tab);
+      });
+      renderMythsAndLiterature();
+    });
+  });
+
+  document.querySelectorAll(".bib-tab").forEach((tab) => {
+    tab.addEventListener("click", () => {
+      state.bibFilter = tab.dataset.bibFilter;
+      document.querySelectorAll(".bib-tab").forEach((t) => {
+        t.classList.toggle("is-active", t === tab);
+      });
+      renderMythsAndLiterature();
     });
   });
 
