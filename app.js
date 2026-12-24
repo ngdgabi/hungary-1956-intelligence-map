@@ -1,10 +1,26 @@
 // ============================================================================
-// INTERACTIVE MAP, COUNTRY MATRIX & CHRONOLOGY ENGINE
+// MULTILINGUAL INTERACTIVE MAP, COUNTRY MATRIX & CHRONOLOGY ENGINE
+// Supports: EN, HU, RO, CZ, SRB, RU, FR, ZH, DE
+// Works from root (?lang=xx) AND dedicated GitHub Pages subpaths (/hu/, /de/, ...)
 // ============================================================================
 
 (function () {
   const DATA = window.DOSSIER_DATA;
   if (!DATA) return;
+
+  const SUPPORTED_LANGS = [
+    { code: "en", label: "EN", native: "English" },
+    { code: "hu", label: "HU", native: "Magyar" },
+    { code: "ro", label: "RO", native: "Română" },
+    { code: "cz", label: "CZ", native: "Čeština" },
+    { code: "srb", label: "SRB", native: "Srpski" },
+    { code: "ru", label: "RU", native: "Русский" },
+    { code: "fr", label: "FR", native: "Français" },
+    { code: "zh", label: "ZH", native: "中文" },
+    { code: "de", label: "DE", native: "Deutsch" }
+  ];
+  const VALID_CODES = new Set(SUPPORTED_LANGS.map((l) => l.code));
+  const ASSET_BASE = window.__ASSET_BASE__ || "";
 
   // Institutional monochrome SVG emblems (consistent 20x20 crisp geometry)
   const AGENCY_SVGS = {
@@ -18,8 +34,44 @@
     rail: `<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M6 19l3-14h6l3 14M8.5 10h7M7.5 14.5h9M4 19h16"/></svg>`
   };
 
-  // Application state
+  function detectInitialLang() {
+    if (window.__DOSSIER_LANG__ && VALID_CODES.has(window.__DOSSIER_LANG__)) {
+      return window.__DOSSIER_LANG__;
+    }
+    const params = new URLSearchParams(window.location.search);
+    const q = (params.get("lang") || "").toLowerCase();
+    if (VALID_CODES.has(q)) return q;
+    return "en";
+  }
+
+  function langHref(code) {
+    if (ASSET_BASE === "../") {
+      return code === "en" ? "../" : `../${code}/`;
+    }
+    return code === "en" ? "./" : `./${code}/`;
+  }
+
+  function getLocale(code) {
+    const map = window.DOSSIER_LOCALES || {};
+    return map[code] || map.en;
+  }
+
+  function loadLocaleScript(code) {
+    return new Promise((resolve) => {
+      if (window.DOSSIER_LOCALES && window.DOSSIER_LOCALES[code]) {
+        resolve(window.DOSSIER_LOCALES[code]);
+        return;
+      }
+      const script = document.createElement("script");
+      script.src = `${ASSET_BASE}i18n/${code}.js`;
+      script.onload = () => resolve(getLocale(code));
+      script.onerror = () => resolve(getLocale("en"));
+      document.head.appendChild(script);
+    });
+  }
+
   const state = {
+    lang: detectInitialLang(),
     phase: "all",
     activeCategories: new Set(Object.keys(DATA.categories)),
     countryFilter: "ALL",
@@ -70,9 +122,7 @@
   const routeLayerGroup = L.layerGroup().addTo(map);
   const markerById = new Map();
 
-  // --------------------------------------------------------------------------
-  // 2. RENDER PHASE BAR & CATEGORY FILTERS
-  // --------------------------------------------------------------------------
+  // DOM refs
   const phaseBarEl = document.querySelector(".phase-bar");
   const phaseSummaryEl = document.getElementById("phase-summary-text");
   const visibleCountEl = document.getElementById("visible-count");
@@ -80,11 +130,229 @@
   const countrySelectEl = document.getElementById("country-filter");
   const drawerEl = document.getElementById("dossier-drawer");
   const locationStripEl = document.getElementById("location-strip");
+  const timelineListEl = document.getElementById("timeline-list");
+  const langSelectEl = document.getElementById("lang-switcher");
+
+  // --------------------------------------------------------------------------
+  // 2. STATIC & STRUCTURAL I18N RENDERER
+  // --------------------------------------------------------------------------
+  function setText(id, text) {
+    const el = document.getElementById(id);
+    if (el && text !== undefined) el.textContent = text;
+  }
+
+  function setHtml(id, html) {
+    const el = document.getElementById(id);
+    if (el && html !== undefined) el.innerHTML = html;
+  }
+
+  function renderLanguageControls() {
+    if (langSelectEl) {
+      langSelectEl.innerHTML = SUPPORTED_LANGS.map(
+        (l) => `<option value="${l.code}" ${l.code === state.lang ? "selected" : ""}>${l.label} · ${l.native}</option>`
+      ).join("");
+    }
+
+    const pillsHtml = SUPPORTED_LANGS.map(
+      (l) => `
+      <a
+        href="${langHref(l.code)}"
+        class="lang-pill ${l.code === state.lang ? "is-active" : ""}"
+        data-lang="${l.code}"
+        title="${l.native}"
+        hreflang="${l.code === "cz" ? "cs" : l.code === "srb" ? "sr" : l.code === "zh" ? "zh-Hans" : l.code}"
+      >${l.label}</a>`
+    ).join("");
+
+    const heroStrip = document.getElementById("hero-lang-strip");
+    const footerStrip = document.getElementById("footer-lang-strip");
+    if (heroStrip) heroStrip.innerHTML = pillsHtml;
+    if (footerStrip) footerStrip.innerHTML = pillsHtml;
+
+    document.querySelectorAll(".lang-pill[data-lang]").forEach((anchor) => {
+      anchor.addEventListener("click", (e) => {
+        if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+        e.preventDefault();
+        switchLanguage(anchor.dataset.lang);
+      });
+    });
+  }
+
+  function applyStaticLocale(L10N) {
+    document.documentElement.lang = L10N.htmlLang || state.lang;
+    document.title = L10N.pageTitle;
+    const metaDesc = document.querySelector('meta[name="description"]');
+    if (metaDesc) metaDesc.setAttribute("content", L10N.metaDescription);
+
+    // Nav
+    setText("t-nav-brand", L10N.nav.brand);
+    setText("t-nav-proof", L10N.nav.proof);
+    setText("t-nav-map", L10N.nav.map);
+    setText("t-nav-countries", L10N.nav.countries);
+    setText("t-nav-analysis", L10N.nav.analysis);
+    setText("t-nav-chronology", L10N.nav.chronology);
+    setText("t-nav-archives", L10N.nav.archives);
+    setText("t-nav-pdf", L10N.nav.pdfBtn);
+
+    // Hero
+    setText("t-hero-badge-left", L10N.hero.badgeLeft);
+    setText("t-hero-badge-right", L10N.hero.badgeRight);
+    setHtml("t-hero-title", `${L10N.hero.titleLine1}<br />${L10N.hero.titleLine2}`);
+    setText("t-hero-sub1", L10N.hero.sub1);
+    setText("t-hero-sub2", L10N.hero.sub2);
+    setText("t-hero-sub3", L10N.hero.sub3);
+    setHtml("t-hero-lead", L10N.hero.leadHtml);
+    setText("t-hero-cta-map", L10N.hero.ctaMap);
+    setText("t-hero-cta-pdf", L10N.hero.ctaPdf);
+
+    // Proof Section
+    setText("t-proof-eyebrow", L10N.proof.eyebrow);
+    setText("t-proof-meta", L10N.proof.meta);
+    setText("proof-heading", L10N.proof.thesis);
+    const ledgerEl = document.getElementById("proof-ledger");
+    if (ledgerEl) {
+      ledgerEl.innerHTML = L10N.proof.rows
+        .map(
+          (row) => `
+          <article class="proof-row">
+            <div class="proof-row__metric">
+              <div class="proof-number">${row.num}</div>
+              <span class="proof-unit">${row.unit}</span>
+            </div>
+            <div class="proof-row__detail">
+              <p class="proof-copy pretty">${row.copyHtml}</p>
+              <span class="proof-cite">${row.cite}</span>
+            </div>
+          </article>`
+        )
+        .join("");
+    }
+
+    // Map Section Chrome
+    setText("t-map-eyebrow", L10N.mapSection.eyebrow);
+    setText("map-heading", L10N.mapSection.heading);
+    setText("t-btn-reset", L10N.mapSection.btnReset);
+    setText("t-btn-budapest", L10N.mapSection.btnBudapest);
+    setText("t-cat-title", L10N.mapSection.catTitle);
+    setText("t-country-filter-title", L10N.mapSection.countryTitle);
+    setText("t-surface-title", L10N.mapSection.surfaceTitle);
+    setText("t-surface-dark", L10N.mapSection.surfaceDark);
+    setText("t-surface-paper", L10N.mapSection.surfacePaper);
+    setText("t-routes-title", L10N.mapSection.routesTitle);
+    setText("t-map-tip", L10N.mapSection.overlayTip);
+
+    // Country filter dropdown options
+    if (countrySelectEl) {
+      const prevVal = state.countryFilter;
+      countrySelectEl.innerHTML = Object.entries(L10N.mapSection.countryOptions)
+        .map(([val, label]) => `<option value="${val}">${label}</option>`)
+        .join("");
+      countrySelectEl.value = prevVal;
+    }
+
+    // Route legend labels
+    Object.entries(L10N.mapSection.routeLegend).forEach(([id, label]) => {
+      setText(`t-route-${id}`, label);
+    });
+
+    // Countries Section
+    setText("t-countries-eyebrow", L10N.countriesSection.eyebrow);
+    setText("t-countries-meta", L10N.countriesSection.meta);
+    setText("countries-heading", L10N.countriesSection.thesis);
+
+    // Analysis Section
+    setText("t-analysis-eyebrow", L10N.analysis.eyebrow);
+    setText("t-analysis-meta", L10N.analysis.meta);
+    setText("analysis-heading", L10N.analysis.thesis);
+    const chaptersEl = document.getElementById("doc-chapters");
+    const chapterImgs = [
+      { src: `${ASSET_BASE}assets/vienna-station.jpg`, rev: false },
+      { src: `${ASSET_BASE}assets/border-corridor.jpg`, rev: true },
+      { src: `${ASSET_BASE}assets/danube-nov4.jpg`, rev: false }
+    ];
+    if (chaptersEl) {
+      chaptersEl.innerHTML = L10N.analysis.chapters
+        .map((ch, idx) => {
+          const meta = chapterImgs[idx] || chapterImgs[0];
+          return `
+          <article class="doc-chapter ${meta.rev ? "doc-chapter--reverse" : ""}">
+            <div class="doc-chapter__media">
+              <img src="${meta.src}" alt="${ch.title}" />
+              <span class="doc-chapter__caption">${ch.caption}</span>
+            </div>
+            <div class="doc-chapter__body">
+              <span class="mono-label" style="color: var(--color-marker);">${ch.tag}</span>
+              <h3 class="doc-chapter__title">${ch.title}</h3>
+              <p class="doc-chapter__text pretty">${ch.textHtml}</p>
+              <blockquote class="doc-chapter__quote">${ch.quoteHtml}</blockquote>
+            </div>
+          </article>`;
+        })
+        .join("");
+    }
+
+    // Standalone Declaration
+    setText("t-decl-eyebrow", L10N.analysis.declarationEyebrow);
+    setText("t-decl-quote", L10N.analysis.declarationQuote);
+    setText("t-decl-sub", L10N.analysis.declarationSub);
+
+    // Chronology Section
+    setText("t-chron-eyebrow", L10N.chronologySection.eyebrow);
+    setText("t-chron-meta", L10N.chronologySection.meta);
+    setText("chronology-heading", L10N.chronologySection.thesis);
+    document.querySelectorAll(".timeline-tab").forEach((btn) => {
+      const f = btn.dataset.filter;
+      if (L10N.chronologySection.tabs[f]) {
+        btn.textContent = L10N.chronologySection.tabs[f];
+      }
+    });
+
+    // Archives Diptych
+    setText("t-arch-left-title", L10N.archives.leftTitle);
+    setText("t-arch-left-link", L10N.archives.leftLink);
+    setHtml("t-arch-left-body", L10N.archives.leftBodyHtml);
+    setText("t-arch-right-title", L10N.archives.rightTitle);
+    setText("t-arch-right-link", L10N.archives.rightLink);
+    setText("t-arch-right-body", L10N.archives.rightBody);
+    setText("t-card-nsa-name", L10N.archives.cards.nsaName);
+    setText("t-card-nsa-meta", L10N.archives.cards.nsaMeta);
+    setText("t-card-cia-name", L10N.archives.cards.ciaName);
+    setText("t-card-cia-meta", L10N.archives.cards.ciaMeta);
+    setText("t-card-wilson-name", L10N.archives.cards.wilsonName);
+    setText("t-card-wilson-meta", L10N.archives.cards.wilsonMeta);
+    setText("t-card-rfe-name", L10N.archives.cards.rfeName);
+    setText("t-card-rfe-meta", L10N.archives.cards.rfeMeta);
+    setText("t-card-uk-name", L10N.archives.cards.ukName);
+    setText("t-card-uk-meta", L10N.archives.cards.ukMeta);
+    setText("t-card-gh-name", L10N.archives.cards.ghName);
+    setText("t-card-gh-meta", L10N.archives.cards.ghMeta);
+
+    // Footer
+    setText("t-footer-brand", L10N.footer.brand);
+    setText("t-footer-desc", L10N.footer.desc);
+    setText("t-footer-c1-head", L10N.footer.col1Head);
+    L10N.footer.col1Links.forEach((lbl, i) => setText(`t-footer-c1-${i}`, lbl));
+    setText("t-footer-c2-head", L10N.footer.col2Head);
+    setText("t-footer-c3-head", L10N.footer.col3Head);
+    setText("t-footer-c3-body", L10N.footer.col3Body);
+    setText("t-footer-bottom-left", L10N.footer.bottomLeft);
+    setText("t-footer-bottom-right", L10N.footer.bottomRight);
+  }
+
+  // --------------------------------------------------------------------------
+  // 3. LOCALIZED DATA ACCESSORS
+  // --------------------------------------------------------------------------
+  function getLocalizedLocation(baseLoc, L10N) {
+    const tr = (L10N.locations && L10N.locations[baseLoc.id]) || {};
+    return { ...baseLoc, ...tr };
+  }
 
   function renderPhaseBar() {
+    const L10N = getLocale(state.lang);
     phaseBarEl.innerHTML = DATA.phases
-      .map(
-        (p) => `
+      .map((p) => {
+        const tp = (L10N.phases && L10N.phases[p.id]) || p;
+        return `
         <button
           type="button"
           class="phase-btn ${state.phase === p.id ? "is-active" : ""}"
@@ -92,10 +360,10 @@
           role="tab"
           aria-selected="${state.phase === p.id}"
         >
-          <span class="phase-btn__code">${p.code}</span>
-          <span class="phase-btn__dates">${p.range}</span>
-        </button>`
-      )
+          <span class="phase-btn__code">${tp.code}</span>
+          <span class="phase-btn__dates">${tp.range}</span>
+        </button>`;
+      })
       .join("");
 
     phaseBarEl.querySelectorAll(".phase-btn").forEach((btn) => {
@@ -106,44 +374,44 @@
       });
     });
 
-    const current = DATA.phases.find((p) => p.id === state.phase) || DATA.phases[0];
+    const baseCur = DATA.phases.find((p) => p.id === state.phase) || DATA.phases[0];
+    const current = (L10N.phases && L10N.phases[baseCur.id]) || baseCur;
     phaseSummaryEl.innerHTML = `<strong>${current.title}:</strong> ${current.summary}`;
   }
 
   function renderCategoryFilters() {
+    const L10N = getLocale(state.lang);
     catFiltersEl.innerHTML = Object.entries(DATA.categories)
-      .map(
-        ([key, cfg]) => `
+      .map(([key, cfg]) => {
+        const label = (L10N.categories && L10N.categories[key] && L10N.categories[key].label) || cfg.label;
+        return `
         <label class="filter-check">
           <input type="checkbox" value="${key}" ${state.activeCategories.has(key) ? "checked" : ""} />
           <span class="legend-dot" style="background: ${cfg.color}; border-color: ${cfg.stroke};"></span>
-          <span>${cfg.label}</span>
-        </label>`
-      )
+          <span>${label}</span>
+        </label>`;
+      })
       .join("");
 
     catFiltersEl.querySelectorAll("input[type='checkbox']").forEach((input) => {
       input.addEventListener("change", () => {
-        if (input.checked) {
-          state.activeCategories.add(input.value);
-        } else {
-          state.activeCategories.delete(input.value);
-        }
+        if (input.checked) state.activeCategories.add(input.value);
+        else state.activeCategories.delete(input.value);
         syncMapAndControls();
       });
     });
   }
 
-  // --------------------------------------------------------------------------
-  // 3. FILTERING & MAP RENDERING
-  // --------------------------------------------------------------------------
   function getFilteredLocations() {
-    return DATA.locations.filter((loc) => {
-      const phaseMatch = state.phase === "all" || loc.phases.includes(state.phase);
-      const catMatch = state.activeCategories.has(loc.category);
-      const countryMatch = state.countryFilter === "ALL" || loc.country === state.countryFilter;
-      return phaseMatch && catMatch && countryMatch;
-    });
+    const L10N = getLocale(state.lang);
+    return DATA.locations
+      .filter((loc) => {
+        const phaseMatch = state.phase === "all" || loc.phases.includes(state.phase);
+        const catMatch = state.activeCategories.has(loc.category);
+        const countryMatch = state.countryFilter === "ALL" || loc.country === state.countryFilter;
+        return phaseMatch && catMatch && countryMatch;
+      })
+      .map((loc) => getLocalizedLocation(loc, L10N));
   }
 
   function formatCoords(coords) {
@@ -153,23 +421,28 @@
   }
 
   function renderDossierDrawer(loc) {
+    const L10N = getLocale(state.lang);
+    const dr = L10N.mapSection.drawer;
+
     if (!loc) {
       drawerEl.innerHTML = `
         <div class="drawer-header">
-          <span class="drawer-coords">NO MATCHING LOCATIONS</span>
-          <h3 class="drawer-title">Adjust Filters</h3>
+          <span class="drawer-coords">${dr.emptyCoords}</span>
+          <h3 class="drawer-title">${dr.emptyTitle}</h3>
         </div>
-        <p class="drawer-body">Re-enable one or more operational categories or switch the time phase to inspect confirmed 1956 locations.</p>
+        <p class="drawer-body">${dr.emptyBody}</p>
       `;
       return;
     }
 
     const cat = DATA.categories[loc.category];
+    const catShort = (L10N.categories && L10N.categories[loc.category] && L10N.categories[loc.category].short) || cat.short;
+
     drawerEl.innerHTML = `
       <div class="drawer-header">
         <div style="display:flex; align-items:center; justify-content:space-between; gap:8px;">
           <span class="drawer-coords">${formatCoords(loc.coords)}</span>
-          <span class="mono-label" style="color:${cat.color};">[${cat.short}]</span>
+          <span class="mono-label" style="color:${cat.color};">[${catShort}]</span>
         </div>
         <h3 class="drawer-title">${loc.name}</h3>
         <span class="drawer-city">${loc.city} · ${loc.countryName}</span>
@@ -177,19 +450,19 @@
 
       <div class="drawer-kv-grid">
         <div class="drawer-kv">
-          <span class="drawer-kv__label">Service / Actor</span>
+          <span class="drawer-kv__label">${dr.serviceLabel}</span>
           <span class="drawer-kv__val">${loc.service}</span>
         </div>
         <div class="drawer-kv">
-          <span class="drawer-kv__label">Confirmed Personnel</span>
+          <span class="drawer-kv__label">${dr.personnelLabel}</span>
           <span class="drawer-kv__val">${loc.undercoverCount}</span>
         </div>
         <div class="drawer-kv">
-          <span class="drawer-kv__label">Hungarian Language Capability</span>
+          <span class="drawer-kv__label">${dr.languageLabel}</span>
           <span class="drawer-kv__val">${loc.languageStatus}</span>
         </div>
         <div class="drawer-kv">
-          <span class="drawer-kv__label">Coverage Assessment (${loc.dateActive})</span>
+          <span class="drawer-kv__label">${dr.coverageLabel} (${loc.dateActive})</span>
           <span class="drawer-kv__val">${loc.coverageRating}</span>
         </div>
       </div>
@@ -199,24 +472,24 @@
       <p class="drawer-body pretty">${loc.details}</p>
 
       <div class="drawer-cite">
-        PRIMARY CITATION: ${loc.citation}
+        ${dr.citationPrefix} ${loc.citation}
       </div>
     `;
   }
 
   function selectLocation(locId, fly = false) {
-    const loc = DATA.locations.find((item) => item.id === locId);
-    if (!loc) return;
+    const L10N = getLocale(state.lang);
+    const base = DATA.locations.find((item) => item.id === locId);
+    if (!base) return;
+    const loc = getLocalizedLocation(base, L10N);
     state.selectedLocationId = locId;
     renderDossierDrawer(loc);
     updateMarkerStyles();
     updateLocationStripActive();
 
     if (fly) {
-      const targetZoom = loc.city.includes("Budapest") ? 13 : 9;
-      map.flyTo(loc.coords, Math.max(map.getZoom(), targetZoom), {
-        duration: 0.75
-      });
+      const targetZoom = base.city.includes("Budapest") ? 13 : 9;
+      map.flyTo(base.coords, Math.max(map.getZoom(), targetZoom), { duration: 0.75 });
     }
   }
 
@@ -233,9 +506,7 @@
         fillOpacity: loc.category === "blind_spot" ? 0.55 : 0.92,
         dashArray: loc.category === "blind_spot" ? "3 3" : null
       });
-      if (isSelected) {
-        marker.bringToFront();
-      }
+      if (isSelected) marker.bringToFront();
     });
   }
 
@@ -246,10 +517,12 @@
   }
 
   function syncMapAndControls() {
+    const L10N = getLocale(state.lang);
     const filtered = getFilteredLocations();
-    visibleCountEl.textContent = `${filtered.length} / ${DATA.locations.length} SITES ACTIVE`;
+    visibleCountEl.textContent = L10N.mapSection.sitesActiveFmt
+      .replace("{n}", filtered.length)
+      .replace("{total}", DATA.locations.length);
 
-    // Rebuild markers
     markerLayerGroup.clearLayers();
     markerById.clear();
 
@@ -276,25 +549,21 @@
       markerById.set(loc.id, marker);
     });
 
-    // Rebuild operational polylines
     routeLayerGroup.clearLayers();
     DATA.routes.forEach((route) => {
       if (state.phase === "all" || route.phases.includes(state.phase)) {
+        const rName = (L10N.routes && L10N.routes[route.id]) || route.name;
         const line = L.polyline(route.coords, {
           color: route.color,
           weight: 2,
           opacity: 0.72,
           dashArray: route.dashArray
         });
-        line.bindTooltip(route.name, {
-          sticky: true,
-          className: "tactical-tooltip"
-        });
+        line.bindTooltip(rName, { sticky: true, className: "tactical-tooltip" });
         line.addTo(routeLayerGroup);
       }
     });
 
-    // Render quick-jump strip
     locationStripEl.innerHTML = filtered
       .map((loc) => {
         const cat = DATA.categories[loc.category];
@@ -311,7 +580,6 @@
       chip.addEventListener("click", () => selectLocation(chip.dataset.id, true));
     });
 
-    // Ensure drawer shows a valid active location
     const activeStillVisible = filtered.find((l) => l.id === state.selectedLocationId);
     if (activeStillVisible) {
       renderDossierDrawer(activeStillVisible);
@@ -325,7 +593,132 @@
     }
   }
 
+  function renderCountryMatrix() {
+    const L10N = getLocale(state.lang);
+    const cs = L10N.countriesSection;
+    const matrixEl = document.getElementById("country-matrix");
+    const headHtml = `
+      <div class="country-row country-row--head" aria-hidden="true">
+        ${cs.headers.map((h) => `<div>${h}</div>`).join("")}
+      </div>
+    `;
+
+    const rowsHtml = DATA.countries
+      .map((base) => {
+        const tr = (cs.items && cs.items[base.id]) || base;
+        const isSoviet = base.id === "ussr";
+        const statusText = isSoviet
+          ? cs.reachStatus.soviet
+          : base.coveragePct < 25
+            ? cs.reachStatus.low
+            : cs.reachStatus.selective;
+        return `
+          <article class="country-row">
+            <div class="country-identity">
+              <span class="agency-emblem">${AGENCY_SVGS[base.logoKey] || AGENCY_SVGS.cia}</span>
+              <div>
+                <h3 class="country-name">${tr.country}</h3>
+                <div class="country-agencies">${tr.agencies}</div>
+              </div>
+            </div>
+
+            <div>
+              <span class="stat-pill ${isSoviet ? "stat-pill--alert" : ""}">${tr.undercoverInCountry}</span>
+              <p class="cell-text" style="font-size:12.5px; opacity:0.8;">${cs.langPrefix} ${tr.language}</p>
+            </div>
+
+            <div class="cell-text">${tr.externalBorder}</div>
+
+            <div class="cell-text pretty">
+              <strong>${cs.coveragePrefix}</strong> ${tr.coverage}<br />
+              <span style="display:inline-block; margin-top:6px;">${tr.verdict}</span>
+              <span class="cell-cite">${tr.citation}</span>
+            </div>
+
+            <div class="coverage-meter">
+              <div class="coverage-pct">${base.coveragePct}${cs.reachSuffix}</div>
+              <div class="coverage-bar-track" role="progressbar" aria-valuenow="${base.coveragePct}" aria-valuemin="0" aria-valuemax="100">
+                <div class="coverage-bar-fill ${isSoviet ? "coverage-bar-fill--soviet" : ""}" style="width: ${base.coveragePct}%;"></div>
+              </div>
+              <span class="mono-label" style="font-size:10.5px; opacity:0.72;">${statusText}</span>
+            </div>
+          </article>
+        `;
+      })
+      .join("");
+
+    matrixEl.innerHTML = headHtml + rowsHtml;
+  }
+
+  function renderTimeline() {
+    const L10N = getLocale(state.lang);
+    const localizedEntries = DATA.chronology.map((base, idx) => {
+      const tr = (L10N.chronologySection.entries && L10N.chronologySection.entries[idx]) || base;
+      return { ...base, ...tr };
+    });
+
+    const items =
+      state.timelineFilter === "all"
+        ? localizedEntries
+        : localizedEntries.filter((item) => item.type === state.timelineFilter);
+
+    timelineListEl.innerHTML = items
+      .map(
+        (item) => `
+        <article class="timeline-row">
+          <div class="timeline-date">${item.date}</div>
+          <div><span class="timeline-tag">${item.tag}</span></div>
+          <div>
+            <h3 class="timeline-title">${item.title}</h3>
+            <p class="timeline-body pretty">${item.body}</p>
+          </div>
+          <div class="timeline-ref">${item.ref}</div>
+        </article>
+      `
+      )
+      .join("");
+  }
+
+  // --------------------------------------------------------------------------
+  // 4. LANGUAGE SWITCHER ORCHESTRATOR
+  // --------------------------------------------------------------------------
+  async function switchLanguage(nextCode) {
+    if (!VALID_CODES.has(nextCode)) return;
+    const L10N = await loadLocaleScript(nextCode);
+    state.lang = nextCode;
+
+    // Update URL cleanly without reload when on root, or navigate cleanly between /xx/ routes
+    try {
+      const url = new URL(window.location.href);
+      if (ASSET_BASE === "../") {
+        const targetPath = langHref(nextCode);
+        const resolved = new URL(targetPath, window.location.href);
+        window.history.replaceState({}, "", resolved.pathname + url.hash);
+      } else {
+        if (nextCode === "en") url.searchParams.delete("lang");
+        else url.searchParams.set("lang", nextCode);
+        window.history.replaceState({}, "", url.pathname + url.search + url.hash);
+      }
+    } catch (_) {
+      // Ignore history restrictions on file://
+    }
+
+    renderLanguageControls();
+    applyStaticLocale(L10N);
+    renderPhaseBar();
+    renderCategoryFilters();
+    syncMapAndControls();
+    renderCountryMatrix();
+    renderTimeline();
+  }
+
   // Controls event listeners
+  if (langSelectEl) {
+    langSelectEl.addEventListener("change", () => {
+      switchLanguage(langSelectEl.value);
+    });
+  }
+
   countrySelectEl.addEventListener("change", () => {
     state.countryFilter = countrySelectEl.value;
     syncMapAndControls();
@@ -353,82 +746,6 @@
     selectLocation("us-legation-budapest", false);
   });
 
-  // --------------------------------------------------------------------------
-  // 4. RENDER COUNTRY-BY-COUNTRY MATRIX
-  // --------------------------------------------------------------------------
-  function renderCountryMatrix() {
-    const matrixEl = document.getElementById("country-matrix");
-    const rowsHtml = DATA.countries
-      .map((c) => {
-        const isSoviet = c.id === "ussr";
-        return `
-          <article class="country-row">
-            <div class="country-identity">
-              <span class="agency-emblem">${AGENCY_SVGS[c.logoKey] || AGENCY_SVGS.cia}</span>
-              <div>
-                <h3 class="country-name">${c.country}</h3>
-                <div class="country-agencies">${c.agencies}</div>
-              </div>
-            </div>
-
-            <div>
-              <span class="stat-pill ${isSoviet ? "stat-pill--alert" : ""}">${c.undercoverInCountry}</span>
-              <p class="cell-text" style="font-size:12.5px; opacity:0.8;">Language: ${c.language}</p>
-            </div>
-
-            <div class="cell-text">${c.externalBorder}</div>
-
-            <div class="cell-text pretty">
-              <strong>Coverage:</strong> ${c.coverage}<br />
-              <span style="display:inline-block; margin-top:6px;">${c.verdict}</span>
-              <span class="cell-cite">${c.citation}</span>
-            </div>
-
-            <div class="coverage-meter">
-              <div class="coverage-pct">${c.coveragePct}% RELATIVE REACH</div>
-              <div class="coverage-bar-track" role="progressbar" aria-valuenow="${c.coveragePct}" aria-valuemin="0" aria-valuemax="100">
-                <div class="coverage-bar-fill ${isSoviet ? "coverage-bar-fill--soviet" : ""}" style="width: ${c.coveragePct}%;"></div>
-              </div>
-              <span class="mono-label" style="font-size:10.5px; opacity:0.72;">
-                ${isSoviet ? "FULL OCCUPATION SATURATION" : c.coveragePct < 25 ? "FRAGMENTARY / BLIND" : "SELECTIVE ACCESS"}
-              </span>
-            </div>
-          </article>
-        `;
-      })
-      .join("");
-
-    matrixEl.insertAdjacentHTML("beforeend", rowsHtml);
-  }
-
-  // --------------------------------------------------------------------------
-  // 5. RENDER DAY-BY-DAY CHRONOLOGY
-  // --------------------------------------------------------------------------
-  const timelineListEl = document.getElementById("timeline-list");
-
-  function renderTimeline() {
-    const items =
-      state.timelineFilter === "all"
-        ? DATA.chronology
-        : DATA.chronology.filter((item) => item.type === state.timelineFilter);
-
-    timelineListEl.innerHTML = items
-      .map(
-        (item) => `
-        <article class="timeline-row">
-          <div class="timeline-date">${item.date}</div>
-          <div><span class="timeline-tag">${item.tag}</span></div>
-          <div>
-            <h3 class="timeline-title">${item.title}</h3>
-            <p class="timeline-body pretty">${item.body}</p>
-          </div>
-          <div class="timeline-ref">${item.ref}</div>
-        </article>
-      `
-      )
-      .join("");
-  }
-
   document.querySelectorAll(".timeline-tab").forEach((tab) => {
     tab.addEventListener("click", () => {
       state.timelineFilter = tab.dataset.filter;
@@ -439,10 +756,6 @@
     });
   });
 
-  // Boot everything
-  renderPhaseBar();
-  renderCategoryFilters();
-  syncMapAndControls();
-  renderCountryMatrix();
-  renderTimeline();
+  // Boot with detected locale
+  switchLanguage(state.lang);
 })();

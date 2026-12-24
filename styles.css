@@ -22,7 +22,7 @@
   --color-wine-bright: #b8293d;
   --color-marker: #ffc83c;
 
-  --font-display: 'Inter Tight', 'Helvetica Neue', Helvetica, Arial, sans-serif;
+  --font-display: 'Inter Tight', 'Noto Sans SC', 'Helvetica Neue', Helvetica, Arial, sans-serif;
   --font-mono: 'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
 
   --radius-sharp: 2px;
@@ -232,6 +232,77 @@ button {
 .nav-github:hover {
   border-color: var(--color-white);
   background: rgba(255, 255, 255, 0.08);
+}
+
+/* Language Switcher (Nav Rail Select + Hero/Footer Direct Strip) */
+.lang-select {
+  height: 34px;
+  padding: 0 10px;
+  background: #0b0b0b;
+  color: var(--color-white);
+  border: 1px solid var(--color-graphite);
+  border-radius: var(--radius-sharp);
+  font-family: var(--font-mono);
+  font-size: 11.5px;
+  font-weight: 500;
+  letter-spacing: 0.04em;
+  cursor: pointer;
+  transition: border-color 0.2s ease-out;
+}
+
+.lang-select:hover,
+.lang-select:focus-visible {
+  border-color: var(--color-marker);
+  outline: none;
+}
+
+.lang-strip {
+  display: inline-flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 4px;
+  padding: 4px;
+  background: rgba(0, 0, 0, 0.78);
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  border-radius: var(--radius-sharp);
+}
+
+.lang-pill {
+  padding: 4px 8px;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: rgba(255, 255, 255, 0.76);
+  border-radius: 1px;
+  transition: background-color 0.18s ease-out, color 0.18s ease-out;
+}
+
+.lang-pill:hover {
+  color: var(--color-white);
+  background: rgba(255, 255, 255, 0.12);
+}
+
+.lang-pill.is-active {
+  background: var(--color-marker);
+  color: var(--color-ink);
+  font-weight: 600;
+}
+
+.footer-lang-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 8px;
+}
+
+.footer-lang-row .lang-pill {
+  border: 1px solid var(--color-graphite);
+}
+
+.footer-lang-row .lang-pill.is-active {
+  border-color: var(--color-marker);
 }
 
 /* ============================================================================

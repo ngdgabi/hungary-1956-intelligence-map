@@ -1,0 +1,568 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Un officier. Zéro réseau. — Le renseignement étranger en Hongrie (18 oct. – 28 nov. 1956)</title>
+  <meta name="description" content="Carte tactique interactive et dossier de renseignement déclassifié analysant les agents de terrain étrangers en Hongrie (18 octobre – 28 novembre 1956) par pays, maîtrise linguistique, couverture et lieux confirmés, fondé sur le volume I de la CSH de la CIA (MORI DocID 1203072)." />
+
+  <!-- Typography: Inter Tight + IBM Plex Mono + Noto Sans SC (Latin-Ext, Cyrillic, CJK) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Inter+Tight:wght@400;500;600;700&family=Noto+Sans+SC:wght@400;500;700&display=swap"
+    rel="stylesheet"
+  />
+
+  <!-- Leaflet Geospatial Library -->
+  <link
+    rel="stylesheet"
+    href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"
+    integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY="
+    crossorigin=""
+  />
+  <link rel="stylesheet" href="../styles.css" />
+</head>
+<body>
+  <!-- ======================================================================
+       FIXED NAVIGATION RAIL
+       ====================================================================== -->
+  <header class="nav-rail" role="banner">
+    <a href="#top" class="nav-brand">
+      <span class="eyebrow-tick" aria-hidden="true"></span>
+      <span id="t-nav-brand">[1956 // MORI 1203072]</span>
+    </a>
+
+    <nav class="nav-links" aria-label="Primary sections">
+      <a href="#proof" id="t-nav-proof">American Reality</a>
+      <a href="#map-section" id="t-nav-map">Tactical Map</a>
+      <a href="#countries" id="t-nav-countries">By Country</a>
+      <a href="#analysis" id="t-nav-analysis">Field Analysis</a>
+      <a href="#chronology" id="t-nav-chronology">Chronology</a>
+      <a href="#archives" id="t-nav-archives">Primary Source</a>
+    </nav>
+
+    <div class="nav-actions">
+      <select id="lang-switcher" class="lang-select" aria-label="Select language">
+        <option value="en">EN · English</option>
+        <option value="hu">HU · Magyar</option>
+        <option value="ro">RO · Română</option>
+        <option value="cz">CZ · Čeština</option>
+        <option value="srb">SRB · Srpski</option>
+        <option value="ru">RU · Русский</option>
+        <option value="fr">FR · Français</option>
+        <option value="zh">ZH · 中文</option>
+        <option value="de">DE · Deutsch</option>
+      </select>
+
+      <a
+        href="https://nsarchive2.gwu.edu/NSAEBB/NSAEBB206/CSH_Hungarian_Revolution_Vol1.pdf"
+        target="_blank"
+        rel="noopener noreferrer"
+        class="btn-outlined"
+      >
+        <span id="t-nav-pdf">NSAEBB 206 PDF</span>
+        <span aria-hidden="true">↗</span>
+      </a>
+      <a
+        href="https://github.com/ngdgabi/hungary-1956-intelligence-map"
+        target="_blank"
+        rel="noopener noreferrer"
+        class="nav-github"
+        aria-label="View source repository on GitHub"
+        title="GitHub Repository"
+      >
+        <svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+          <path d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.58.11.79-.25.79-.56 0-.28-.01-1.02-.02-2-3.2.7-3.88-1.54-3.88-1.54-.52-1.33-1.28-1.69-1.28-1.69-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.71 1.26 3.37.96.1-.75.4-1.26.73-1.55-2.55-.29-5.24-1.28-5.24-5.69 0-1.26.45-2.29 1.19-3.09-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.18 1.18a11.08 11.08 0 0 1 5.79 0c2.21-1.49 3.18-1.18 3.18-1.18.63 1.59.23 2.76.11 3.05.74.8 1.19 1.83 1.19 3.09 0 4.42-2.69 5.39-5.26 5.68.41.36.78 1.06.78 2.13 0 1.54-.01 2.78-.01 3.16 0 .31.21.68.8.56A11.51 11.51 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5z"/>
+        </svg>
+      </a>
+    </div>
+  </header>
+
+  <main id="top">
+    <!-- ====================================================================
+         HERO — FILM TITLE OPENING (Black Stage)
+         ==================================================================== -->
+    <section class="hero" aria-label="Introduction">
+      <div class="hero-stage">
+        <img
+          src="../assets/hero-budapest.jpg"
+          alt="Dusk over Szabadság tér in Budapest, October 1956, with a single lit corner window in the neoclassical U.S. Legation building"
+          class="hero-bg"
+        />
+        <div class="hero-scrim" aria-hidden="true"></div>
+
+        <div class="hero-top-meta">
+          <div class="hero-badge mono-label">
+            <span class="eyebrow-tick" aria-hidden="true"></span>
+            <span id="t-hero-badge-left">DECLASSIFIED CIA CLANDESTINE SERVICES HISTORY · VOL. I</span>
+          </div>
+          <nav id="hero-lang-strip" class="lang-strip" aria-label="Language versions"></nav>
+          <div class="hero-badge mono-label">
+            <span id="t-hero-badge-right">WINDOW: 18 OCT – 28 NOV 1956</span>
+          </div>
+        </div>
+
+        <div class="hero-content">
+          <h1 class="hero-title balance" id="t-hero-title">
+            One Officer.<br />Zero Network.
+          </h1>
+
+          <div class="hero-substrip mono-label">
+            <span id="t-hero-sub1">HUNGARY · 18 OCT – 28 NOV 1956</span>
+            <span class="hero-divider-mark" aria-hidden="true"></span>
+            <span id="t-hero-sub2">FOREIGN FIELD OPERATIVES BY COUNTRY, LANGUAGE &amp; COVERAGE</span>
+            <span class="hero-divider-mark" aria-hidden="true"></span>
+            <span id="t-hero-sub3">MORI DOCID: 1203072</span>
+          </div>
+
+          <p class="hero-lead pretty" id="t-hero-lead">
+            Cold War propaganda alleged that Western spy networks orchestrated the 1956 Hungarian Revolution.
+            Declassified American intelligence files prove the opposite: on October 23, the CIA had
+            <strong>one</strong> Hungarian-speaking officer inside Budapest (consumed by diplomatic cover chores),
+            <strong>zero</strong> Hungarian-speaking case officers in Vienna, and a strict Washington ukase forbidding intervention.
+          </p>
+
+          <div class="hero-cta-row">
+            <a href="#map-section" class="btn-outlined">
+              <span id="t-hero-cta-map">Inspect Confirmed Locations Map</span>
+              <span aria-hidden="true">↓</span>
+            </a>
+            <a
+              href="https://nsarchive2.gwu.edu/NSAEBB/NSAEBB206/CSH_Hungarian_Revolution_Vol1.pdf"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="arrow-link"
+            >
+              <span id="t-hero-cta-pdf">Open Primary CIA PDF (32 pp.)</span>
+              <span aria-hidden="true">↗</span>
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         SECTION 1 — QUANTIFIED PROOF LEDGER (Warm Paper #f1f0ea)
+         ==================================================================== -->
+    <section id="proof" class="band-paper" aria-labelledby="proof-heading">
+      <div class="container">
+        <div class="editorial-pair">
+          <div class="editorial-pair__left">
+            <div class="eyebrow eyebrow--wine">
+              <span class="eyebrow-tick" aria-hidden="true"></span>
+              <span id="t-proof-eyebrow">[01 // THE AMERICAN REALITY]</span>
+            </div>
+            <span id="t-proof-meta" class="mono-label" style="color: rgba(1,1,1,0.62);">
+              APPROVED FOR RELEASE: MARCH 2005 · WRITTEN JANUARY 1958
+            </span>
+          </div>
+          <div class="editorial-pair__right">
+            <h2 id="proof-heading" class="section-thesis balance">
+              How many undercover, Hungarian-speaking foreign operatives actually worked inside Hungary from October 18 to November 28, 1956?
+            </h2>
+          </div>
+        </div>
+
+        <div class="proof-ledger" id="proof-ledger">
+          <!-- Populated dynamically by app.js for active locale -->
+        </div>
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         SECTION 2 — INTERACTIVE GEOSPATIAL TACTICAL MAP (Black Stage)
+         ==================================================================== -->
+    <section id="map-section" class="band-map" aria-labelledby="map-heading">
+      <div class="container">
+        <div class="map-header">
+          <div class="map-header__left">
+            <div class="eyebrow">
+              <span class="eyebrow-tick" aria-hidden="true"></span>
+              <span id="t-map-eyebrow">[02 // GEOSPATIAL DOSSIER · 18 CONFIRMED LOCATIONS]</span>
+            </div>
+            <h2 id="map-heading" class="band-heading balance">
+              Confirmed Locations, Border Probes &amp; Intelligence Blind Spots
+            </h2>
+          </div>
+          <div class="map-header__right">
+            <button type="button" id="btn-fit-all" class="btn-outlined">
+              <span id="t-btn-reset">Reset Theater View</span>
+            </button>
+            <button type="button" id="btn-focus-budapest" class="btn-outlined">
+              <span id="t-btn-budapest">Zoom: Budapest Missions</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Date Window Phase Selector -->
+        <div class="phase-bar" role="tablist" aria-label="Historical time phases"></div>
+
+        <div class="phase-summary-strip">
+          <p id="phase-summary-text" class="phase-summary-strip__text"></p>
+          <span id="visible-count" class="phase-summary-strip__count">18 / 18 SITES ACTIVE</span>
+        </div>
+
+        <!-- 3-Column Graphite-Framed Map Explorer -->
+        <div class="map-explorer">
+          <aside class="map-sidebar" aria-label="Map filters">
+            <div>
+              <h3 class="filter-group__title" id="t-cat-title">Operational Category</h3>
+              <div id="category-filters"></div>
+            </div>
+
+            <div>
+              <h3 class="filter-group__title" id="t-country-filter-title">Filter by Country / Actor</h3>
+              <select id="country-filter" class="country-filter-select" aria-label="Filter locations by country"></select>
+            </div>
+
+            <div>
+              <h3 class="filter-group__title" id="t-surface-title">Map Surface</h3>
+              <div class="basemap-toggle">
+                <button type="button" class="basemap-btn is-active" data-basemap="dark" id="t-surface-dark">Tactical Dark</button>
+                <button type="button" class="basemap-btn" data-basemap="paper" id="t-surface-paper">Archival Map</button>
+              </div>
+            </div>
+
+            <div>
+              <h3 class="filter-group__title" id="t-routes-title">Operational Lines &amp; Relays</h3>
+              <div class="route-legend">
+                <div class="route-item">
+                  <span class="route-swatch" style="color: #ffc83c;"></span>
+                  <span id="t-route-vienna-border-shuttle">CIA Vienna ↔ Border Probes</span>
+                </div>
+                <div class="route-item">
+                  <span class="route-swatch" style="color: #d8d8d4;"></span>
+                  <span id="t-route-contract-agent-probe">2 Contract Agent Trips</span>
+                </div>
+                <div class="route-item">
+                  <span class="route-swatch" style="color: #8ea077;"></span>
+                  <span id="t-route-mav-rail-warning">MÁV Rail Teletype Alert Chain</span>
+                </div>
+                <div class="route-item">
+                  <span class="route-swatch" style="color: #b8293d;"></span>
+                  <span id="t-route-soviet-whirlwind-axis">Soviet Operation Whirlwind</span>
+                </div>
+                <div class="route-item">
+                  <span class="route-swatch" style="color: #8e9291;"></span>
+                  <span id="t-route-rfe-monitoring-arc">RFE Munich Shortwave Arc</span>
+                </div>
+              </div>
+            </div>
+          </aside>
+
+          <div class="map-canvas-wrap">
+            <div id="tactical-map" role="application" aria-label="Interactive map of 1956 Hungary intelligence locations"></div>
+            <div class="map-overlay-tag" id="t-map-tip">
+              CLICK ANY MARKER TO OPEN DECLASSIFIED SITE DOSSIER · SCROLL TO ZOOM
+            </div>
+          </div>
+
+          <aside class="dossier-drawer" id="dossier-drawer" aria-live="polite" aria-label="Selected location dossier"></aside>
+        </div>
+
+        <div class="location-strip" id="location-strip" aria-label="Quick jump to confirmed locations"></div>
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         SECTION 3 — COUNTRY-BY-COUNTRY MATRIX (Steel Field #8e9291)
+         ==================================================================== -->
+    <section id="countries" class="band-steel" aria-labelledby="countries-heading">
+      <div class="container">
+        <div class="editorial-pair">
+          <div class="editorial-pair__left">
+            <div class="eyebrow">
+              <span class="eyebrow-tick" aria-hidden="true"></span>
+              <span id="t-countries-eyebrow">[03 // BY COUNTRY, NUMBER &amp; COVERAGE]</span>
+            </div>
+            <span id="t-countries-meta" class="mono-label" style="color: rgba(1,1,1,0.7);">
+              VERIFIED HEADCOUNT · 18 OCT – 28 NOV 1956
+            </span>
+          </div>
+          <div class="editorial-pair__right">
+            <h2 id="countries-heading" class="section-thesis balance">
+              Western intelligence agencies fielded virtually no undercover Hungarian-speaking networks; only the Soviet KGB/GRU operated at scale inside Hungary.
+            </h2>
+          </div>
+        </div>
+
+        <div class="country-matrix" id="country-matrix"></div>
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         SECTION 4 — AMERICAN REALITY DOCUMENTARY CHAPTERS (Field Olive #505544)
+         ==================================================================== -->
+    <section id="analysis" class="band-olive" aria-labelledby="analysis-heading">
+      <div class="container">
+        <div class="editorial-pair">
+          <div class="editorial-pair__left">
+            <div class="eyebrow">
+              <span class="eyebrow-tick" aria-hidden="true"></span>
+              <span id="t-analysis-eyebrow">[04 // FIELD ANALYSIS · MORI 1203072]</span>
+            </div>
+            <span id="t-analysis-meta" class="mono-label" style="color: rgba(255,255,255,0.72);">
+              WHAT ACTUALLY HAPPENED BEHIND THE CABLES
+            </span>
+          </div>
+          <div class="editorial-pair__right">
+            <h2 id="analysis-heading" class="section-thesis balance">
+              Three structural failures defined American intelligence reality in Autumn 1956: language scarcity, border restrictions, and a one-sided geographic lens.
+            </h2>
+          </div>
+        </div>
+
+        <div class="doc-chapters" id="doc-chapters"></div>
+      </div>
+    </section>
+
+    <!-- Standalone Declaration Punctuation -->
+    <section class="declaration-band" aria-label="Direct CIA Policy Quote">
+      <span id="t-decl-eyebrow" class="mono-label" style="color: var(--color-marker);">[CIA HEADQUARTERS DIRECTIVE · 1 NOVEMBER 1956]</span>
+      <p id="t-decl-quote" class="declaration-text balance">
+        "BUT NOTHING MUST HAPPEN WHICH WOULD JUSTIFY CHARGE OF INTERVENTION."
+      </p>
+      <p id="t-decl-sub" class="declaration-sub">
+        VERBATIM DAILY CABLE UKASE · CIA CLANDESTINE SERVICES HISTORY VOL. I, SECTION III-20 [PAGE 95]
+      </p>
+    </section>
+
+    <!-- ====================================================================
+         SECTION 5 — CHRONOLOGY (Warm Paper #f1f0ea)
+         ==================================================================== -->
+    <section id="chronology" class="band-paper" aria-labelledby="chronology-heading">
+      <div class="container">
+        <div class="editorial-pair">
+          <div class="editorial-pair__left">
+            <div class="eyebrow eyebrow--wine">
+              <span class="eyebrow-tick" aria-hidden="true"></span>
+              <span id="t-chron-eyebrow">[05 // DECLASSIFIED CHRONOLOGY]</span>
+            </div>
+            <span id="t-chron-meta" class="mono-label" style="color: rgba(1,1,1,0.62);">
+              42-DAY OPERATIONAL LEDGER · 18 OCT – 28 NOV 1956
+            </span>
+          </div>
+          <div class="editorial-pair__right">
+            <h2 id="chronology-heading" class="section-thesis balance">
+              Cable traffic, border probes, railway warnings, and KGB counter-operations day by day.
+            </h2>
+          </div>
+        </div>
+
+        <div class="timeline-filters" role="tablist" aria-label="Filter timeline entries">
+          <button type="button" class="timeline-tab is-active" data-filter="all">All Entries (13)</button>
+          <button type="button" class="timeline-tab" data-filter="cia">CIA Cables &amp; Policy</button>
+          <button type="button" class="timeline-tab" data-filter="border">Border &amp; Rail Sources</button>
+          <button type="button" class="timeline-tab" data-filter="soviet">Soviet / KGB Operations</button>
+          <button type="button" class="timeline-tab" data-filter="ground">Budapest Ground Events</button>
+        </div>
+
+        <div class="timeline-list" id="timeline-list"></div>
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         SECTION 6 — NUMBERED CLOSING DIPTYCH & PRIMARY ARCHIVES
+         ==================================================================== -->
+    <section id="archives" class="diptych" aria-label="Primary archival sources">
+      <div class="diptych-panel diptych-panel--olive">
+        <div class="diptych-top">
+          <h2 class="diptych-title" id="t-arch-left-title">Primary Declassified Source</h2>
+          <a
+            href="https://nsarchive2.gwu.edu/NSAEBB/NSAEBB206/CSH_Hungarian_Revolution_Vol1.pdf"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="arrow-link"
+          >
+            <span id="t-arch-left-link">Download Full 32-Page PDF</span>
+            <span aria-hidden="true">↗</span>
+          </a>
+        </div>
+
+        <div class="diptych-art">
+          <img
+            src="../assets/vienna-station.jpg"
+            alt="Archival intelligence monitoring desk representing CIA Clandestine Services History Volume I"
+          />
+          <span class="diptych-folio" aria-hidden="true">01</span>
+        </div>
+
+        <p id="t-arch-left-body" style="font-size: 15.5px; line-height: 1.55; opacity: 0.9;"></p>
+
+        <div class="archive-grid">
+          <a
+            href="https://nsarchive2.gwu.edu/NSAEBB/NSAEBB206/CSH_Hungarian_Revolution_Vol1.pdf"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="archive-card"
+          >
+            <span class="archive-logo" aria-hidden="true">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+                <path d="M4 20h16M6 20V10m4 10V10m4 10V10m4 10V10M3 10l9-6 9 6H3z"/>
+              </svg>
+            </span>
+            <div>
+              <div class="archive-card__name" id="t-card-nsa-name">National Security Archive (GWU)</div>
+              <div class="archive-card__meta" id="t-card-nsa-meta">NSAEBB 206 · CSH Vol. 1 PDF</div>
+            </div>
+          </a>
+
+          <a
+            href="https://www.cia.gov/readingroom/"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="archive-card"
+          >
+            <span class="archive-logo" aria-hidden="true">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+                <circle cx="12" cy="12" r="9"/>
+                <polygon points="12,4 14.2,9.8 20,12 14.2,14.2 12,20 9.8,14.2 4,12 9.8,9.8" fill="currentColor" stroke="none"/>
+              </svg>
+            </span>
+            <div>
+              <div class="archive-card__name" id="t-card-cia-name">CIA FOIA Reading Room</div>
+              <div class="archive-card__meta" id="t-card-cia-meta">MORI DocIDs 1203072 &amp; 1203073</div>
+            </div>
+          </a>
+        </div>
+      </div>
+
+      <div class="diptych-panel diptych-panel--steel">
+        <div class="diptych-top">
+          <h2 class="diptych-title" id="t-arch-right-title">Companion Archives &amp; Repository</h2>
+          <a
+            href="https://github.com/ngdgabi/hungary-1956-intelligence-map"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="arrow-link"
+          >
+            <span id="t-arch-right-link">Inspect GitHub Source</span>
+            <span aria-hidden="true">↗</span>
+          </a>
+        </div>
+
+        <div class="diptych-art">
+          <img
+            src="../assets/border-corridor.jpg"
+            alt="Austro-Hungarian border corridor representing cross-border historical intelligence documentation"
+          />
+          <span class="diptych-folio" aria-hidden="true">02</span>
+        </div>
+
+        <p id="t-arch-right-body" style="font-size: 15.5px; line-height: 1.55; color: #121212;"></p>
+
+        <div class="archive-grid">
+          <a href="https://digitalarchive.wilsoncenter.org/" target="_blank" rel="noopener noreferrer" class="archive-card">
+            <span class="archive-logo" aria-hidden="true">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+                <circle cx="12" cy="12" r="9"/>
+                <path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/>
+              </svg>
+            </span>
+            <div>
+              <div class="archive-card__name" id="t-card-wilson-name">Wilson Center Digital Archive</div>
+              <div class="archive-card__meta" id="t-card-wilson-meta">CWIHP · Soviet &amp; Yugoslav Files</div>
+            </div>
+          </a>
+
+          <a href="https://www.rferl.org/" target="_blank" rel="noopener noreferrer" class="archive-card">
+            <span class="archive-logo" aria-hidden="true">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+                <circle cx="12" cy="12" r="2.2" fill="currentColor"/>
+                <path d="M8.5 8.5a5 5 0 0 0 0 7M15.5 8.5a5 5 0 0 1 0 7M5.5 5.5a9 9 0 0 0 0 13M18.5 5.5a9 9 0 0 1 0 13"/>
+              </svg>
+            </span>
+            <div>
+              <div class="archive-card__name" id="t-card-rfe-name">Radio Free Europe / RL</div>
+              <div class="archive-card__meta" id="t-card-rfe-meta">Munich Monitoring &amp; Rebroadcasts</div>
+            </div>
+          </a>
+
+          <a href="https://www.nationalarchives.gov.uk/" target="_blank" rel="noopener noreferrer" class="archive-card">
+            <span class="archive-logo" aria-hidden="true">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+                <path d="M12 3l7 3v6c0 4.5-3 7.8-7 9-4-1.2-7-4.5-7-9V6l7-3z"/>
+                <path d="M12 8v8M9 11h6"/>
+              </svg>
+            </span>
+            <div>
+              <div class="archive-card__name" id="t-card-uk-name">UK National Archives (Kew)</div>
+              <div class="archive-card__meta" id="t-card-uk-meta">FO 371 · Budapest Legation</div>
+            </div>
+          </a>
+
+          <a href="https://github.com/ngdgabi/hungary-1956-intelligence-map" target="_blank" rel="noopener noreferrer" class="archive-card">
+            <span class="archive-logo" aria-hidden="true">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
+                <path d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.58.11.79-.25.79-.56 0-.28-.01-1.02-.02-2-3.2.7-3.88-1.54-3.88-1.54-.52-1.33-1.28-1.69-1.28-1.69-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.71 1.26 3.37.96.1-.75.4-1.26.73-1.55-2.55-.29-5.24-1.28-5.24-5.69 0-1.26.45-2.29 1.19-3.09-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.18 1.18a11.08 11.08 0 0 1 5.79 0c2.21-1.49 3.18-1.18 3.18-1.18.63 1.59.23 2.76.11 3.05.74.8 1.19 1.83 1.19 3.09 0 4.42-2.69 5.39-5.26 5.68.41.36.78 1.06.78 2.13 0 1.54-.01 2.78-.01 3.16 0 .31.21.68.8.56A11.51 11.51 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5z"/>
+              </svg>
+            </span>
+            <div>
+              <div class="archive-card__name" id="t-card-gh-name">GitHub Pages Repository</div>
+              <div class="archive-card__meta" id="t-card-gh-meta">Open Archival Dataset &amp; Map</div>
+            </div>
+          </a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ======================================================================
+       FOOTER DIRECTORY (Black Stage)
+       ====================================================================== -->
+  <footer class="site-footer" role="contentinfo">
+    <div class="container">
+      <div class="footer-top">
+        <div class="footer-brand">
+          <div class="nav-brand">
+            <span class="eyebrow-tick" aria-hidden="true"></span>
+            <span id="t-footer-brand">ONE OFFICER. ZERO NETWORK. (1956)</span>
+          </div>
+          <p id="t-footer-desc" style="font-size: 14px; color: var(--color-steel); max-width: 360px; line-height: 1.5;"></p>
+          <nav id="footer-lang-strip" class="footer-lang-row" aria-label="Language editions"></nav>
+        </div>
+
+        <div class="footer-col">
+          <span class="footer-col__head" id="t-footer-c1-head">Dossier</span>
+          <a href="#proof" id="t-footer-c1-0">Quantified Proof</a>
+          <a href="#map-section" id="t-footer-c1-1">Tactical Map</a>
+          <a href="#countries" id="t-footer-c1-2">Country Matrix</a>
+          <a href="#analysis" id="t-footer-c1-3">Field Analysis</a>
+          <a href="#chronology" id="t-footer-c1-4">Chronology</a>
+        </div>
+
+        <div class="footer-col">
+          <span class="footer-col__head" id="t-footer-c2-head">Sources</span>
+          <a href="https://nsarchive2.gwu.edu/NSAEBB/NSAEBB206/CSH_Hungarian_Revolution_Vol1.pdf" target="_blank" rel="noopener noreferrer">NSAEBB 206 PDF</a>
+          <a href="https://www.cia.gov/readingroom/" target="_blank" rel="noopener noreferrer">CIA FOIA Reading Room</a>
+          <a href="https://digitalarchive.wilsoncenter.org/" target="_blank" rel="noopener noreferrer">Wilson Center CWIHP</a>
+          <a href="https://www.nationalarchives.gov.uk/" target="_blank" rel="noopener noreferrer">UK National Archives</a>
+        </div>
+
+        <div class="footer-col">
+          <span class="footer-col__head" id="t-footer-c3-head">Methodological Note</span>
+          <p id="t-footer-c3-body" style="font-size: 13px; color: rgba(255,255,255,0.68); line-height: 1.5;"></p>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <span id="t-footer-bottom-left">PRIMARY DOCUMENT: CIA CSH VOL. I (MORI DOCID 1203072) · 18 OCT – 28 NOV 1956</span>
+        <span id="t-footer-bottom-right">HOSTED ON GITHUB PAGES · OPEN HISTORICAL REFERENCE</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Scripts -->
+  <script
+    src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"
+    integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo="
+    crossorigin=""
+  ></script>
+  <script>window.__DOSSIER_LANG__ = "fr"; window.__ASSET_BASE__ = "../";</script>
+  <script src="../data.js"></script>
+  <script src="../i18n/en.js"></script>
+  <script src="../i18n/fr.js"></script>
+  <script src="../app.js"></script>
+</body>
+</html>

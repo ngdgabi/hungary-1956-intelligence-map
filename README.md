@@ -2,7 +2,16 @@
 
 An interactive geospatial dossier and primary-source historical analysis examining how many undercover, Hungarian-speaking foreign operatives actually worked inside Hungary between **18 October and 28 November 1956** — grounded directly in the declassified American intelligence record.
 
-**Live Site:** [https://ngdgabi.github.io/hungary-1956-intelligence-map/](https://ngdgabi.github.io/hungary-1956-intelligence-map/)
+**Live Site (9 Languages):**
+- **English (EN):** [https://ngdgabi.github.io/hungary-1956-intelligence-map/](https://ngdgabi.github.io/hungary-1956-intelligence-map/)
+- **Magyar (HU):** [https://ngdgabi.github.io/hungary-1956-intelligence-map/hu/](https://ngdgabi.github.io/hungary-1956-intelligence-map/hu/)
+- **Română (RO):** [https://ngdgabi.github.io/hungary-1956-intelligence-map/ro/](https://ngdgabi.github.io/hungary-1956-intelligence-map/ro/)
+- **Čeština (CZ):** [https://ngdgabi.github.io/hungary-1956-intelligence-map/cz/](https://ngdgabi.github.io/hungary-1956-intelligence-map/cz/)
+- **Srpski (SRB):** [https://ngdgabi.github.io/hungary-1956-intelligence-map/srb/](https://ngdgabi.github.io/hungary-1956-intelligence-map/srb/)
+- **Русский (RU):** [https://ngdgabi.github.io/hungary-1956-intelligence-map/ru/](https://ngdgabi.github.io/hungary-1956-intelligence-map/ru/)
+- **Français (FR):** [https://ngdgabi.github.io/hungary-1956-intelligence-map/fr/](https://ngdgabi.github.io/hungary-1956-intelligence-map/fr/)
+- **中文 (ZH):** [https://ngdgabi.github.io/hungary-1956-intelligence-map/zh/](https://ngdgabi.github.io/hungary-1956-intelligence-map/zh/)
+- **Deutsch (DE):** [https://ngdgabi.github.io/hungary-1956-intelligence-map/de/](https://ngdgabi.github.io/hungary-1956-intelligence-map/de/)
 
 ## Primary Source
 
