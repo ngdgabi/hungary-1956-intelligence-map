@@ -1411,7 +1411,93 @@ button {
 }
 
 /* ============================================================================
-   SECTION 7 — SCHOLARLY LITERATURE REVIEW (Warm Paper #f1f0ea)
+   SECTION 7 — PRESS & EYEWITNESS INFORMATION AUDIT (Steel Field #8e9291)
+   ============================================================================ */
+.band-press {
+  background: var(--color-steel);
+  color: var(--color-ink);
+  padding: 88px 0 96px;
+}
+
+.press-verdict-box {
+  background: var(--color-ink);
+  color: var(--color-white);
+  border-radius: var(--radius-sharp);
+  padding: 28px 32px;
+  margin-bottom: 28px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.press-verdict-badge {
+  display: inline-block;
+  width: fit-content;
+  padding: 4px 10px;
+  background: var(--color-marker);
+  color: var(--color-ink);
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.05em;
+  border-radius: var(--radius-sharp);
+}
+
+.press-verdict-copy {
+  font-size: 15.5px;
+  line-height: 1.56;
+  color: rgba(255, 255, 255, 0.9);
+}
+
+.press-cia-quote {
+  border-left: 2px solid var(--color-marker);
+  padding: 12px 16px;
+  background: rgba(255, 255, 255, 0.06);
+  font-size: 14px;
+  line-height: 1.52;
+  color: rgba(255, 255, 255, 0.86);
+}
+
+.press-pillars-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 18px;
+}
+
+.press-pillar-card {
+  background: var(--color-paper);
+  color: var(--color-ink);
+  border: 1px solid rgba(1, 1, 1, 0.25);
+  border-radius: var(--radius-sharp);
+  padding: 26px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.press-pillar-rank {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.05em;
+  color: var(--color-wine);
+}
+
+.press-pillar-title {
+  font-size: 20px;
+  font-weight: 600;
+  line-height: 1.24;
+  letter-spacing: -0.015em;
+}
+
+.press-pillar-text {
+  font-size: 14.5px;
+  line-height: 1.52;
+  color: #1f1f1f;
+}
+
+/* ============================================================================
+   SECTION 8 — SCHOLARLY LITERATURE REVIEW (Warm Paper #f1f0ea)
    ============================================================================ */
 .lit-subhead {
   font-family: var(--font-mono);
@@ -1462,17 +1548,97 @@ button {
   color: #242424;
 }
 
+/* Source Criticism (Quellenkritik) Methodology Strip */
+.crit-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 16px;
+  margin-bottom: 56px;
+}
+
+.crit-card {
+  background: #141413;
+  color: var(--color-white);
+  border: 1px solid var(--color-graphite);
+  border-radius: var(--radius-sharp);
+  padding: 22px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.crit-card__code {
+  font-family: var(--font-mono);
+  font-size: 10.5px;
+  letter-spacing: 0.06em;
+  color: var(--color-marker);
+}
+
+.crit-card__title {
+  font-size: 17px;
+  font-weight: 600;
+  line-height: 1.24;
+  letter-spacing: -0.01em;
+}
+
+.crit-card__body {
+  font-size: 13.5px;
+  line-height: 1.5;
+  color: rgba(255, 255, 255, 0.8);
+}
+
+/* Bibliography Search & Count Toolbar */
+.bib-toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  flex-wrap: wrap;
+  margin: 14px 0 18px;
+}
+
+.bib-search {
+  flex: 1 1 340px;
+  max-width: 520px;
+  padding: 10px 14px;
+  background: #ffffff;
+  color: var(--color-ink);
+  border: 1px solid rgba(1, 1, 1, 0.35);
+  border-radius: var(--radius-sharp);
+  font-family: var(--font-mono);
+  font-size: 12px;
+}
+
+.bib-search:focus {
+  outline: none;
+  border-color: var(--color-wine);
+}
+
+.bib-count {
+  font-family: var(--font-mono);
+  font-size: 11.5px;
+  font-weight: 600;
+  letter-spacing: 0.05em;
+  color: var(--color-wine);
+}
+
 .bib-list {
   border-top: 1px solid rgba(1, 1, 1, 0.25);
 }
 
 .bib-row {
   display: grid;
-  grid-template-columns: 115px 280px 1fr 165px;
+  grid-template-columns: 128px 270px 1fr 150px;
   gap: 20px;
-  padding: 24px 0;
-  border-bottom: 1px solid rgba(1, 1, 1, 0.18);
+  padding: 28px 0;
+  border-bottom: 1px solid rgba(1, 1, 1, 0.2);
   align-items: start;
+}
+
+.bib-year-col {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
 }
 
 .bib-year {
@@ -1480,6 +1646,58 @@ button {
   font-size: 13px;
   font-weight: 600;
   color: var(--color-wine);
+}
+
+.bib-type-tag {
+  display: inline-block;
+  width: fit-content;
+  padding: 3px 6px;
+  font-family: var(--font-mono);
+  font-size: 9.5px;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  border: 1px solid rgba(1, 1, 1, 0.32);
+  border-radius: var(--radius-sharp);
+  color: var(--color-ink);
+}
+
+.bib-grade {
+  display: inline-block;
+  width: fit-content;
+  padding: 3px 6px;
+  font-family: var(--font-mono);
+  font-size: 9.5px;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  border-radius: var(--radius-sharp);
+}
+
+.bib-grade--high_primary,
+.bib-grade--high_peer,
+.bib-grade--high_press {
+  background: var(--color-olive);
+  color: #ffffff;
+}
+
+.bib-grade--oral_archive {
+  background: #25343f;
+  color: #ffffff;
+}
+
+.bib-grade--pre_2005 {
+  background: #d8d8d4;
+  color: var(--color-ink);
+}
+
+.bib-grade--caution_memoir {
+  background: rgba(255, 200, 60, 0.35);
+  color: var(--color-ink);
+  border: 1px solid rgba(1, 1, 1, 0.25);
+}
+
+.bib-grade--unreliable {
+  background: var(--color-wine);
+  color: #ffffff;
 }
 
 .bib-author {
@@ -1494,32 +1712,74 @@ button {
   margin-top: 5px;
   font-family: var(--font-mono);
   font-size: 11px;
-  color: rgba(1, 1, 1, 0.62);
+  color: rgba(1, 1, 1, 0.65);
   line-height: 1.4;
 }
 
+.bib-basis {
+  margin-top: 10px;
+  padding-top: 8px;
+  border-top: 1px dashed rgba(1, 1, 1, 0.2);
+  font-size: 12.5px;
+  line-height: 1.42;
+  color: #2c2c2c;
+}
+
 .bib-title {
-  font-size: 17.5px;
+  font-size: 18px;
   font-weight: 600;
-  line-height: 1.28;
+  line-height: 1.26;
   letter-spacing: -0.01em;
-  margin-bottom: 6px;
+  margin-bottom: 8px;
   color: var(--color-ink);
 }
 
 .bib-contrib {
   font-size: 14.5px;
+  line-height: 1.52;
+  color: #202020;
+  margin-bottom: 12px;
+}
+
+.bib-crit-box {
+  border-left: 2px solid var(--color-wine);
+  background: rgba(134, 29, 44, 0.055);
+  padding: 11px 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.bib-crit-label {
+  font-family: var(--font-mono);
+  font-size: 10.5px;
+  font-weight: 600;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: var(--color-wine);
+}
+
+.bib-crit-text {
+  font-size: 13.8px;
   line-height: 1.5;
-  color: #262626;
+  color: #1c1c1c;
 }
 
 .bib-link-cell {
   text-align: right;
 }
 
+@media (max-width: 1180px) {
+  .crit-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
 @media (max-width: 920px) {
   .myth-grid,
+  .press-pillars-grid,
   .waves-grid,
+  .crit-grid,
   .bib-row {
     grid-template-columns: 1fr;
   }

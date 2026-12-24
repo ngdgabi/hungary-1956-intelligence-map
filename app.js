@@ -94,7 +94,8 @@
     basemap: "dark",
     timelineFilter: "all",
     mythFilter: "all",
-    bibFilter: "all"
+    bibFilter: "all",
+    bibQuery: ""
   };
 
   // --------------------------------------------------------------------------
@@ -749,14 +750,50 @@
         .join("");
     }
 
-    // Literature Review Section
+    // Press & Eyewitness Information Audit Section
+    const ps = REV.pressSection;
+    if (ps) {
+      setText("t-press-eyebrow", ps.eyebrow);
+      setText("t-press-meta", ps.meta);
+      setText("press-heading", ps.heading);
+      setText("t-press-badge", ps.verdictBadge);
+      setText("t-press-copy", ps.verdictCopy);
+      setText("t-press-quote", ps.ciaQuote);
+
+      const pillarsEl = document.getElementById("press-pillars-grid");
+      if (pillarsEl) {
+        pillarsEl.innerHTML = ps.pillars
+          .map(
+            (p) => `
+            <article class="press-pillar-card">
+              <span class="press-pillar-rank">${p.rank}</span>
+              <h3 class="press-pillar-title">${p.title}</h3>
+              <p class="press-pillar-text pretty">${p.strength}</p>
+              <div class="bib-crit-box">
+                <span class="bib-crit-label">${REV.litSection.bibLabels.criticism}</span>
+                <p class="bib-crit-text pretty">${p.criticism}</p>
+              </div>
+            </article>
+          `
+          )
+          .join("");
+      }
+    }
+
+    // Literature Review & Source Criticism Section
     const ls = REV.litSection;
     setText("t-lit-eyebrow", ls.eyebrow);
     setText("t-lit-meta", ls.meta);
     setText("lit-heading", ls.heading);
     setText("t-lit-intro", ls.intro);
     setText("t-lit-waves-title", ls.wavesTitle);
+    setText("t-lit-crit-title", ls.critTitle);
     setText("t-lit-bib-title", ls.bibTitle);
+
+    const searchInput = document.getElementById("bib-search");
+    if (searchInput && ls.searchPlaceholder) {
+      searchInput.placeholder = ls.searchPlaceholder;
+    }
 
     const wavesEl = document.getElementById("waves-grid");
     if (wavesEl) {
@@ -773,6 +810,21 @@
         .join("");
     }
 
+    const critEl = document.getElementById("crit-grid");
+    if (critEl && ls.critPillars) {
+      critEl.innerHTML = ls.critPillars
+        .map(
+          (p) => `
+          <article class="crit-card">
+            <span class="crit-card__code">${p.code}</span>
+            <h4 class="crit-card__title">${p.title}</h4>
+            <p class="crit-card__body pretty">${p.body}</p>
+          </article>
+        `
+        )
+        .join("");
+    }
+
     document.querySelectorAll(".bib-tab").forEach((btn) => {
       const k = btn.dataset.bibFilter;
       if (ls.bibTabs[k]) btn.textContent = ls.bibTabs[k];
@@ -780,23 +832,49 @@
 
     const bibEl = document.getElementById("bib-list");
     if (bibEl) {
-      const works =
-        state.bibFilter === "all"
-          ? ls.works
-          : ls.works.filter((w) => w.track === state.bibFilter);
+      const q = (state.bibQuery || "").trim().toLowerCase();
+      const works = ls.works.filter((w) => {
+        const trackOk = state.bibFilter === "all" || w.track === state.bibFilter;
+        if (!trackOk) return false;
+        if (!q) return true;
+        const blob = `${w.year} ${w.author} ${w.title} ${w.publisher} ${w.archivalBasis || ""} ${w.contribution} ${w.criticism || ""}`.toLowerCase();
+        return blob.includes(q);
+      });
+
+      const countEl = document.getElementById("bib-count");
+      if (countEl && ls.bibLabels.showingFmt) {
+        countEl.textContent = ls.bibLabels.showingFmt
+          .replace("{n}", works.length)
+          .replace("{total}", ls.works.length);
+      }
 
       bibEl.innerHTML = works
-        .map(
-          (w) => `
+        .map((w) => {
+          const typeLabel = (ls.typeLabels && ls.typeLabels[w.type]) || w.type || "";
+          const gradeLabel = (ls.gradeLabels && ls.gradeLabels[w.grade]) || "";
+          return `
           <article class="bib-row">
-            <div class="bib-year">${w.year}</div>
+            <div class="bib-year-col">
+              <div class="bib-year">${w.year}</div>
+              ${typeLabel ? `<span class="bib-type-tag">${typeLabel}</span>` : ""}
+              ${gradeLabel ? `<span class="bib-grade bib-grade--${w.grade}">${gradeLabel}</span>` : ""}
+            </div>
             <div>
               <div class="bib-author">${w.author}</div>
               <span class="bib-pub">${w.publisher}</span>
+              ${w.archivalBasis ? `<p class="bib-basis"><strong>${ls.bibLabels.archivalBasis}:</strong> ${w.archivalBasis}</p>` : ""}
             </div>
             <div>
               <h4 class="bib-title">${w.title}</h4>
-              <p class="bib-contrib pretty">${w.contribution}</p>
+              <p class="bib-contrib pretty"><strong>${ls.bibLabels.contribution}:</strong> ${w.contribution}</p>
+              ${
+                w.criticism
+                  ? `<div class="bib-crit-box">
+                      <span class="bib-crit-label">${ls.bibLabels.criticism}</span>
+                      <p class="bib-crit-text pretty">${w.criticism}</p>
+                    </div>`
+                  : ""
+              }
             </div>
             <div class="bib-link-cell">
               <a href="${w.url}" target="_blank" rel="noopener noreferrer" class="arrow-link">
@@ -805,8 +883,8 @@
               </a>
             </div>
           </article>
-        `
-        )
+        `;
+        })
         .join("");
     }
   }
@@ -908,6 +986,14 @@
       renderMythsAndLiterature();
     });
   });
+
+  const bibSearchEl = document.getElementById("bib-search");
+  if (bibSearchEl) {
+    bibSearchEl.addEventListener("input", () => {
+      state.bibQuery = bibSearchEl.value;
+      renderMythsAndLiterature();
+    });
+  }
 
   // Boot with detected locale
   switchLanguage(state.lang);

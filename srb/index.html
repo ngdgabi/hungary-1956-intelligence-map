@@ -398,7 +398,39 @@
     </section>
 
     <!-- ====================================================================
-         SECTION 7 — FULL-SCALE LITERATURE REVIEW (Warm Paper #f1f0ea)
+         SECTION 7 — PRESS & EYEWITNESS INFORMATION AUDIT (Steel Field #8e9291)
+         ==================================================================== -->
+    <section id="press-audit" class="band-press" aria-labelledby="press-heading">
+      <div class="container">
+        <div class="editorial-pair">
+          <div class="editorial-pair__left">
+            <div class="eyebrow">
+              <span class="eyebrow-tick" aria-hidden="true"></span>
+              <span id="t-press-eyebrow">[07 // PRESS &amp; EYEWITNESS INFORMATION AUDIT]</span>
+            </div>
+            <span id="t-press-meta" class="mono-label" style="color: rgba(1,1,1,0.72);">
+              WAS THE PRESS THE ONLY RELIABLE INFORMATION SOURCE? · CIA CSH VOL. I, PP. III-22–26
+            </span>
+          </div>
+          <div class="editorial-pair__right">
+            <h2 id="press-heading" class="section-thesis balance">
+              The Press 'Took the Prize' in Budapest — Yet It Was One Pillar Among Four Non-Clandestine Sources
+            </h2>
+          </div>
+        </div>
+
+        <div class="press-verdict-box">
+          <span id="t-press-badge" class="press-verdict-badge">SOURCE-CRITICAL VERDICT: #1 IN BUDAPEST, NOT THE ONLY SOURCE</span>
+          <p id="t-press-copy" class="press-verdict-copy pretty"></p>
+          <blockquote id="t-press-quote" class="press-cia-quote"></blockquote>
+        </div>
+
+        <div class="press-pillars-grid" id="press-pillars-grid"></div>
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         SECTION 8 — FULL-SCALE LITERATURE REVIEW (Warm Paper #f1f0ea)
          ==================================================================== -->
     <section id="literature" class="band-paper" aria-labelledby="lit-heading">
       <div class="container">
@@ -420,16 +452,31 @@
           </div>
         </div>
 
-        <h3 id="t-lit-waves-title" class="lit-subhead">Four Historiographical Waves</h3>
+        <h3 id="t-lit-waves-title" class="lit-subhead">Part A — Four Historiographical Waves (1957–Present)</h3>
         <div class="waves-grid" id="waves-grid"></div>
 
-        <h3 id="t-lit-bib-title" class="lit-subhead">Annotated Core Bibliography (12 Landmark Sources)</h3>
+        <h3 id="t-lit-crit-title" class="lit-subhead">Part B — Four Pillars of Source Criticism (Quellenkritik)</h3>
+        <div class="crit-grid" id="crit-grid"></div>
+
+        <h3 id="t-lit-bib-title" class="lit-subhead">Part C — Comprehensive Critical Bibliography (22 Books, Articles &amp; Archives)</h3>
         <div class="timeline-filters" role="tablist" aria-label="Filter scholarly bibliography">
-          <button type="button" class="timeline-tab bib-tab is-active" data-bib-filter="all">All Sources (12)</button>
-          <button type="button" class="timeline-tab bib-tab" data-bib-filter="primary">Declassified Primary Archives</button>
-          <button type="button" class="timeline-tab bib-tab" data-bib-filter="us_rfe">U.S., CIA &amp; RFE Studies</button>
-          <button type="button" class="timeline-tab bib-tab" data-bib-filter="soviet_hu">Soviet KGB &amp; Hungarian Archives</button>
-          <button type="button" class="timeline-tab bib-tab" data-bib-filter="europe">UK, BND &amp; Regional Intel</button>
+          <button type="button" class="timeline-tab bib-tab is-active" data-bib-filter="all">All Works (25)</button>
+          <button type="button" class="timeline-tab bib-tab" data-bib-filter="primary">Primary Archives &amp; Propaganda (4)</button>
+          <button type="button" class="timeline-tab bib-tab" data-bib-filter="articles">Peer-Reviewed Articles &amp; Papers (4)</button>
+          <button type="button" class="timeline-tab bib-tab" data-bib-filter="press_oral">Press &amp; Oral History (3)</button>
+          <button type="button" class="timeline-tab bib-tab" data-bib-filter="us_rfe">U.S., CIA &amp; RFE Books (7)</button>
+          <button type="button" class="timeline-tab bib-tab" data-bib-filter="soviet_hu">Soviet KGB &amp; Hungarian Books (4)</button>
+          <button type="button" class="timeline-tab bib-tab" data-bib-filter="europe">UK, Austria, BND &amp; Memoirs (3)</button>
+        </div>
+        <div class="bib-toolbar">
+          <input
+            type="search"
+            id="bib-search"
+            class="bib-search"
+            placeholder="Search author, title, journal, agency, or source criticism..."
+            aria-label="Search bibliography and source criticism"
+          />
+          <span id="bib-count" class="bib-count">SHOWING 22 OF 22 VERIFIED WORKS</span>
         </div>
         <div class="bib-list" id="bib-list"></div>
       </div>
@@ -562,6 +609,20 @@
             <div>
               <div class="archive-card__name" id="t-card-uk-name">UK National Archives (Kew)</div>
               <div class="archive-card__meta" id="t-card-uk-meta">FO 371 · Budapest Legation</div>
+            </div>
+          </a>
+
+          <a href="https://eyewitness.hu/" target="_blank" rel="noopener noreferrer" class="archive-card">
+            <span class="archive-logo" aria-hidden="true">
+              <!-- Eyewitness.hu MTA-SZTE Oral History Emblem -->
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+                <path d="M2 12s3.8-6.5 10-6.5S22 12 22 12s-3.8 6.5-10 6.5S2 12 2 12z"/>
+                <circle cx="12" cy="12" r="3"/>
+              </svg>
+            </span>
+            <div>
+              <div class="archive-card__name">Eyewitness.hu (MTA–SZTE)</div>
+              <div class="archive-card__meta">1956 Oral History &amp; Testimonies</div>
             </div>
           </a>
 
